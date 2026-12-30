@@ -1,26 +1,71 @@
 class RandomName
 
-  GIRLS = %w(Lisbeth Maggan Doris Misley Dagmar Annette Alicia Hokey Lise Lotte Magdalena Johanna Pepsi Ultima Regalia Pippi Manilla Georgia Ådel Amalfrieda Ada Millan Hjördis 
-              Alessandra Alex Alexandra Alexa Cassandra Desdemona Emmanuelle Gwendolyn Mirabella Philomena Loise Noppa Norpa Alberta Adalberta Albrun Esmeralda Vilhelmina Klarabella 
-              Harrietta Constantia Jacqueline Waqi Shunnareh Sarsoureh Rigel Rima Laila Solstråle Månstråle Elderberry Sunflower Asta Gabriella Carin Erika Georgina Freja Gry Agneta 
-              Margareta Rey Kay Kaj Kajsa Kritan Ellinor Paris Delphine Eleonor Andrea Angela Angelika Adolfa Antoinette Hanna Gunvor Zulema Carina Karina Anna Karin Emelie Ylva 
-              Ettan Nettan Alice Lisen Kim Katarina Naila Adolfine Anita Adriane Anna Anne Antje Agatha Antonia Elin Ellen Anna Ada Adela Bella Adina Adriana Agnes Matilda Magda 
-              Sanna Beata Morrigan Morgana Beate Beate Beatrix Beatrice Brigitte Birgitta Charlotte Barbara Christiane Jackie Angelina Ange Camilla Kamilla Larissa Olga Agnes Juni 
-              Alice Leah Dora Dorothea Elke Elisabeth Else Emma Edda Erna Eva Frida Fausta Fabiola Felicitas Barbro Jordan Alicia Leia Alma Lilly Alva Linnea Amanda Liv Amelia Livia 
-              Astrid Li My Ayla Lova Belle Bianca Lovisa Bonnie Luna Lykke Beatrice Csaba Arild Lisa Jojjo Lisa Annika Felicia Martina Ulla Elvira Josefine Frauke Gaby Gabriele Fieke 
-              Geraldine Gerda Gerta Gertraud Gisa Gisberta Gisela Gitte Hedwig Hedda Waldhild Waltrada Wendelgard Wanda Nyamko Linda Elin Maj Lis Mona Gunborg Kristina Fia Adelina 
-              Nadenka Nadezhda Alena Alieta Nadja Nadyenka Alla Nasta Alyona Nastasia Anastasia Natasha Nelli Annushka Nikita Anya Nina Kicki Arina Oksana Olga Belka Panya 
-              Polina Bojana Christina Raisa Daria Roza Diana Sabina Dinara Dominika Saschenka Sasha Duschinka Dusica Slava Ekaterina Sofia Elena Eleonora Sonja Esfir Sonya Stefaniya 
-              Evelina Svea Sveta Svetlana Feodora Taisia Gala Galina Tamara Grusha Tanya Inessa Inga Irina Ivanna Tatiana Jelena Jelina Vanja Karina Vanka Katerina Vanna Katia Katina 
-              Katinka Venera Venus Kenya Vera Khrystyna Kira Veronika Klara Victoria Ksenia Violetta Violet Lada Lara Viveca Larisa Lelyah Vor Lena Lidia Yana Lilia Yarina Asia
-              Europa Yasemin Lizabeta Yasmina Yekaterina Luba Lucya Lucy Gabriel Ludmila Manya Margarita Yuriko Maria Zasha Marianna Marina Zia Marisha Marta Masha Matrena Ester
-              Elsi Elsy Oceania Frigida Gotica Venus Hestia Hera Birgitta Titania Ida Idun Hel Cornelia Aurora Rut Korea Nefretiti Salome Afrodite Athena Beirut Persefone Angelica 
-              Malin Ingeborg Ingemo Murael Duni Lunabelle Zimal Irha Mileya Kayan Kabher Hoorain Linelle Miraal Mistral Abrish Rittal Amaira Eleysa Mileah Raitl Aava Almaas Celina
-              Elara Liyana Nyra Watin Heylin Maiza Ember Amber Advika Daneen Melaher Wateen Anabia Aylina Ruftalem Cinemon Chimamanda Amada Melael Aarna Eliora Eminella Laren
-              Loelle Lovelia Aleyah Inaaya Mineah Retal Lovi Jovi Cataleya Lamia Larissa Elsa Lina Maia Ambrosia Melissa Andromeda Ariadne Apollonia Myrra Artemis Astria Astra Asta
-              Nemesis Atalanta Nike Atena Pandora Panope Paris Penelope Persefone Dione Therese Abriana Bambi Bianca Caprice Cara Carin Carlotta Cettina Contessa Domnina Donatella
-              Fabiana Fiorella Fiorenza Geatana Gioia Giordana Giovanna Graziella Ilaria Italia Svea Justina Lanza Lave Liona Luca Lucia Luciana Mariabella Marietta Marsala Mia
-              Ella Michelle Mila Natalia Ornella Prima Primavera Quorra Racarda Romana Ruffina Sidonia Sienna Sistine Speranza Tessa Trilby Sizzy Zissy Mamma Desiré)
+# Names for RandomGenerated.name, in alphabetical order and without duplicates.
+  GIRLS = %w(Aarna Aava Abriana Abrish Ada Adalberta Adela Adelina Adina Aditi Adolfa Adolfine Adriana Adriane Advika Afrodite Agatha Agnes Agneta
+              Alberta Albrun Alena Alessandra Alex Alexa Alexandra Aleyah Alice Alicia Alieta Alisha Alla Allegra Alm Alma Almaas Alva Alyona Amada
+              Amaira Amalfrieda Amanda Amber Ambrosia Amelia Amina Amira Anabia Anahita Ananya Anastasia Andrea Andromeda Ange Angela Angelica
+              Angelika Angelina Anika Anita Anjali Anna Anne Annette Annika Annushka Antje Antoinette Antonia Anya Apollonia Ariadne Arild Arina
+              Artemis Asia Assunta Asta Astra Astria Astrid Atalanta Atena Athena Aurora Ayla Aylina Bambi Barbara Barbro Beata Beate Beatrice
+              Beatrix Beirut Belka Bella Belle Bellezza Bianca Birgitta Bojana Bonnie Brigitte Camilla Caprice Cara Carin Carina Carlotta Cassandra
+              Cataleya Celeste Celina Cettina Charlotte Chimamanda Chitra Christiane Christina Cinemon Clelia Constantia Contessa Cornelia Csaba
+              Dagmar Daisy Daneen Daria Deepika Delilah Dellingr Delphine Desdemona Desiré Diana Dinara Dione Disa Divya Diya Dominika Domnina
+              Donatella Dora Dorcas Doris Dorothea Dove Duni Durga Duschinka Dusica Edda Eir Ekaterina Elara Elderberry Elena Eleonor Eleonora
+              Eleysa Elin Eliora Elisabeth Elke Ella Ellen Ellinor Elsa Else Elsi Elsy Elvira Ember Embla Emelie Eminella Emma Emmanuelle Erika Erna
+              Esfir Esmeralda Estelle Ester Esther Ettan Europa Eva Evelina Fabiana Fabiola Fatima Fausta Felicia Felicitas Feodora Fern Fia
+              Fiammetta Fieke Fiorella Fiorenza Frauke Freja Freya Frida Frigida Fulla Gabriel Gabriele Gabriella Gaby Gala Galina Geatana Gefjon
+              Georgia Georgina Geraldine Gerda Gerta Gertraud Gioia Giordana Giovanna Gisa Gisberta Gisela Gita Gitte Gotica Graziella Grusha Gry
+              Gudrun Gunborg Gunvor Gwendolyn Hanna Harrietta Hazel Hedda Hedwig Hel Hera Hestia Heylin Hjördis Hlin Hokey Hoorain Ida Idun Ilaria
+              Inaaya Inessa Inga Ingeborg Ingemo Ingrid Irha Irina Isha Ishita Isotta Italia Ivanna Ivy Jackie Jacqueline Jael Jelena Jelina Johanna
+              Jojjo Jordan Josefine Jovi Judith Juni Juniper Justina Kabher Kaj Kajsa Kali Kamilla Karin Karina Katarina Katerina Katia Katina
+              Katinka Kavita Kavya Kay Kayan Kenya Keturah Khadija Khrystyna Kiara Kicki Kim Kira Klara Klarabella Korea Kristina Kritan Ksenia Lada
+              Laila Lakshmi Lamia Lanza Lara Laren Larisa Larissa Lark Lave Layla Leah Leia Leila Lelyah Lena Li Lidia Lilia Lilly Lina Linda
+              Linelle Linnea Liona Lis Lisa Lisbeth Lise Lisen Liv Livia Liyana Lizabeta Loelle Lofn Loise Lotte Lova Lovelia Lovi Lovisa Luba Luca
+              Lucia Luciana Lucy Lucya Ludmila Luna Lunabelle Lydia Lykke Magda Magdalena Maggan Mahnoor Maia Maiza Maj Majken Malin Mamma Manilla
+              Manya Mardoll Margareta Margarita Maria Mariabella Marianna Marietta Marigold Marina Marisha Marsala Marta Martina Masha Matilda
+              Matrena Meadow Meenakshi Meera Melael Melaher Melissa Mia Michelle Mila Mileah Mileya Millan Mimmi Mineah Miraal Mirabella Miriam
+              Misley Mistral Mona Monika Morgana Morrigan Murael My Myra Myrra Månstråle Nadenka Nadezhda Nadia Nadja Nadyenka Naila Nanna Naomi
+              Nasta Nastasia Natalia Natasha Nefretiti Nelli Nemesis Nettan Niharika Nike Nikita Nina Noomi Noppa Norpa Nova Nunzia Nyamko Nyra
+              Oceania Oksana Olga Ornella Ottavia Padma Pandora Panope Panya Paris Parisa Parvati Penelope Pepsi Perpetua Persefone Petra Philomena
+              Pierina Pippi Polina Pooja Poppy Prima Primavera Priscilla Priya Quorra Racarda Radha Ragnhild Raisa Raitl Ran Rebecka Regalia Retal
+              Rey Rhea Rigel Rima Rittal Riya Romana Rosalba Rosie Roxana Roza Ruffina Ruftalem Rut Ruth Saanvi Sabina Saga Salome Samira Sanna Sara
+              Saraswati Sarsoureh Saschenka Sasha Seraphina Serenella Shirin Shunnareh Sidonia Sienna Sif Signe Signhild Sigrid Sistine Sita Siv
+              Siya Sizzy Skadi Slava Sneha Snotra Sofia Solstråle Solveig Sonja Sonya Soraya Sparrow Speranza Stefaniya Stella Sunflower Sunita
+              Susanna Svea Sveta Svetlana Syn Tabitha Taisia Tamara Tanvi Tanya Tatiana Teodora Tessa Therese Titania Torborg Tove Trilby Trollis
+              Tyra Ulla Ultima Usha Vanadis Vanja Vanka Vanna Var Vashti Venera Venus Vera Veronica Veronika Victoria Vilhelmina Vincenza Violet
+              Violetta Vissa Viveca Vor Waldhild Waltrada Wanda Waqi Wateen Watin Wendelgard Willow Wren Yana Yarina Yasemin Yasmin Yasmina
+              Yekaterina Ylva Yuriko Zainab Zara Zasha Zia Zimal Zipporah Zissy Zulema Ådel)
+
+  BOYS = %w(Aadvik Abbo Abdullah Abo Adamsker Adel Adrian Agastya Agato Agilbert Ahil Ahmed Alberich Albin Albrun Albus Aleg Alessandro Alex
+              Alexander Alexsandro Alfred Algernon Ali Allan Alov Alvar Alvin Amadeo Amadeus Amedeo Amerigo Amir Anders Andreas Ange Anton Antony
+              Aretino Armin Arne Arnold Arrigo Art Arthur Artur Arvid Assar Attilio Avyaan Axel Ayansh Aylan Azdin Balduin Barth Bartholomew
+              Beauregard Ben Bengt Benjamin Benno Benvenuto Bernt Berthold Bertil Bilal Bill Biondello Birger Björn Bo Bob Bobbo Bogdan Borachio
+              Boris Bosse Botho Braulio Broinze Bror Bryan Buck Butcha Börje Cajetan Calle Carl Carmelo Carmine Carolus Caron Carsten Casper Cassian
+              Celesto Charles Chlodwig Christer Christian Christoph Cirrillo Claes Clemens Clementine Conny Corrado Curt Dag Dagge Dagobert Dale
+              Daniel Demarco Dennis Derek Devin Didrik Diego Dieter Divit Dmitri Dolf Donato Donus Douglas Dragan Dregen Dusty Easton Ebbe Edgar
+              Edmundur Eduard Edvin Einar Elberich Elias Elis Ellian Elliot Elof Elton Elvis Emanuel Emil Engelbrecht Erhard Eriberto Eric Erik
+              Erling Ermanno Erwin Ettan Ettore Evert Fabian Fabius Falco Falito Falke Falkon Farid Felix Ferdinand Fergus Fernando Figuero Filip
+              Fingal Fiorello Flash Flavio Fleke Floke Florianus Floritzel Folke Fortino Frank Freddy Frederico Fredrico Fredrik Friedrich Fritiof
+              Frode Gabriel Galileo Gandolf Gastgon Genovese Georg George Gerhard Gert Gerwig Giancarlo Gianni Gilliam Gillion Gillis Gino Giovanni
+              Giselbert Godehard Goergi Goran Gottfried Gottlieb Graf Gunnar Gustaf Gustav Göran Gösta Götz Halvar Hamza Hannes Hans Hansdieter
+              Harabanar Harald Harkilar Hartman Hartmann Hartmut Hassan Hasse Hasso Hauke Heiko Helix Henning Henrik Henry Herbert Hilding Hinter
+              Hiroshi Hjalmar Hjorvard Holger Honorius Hormisdad Hortensio Hugo Håkan Hök Ibrahim Igor Ihor Ilya Indro Inge Ingemar Ingemark Ingvar
+              Ior Isak Ivaan Ivan Ivar Jack Jackie Jakob Jamal Jan Javier Jaxon Jaxx Jens Jerker Jerry Jesper Ji Jim Joakim Jocke Joel Johan John
+              Jon Jonas Jonatan Jorge Josef Julius Juno Justin Jörgen Kabiel Kaj Kalle Kaon Karl Kasper Kaspian Kay Kayan Kelly Kenji Kenneth Kent
+              Kevin Khalid Kiaan Kiian Kim Kion Kjell Kjetil Klas Klaus Knox Knut Konrad Krister Kristian Kritan Krzysztof Kurt Kylian Kylo Lage
+              Lance Lancet Lars Leif Lejon Lennart Leo Leonard Lias Lijon Linus Lo Loke Lombardi Love Lovis Ludvig Luis Lykke Magnus Makbel Malte
+              Manfred Manos Marco Marcus Mariano Markus Marlcolm Martin Martino Massimo Mats Mattias Maurizio Max Maximilianus Maximisimus Maximus
+              Mazon Mehmet Melker Melvin Mercury Messala Michel Michelangelo Midas Miguel Mikael Milas Milo Milton Miroslav Mo Molgan Montgomery
+              Morgan Morris Mucad Muller Mustafa Mykola Måns Mårten Napoleon Neil Nek Nelion Neo Nestor Nicklas Nikita Niklas Nils Nino Noah Noel
+              Noppe Norik Nuncio Odd Oden Ola Oleksandr Oleksij Oliver Olle Olof Olov Omar Oscar Osvald Othello Otto Ove Owe Pablo Paco Pancrazio
+              Paolo Papa Paris Parsi Patrik Paul Pavel Peder Pedro Pelle Pellinor Per Peter Petro Philario Pierre Pino Pisano Pontus Priam Primo
+              Primus Proculeius Pär Pöcke Rafael Ragnar Ragnvald Rajan Ralf Ramon Rashaad Rashid Rasmus Rejjan Rikard Robert Rocco Rock Roger Rohaan
+              Roland Rolf Romeo Roy Rudransh Rufus Ruggerio Rune Rutger Sabuni Samarin Samuel Santa Santo Sarim Saverio Sebastian Sebion Septimus
+              Sergei Shi Shmyhal Sigard Sigfrid Sigge Sigurd Sigvard Silvano Simon Sixten Solanio Staffan Stanislav Stefan Steffen Stellan Stig
+              Storebror Sture Ståle Sune Svante Sven Swensk Taddeo Tage Takeshi Tancredo Tariq Ted Teodor Theo Thomas Thore Tiar Tim Timmy Tobias
+              Tod Tomas Tomaso Tony Tor Torbjörn Tore Torgny Torsten Torvald Troi Truls Ture Tyko Ugo Ulf Ulrik Ultimor Umberto Uno Urban Valdemar
+              Valentin Valter Varg Venezio Venturo Verner Vesuvio Viaan Vidar Viggo Viktor Vilde Vilgon Vilhelm Villot Vilmer Vincent Virus Vitalian
+              Vittorio Vladimir Volodymyr Wa Walbert Waldebert Waldemar Walderik Walfried Walpurgis Wastl Wedekind Weikhard Welfhard Wendelbert
+              Werner Wernfried William Wojciech Woldemar Wolf Yngve Yoab Yusuf Yuvaan Zane Zanebono Zanipolo Zayn Zohan Zoran Åke Öjvind Örjan Östen)
 
   def initialize
 #    srand
@@ -42,24 +87,7 @@ class RandomName
   end
   
   def RandomName.boy(ledare = false)
-    names  = %w(Muller Tomas Hinter Benjamin Antony Nestor Kelly Sven Daniel Swensk Joakim Jocke Timmy Åke Örjan Charles Volodymyr Petro Ihor Ior Oleksandr Mykola Oleksij Shmyhal Edmundur 
-                Art Adamsker Pöcke Alessandro Clementine Fredrik Fredrico Alex Alexander Alexsandro Maximilianus Max Maximus Maximisimus Hugo Dale Manos Albrun Adel Rashaad Ibrahim Linus 
-                Hassan Frederico Tomas Thomas Tomaso Figuero Ramon Caron Carolus Tony Tim Barth Virus Noppe Abbo Abo Alberich Elberich Agilbert Dolf Clemens Gabriel Erik Göran George Juno 
-                Douglas Ståle Jens Hjorvard Frode Roy Kay Kaj Kritan Pelle Pellinor Johan Morgan Amadeus Amadeo Armin Arnold Berthold Balduin Sigard Harabanar Eric Gunnar Viggo Jörgen 
-                Bartholomew Beauregard Montgomery Norik Ettan Daniel Jim Mats Kjell Simon Magnus Kim Botho Benno Chlodwig Clemens Dagobert Hartman Harkilar Pelle Anton Sune Peter 
-                Hannes Morgan Jon John Fredrik Adrian Göran Björn Ben Parsi Klas Storebror Börje Carl Calle Kalle Peder Tor Tore Ture Emil Erhard Lance Lancet Dag Jackie Ange Ola Olle 
-                Olov Olof Håkan Andreas Anders Alov Aleg Varg Wolf Kristian Christian Felix Fingal Johan Erwin Fabian Fabius Falco Fleke Lo Mo Lovis Lykke Jan Steffen Isak Graf Ultimor 
-                Ferdinand Freddy Florianus Friedrich Gandolf Georg Georg Georg Georg Georg Engelbrecht Eduard Christoph Azdin Bror Vilde Neo Bryan Per Pär Åke Lars Ove Kalle Michel Morris 
-                Wa Tobias Justin Gerwig Giselbert Godehard Gottfried Gottlieb Götz Hansdieter Hans Dieter Hartmann Hartmut Heiko Hasso Hasse Harald Hauke Walbert Weikhard Walderik Walpurgis Welfhard 
-                Waldebert Wendelbert Waldemar Woldemar Walfried Wastl Werner Wedekind Septimus Wernfried Butcha Sabuni Flash Fabian Zane Algernon Fergus Tobias Buck Rufus Fergus Hök Devin 
-                Kevin Dregen Rock Marlcolm Igor Derek Dagge Dusty Emanuel Ingemark Zohan Tiar Falke Falkon Avyaan Ivaan Ivan Kayan Kiaan Jaxx Ahil Kabiel Priam Rajan Rejjan Kylo Lijon
-                Lejon Aylan Floke Folke Yuvaan Makbel Villot Vilgon Vilmer Albus Helix Kaon Mucad Mazon Yoab Agastya Ayansh Rudransh Roger Robert Viaan Cassian Kion Ellian Sarim Samarin
-                Sebion Troi Zayn Divit Jaxon Kylian Milas Midas Kiian Nelion Aadvik Arvid Knox Rohaan Easton Gastgon Gillion Gilliam Lias Bob Bobbo Sture Agato Amedeo Ilya Nikita Goergi
-                Amerigo Aretino Arrigo Attilio Benvenuto Biondello Borachio Braulio Broinze Cajetan Carmelo Carmine Celesto Cirrillo Corrado Demarco Donato Donus Eriberto Ermanno Ettore Falito
-                Fiorello Flavio Floritzel Fortino Galileo Genovese Giancarlo Gianni Gino Giovanni Honorius Hormisdad Hortensio Indro Lombardi Marco Mariano Martino Massimo Maurizio
-                Mercury Messala Michelangelo Napoleon Nek Nino Nuncio Othello Paco Pancrazio Paolo Paris Philario Pino Pisano Primo Primus Rocco Proculeius Romeo Ruggerio Santo Santa 
-                Saverio Silvano Solanio Taddeo Tancredo Ugo Uno Umberto Venezio Venturo Vesuvio Vitalian Vittorio Zanebono Zanipolo Frank Molgan Kasper Kaspian Shi Ji Bo Ted Tod Teodor
-                Papa)
+    names  = BOYS
     50.times{ names << RandomName.random_string.capitalize }
     
     name_prefix ||= %w(Dr. Doktor Mr Sir Herr Greve Prof. Professor Major Kapten General Minister Captain Doctor Protector Kung Kejsar Ordförande Sekreterar Prins Furst) 
