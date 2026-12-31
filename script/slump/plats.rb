@@ -20,7 +20,7 @@ class Plats < Tabell
   ETT_PREFIX = ['','','','','','','','','','stort ','litet ','gigantiskt ','jättelitet ','bortglömt ','hemligt ','förbjudet ','populärt ','heligt ','ensligt ']
   PLATSER = ['ett %{ett}multistellärt bolag',"urangruvor",'en %{en}bank','en %{en}ensligt belägen farm','en %{en}enslig mörk skog',
              'en %{en}restaurang','en %{en}spökstad','en %{en}kongress för advokater','en %{en}kanal','en %{en}kongress för clowner',"nyhetsredaktionerna",
-             'en %{en}skönhetstävling',"skolorna","lärarna",'en %{en}rymdkryssare']
+             'en %{en}skönhetstävling',"skolorna","lärarrummen",'en %{en}rymdkryssare']
   AGDA_PLATSER = ['ett %{ett}köpcentrum','en %{en}tandläkarmotagning','en %{en}pantbank','en %{en}nöjespark','ett %{ett}mentalsjukhus','en %{en}biograf','en %{en}rymdhamn','en %{en}park',
                   'ett %{ett}plutoniumlager','ett %{ett}vapenlager','en %{en}herrklubb','ett %{ett}palats','ett %{ett}städföretag','ett %{ett}pensionärshem',
                   'en %{en}simhall','en %{en}övergiven bondgård','ett %{ett}vadslagningskontor','en %{en}fiskebåt','en %{en}outhyrd semesterstuga','ett %{ett}hem','en %{en}radiostation',
@@ -61,7 +61,7 @@ class Plats < Tabell
 
     #  56-60 Planet med annat civilisationsstadium [Tab. 27.2] plus [Tab. 23.1], [Tab. 23.2]
 
-    return @scenario.brott.annat_mal if rand(100) < 2 # 09-10 Något annat [Tab. 6.1]
+    return @scenario.brott.annat_mal(true) if rand(100) < 2 # 09-10 Något annat [Tab. 6.1]
     # Rader från tabell 27 som hänvisar till saker, forskare, personer och skurkar, 2% var
     rnd = rand(100)
     return @scenario.rymdraket.slumpa                                                               if rnd < 2
@@ -152,7 +152,7 @@ class Plats < Tabell
     return "ett slott #{self.i(self.mystiskt_land)}"                                            if rnd < 290
     return "en gruva för kristaller som sänder ut #{@scenario.stralar.slumpa} #{self.i(self.land_el_planet)}" if rnd < 300
     return "huvudstaden #{self.i(self.mystiskt_land)}"                                          if rnd < 310
-    return "mystiska #{@scenario.stralar.slumpa} som strömmar ut från #{self.land_el_planet}" if rnd < 320
+    return "källan till mystiska #{@scenario.stralar.slumpa} #{self.i(self.land_el_planet)}" if rnd < 320
     return "den mystiska platsen #{self.mytisk_plats}"                                    if rnd < 330
     return self.mytisk_plats                                                              if rnd < 340
     return RandomName.stad                                                                if rnd < 350
@@ -173,7 +173,7 @@ class Plats < Tabell
     end
     
     if rnd < 385
-      frans = ["en mystisk luffare","en man i ett mörkt hörn på en bar","en läkare"]
+      frans = ["gömstället för en mystisk luffare","ett mörkt hörn på en bar där en man väntar","mottagningen hos en läkare"]
       platser = frans.map{|x| x + " #{self.i(somewhere)}"}
       return platser.sample
     end

@@ -62,11 +62,12 @@ class Brott < Tabell
   end
   
   # Tabell 6.1 - Vad åker dit?
-  def annat_mal
-    rnd = rand(100)
+  # bara_platser = true hoppar över det som inte går att vara på, som en ras eller hela universum
+  def annat_mal(bara_platser = false)
+    rnd = bara_platser ? rand(75)+25 : rand(100)
     return 'hela universum'                                          if rnd < 5
-    return "hela galaxen runt planeten #{@scenario.random_planet.name}"                                            if rnd < 10
-    return "hela solsystemet runt planeten #{@scenario.random_planet.name}"                                      if rnd < 15
+    return "hela galaxen runt planeten #{@scenario.random_planet.name}"     if rnd < 10
+    return "hela solsystemet runt planeten #{@scenario.random_planet.name}" if rnd < 15
     return "den närbelägna planeten #{@scenario.random_planet.name}" if rnd < 20
     if rnd < 25
       ras = @scenario.random_ras(nil, false)
@@ -77,7 +78,7 @@ class Brott < Tabell
     return "ett universitet på #{@scenario.plats.niva} #{@scenario.plats.var}"        if rnd < 35
     return "staden #{RandomName.stad} (#{Bem.livsaskadning(@scenario)}, på #{@scenario.plats.niva})" if rnd < 40
     return HimlaKropp.random(@scenario)                                      if rnd < 45
-    return "en liten stad i mellersta #{@scenario.plats.land}"               if rnd < 50
+    return "en liten stad #{@scenario.plats.i(@scenario.plats.land)}"            if rnd < 50
     return @scenario.plats.slumpa
   end
 end
