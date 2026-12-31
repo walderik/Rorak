@@ -59,11 +59,11 @@ class Scenario
   #  20 BeM            bem.rb             20.3 Estetik, 20.8 Livsåskådning
   #  21 Mutation       mutation.rb        21.1 Kroppsdelar, 21.2 Hållbarhet
   #  22 Idrott         idrott.rb          22.1 Cricket, 22.2 Fotboll, 22.3 Skidsporter
-  #  23 Planet         planet.rb
+  #  23 Planet         planet.rb          23.4 Vilken planet (egen)
   #  24 Himlakropp     himlakropp.rb
   #  25 Ond egenskap   person.rb
   #  26 PSI            psi.rb
-  #  27 Plats          plats.rb           27.1 Land, 27.2 Historienivå, 27.3 Mystiskt land, 27.4 Land eller planet
+  #  27 Plats          plats.rb           27.1 Land, 27.2 Historienivå, 27.3 Mystiskt land, 27.4 Land eller planet, och var något ligger
   #  28 Strålar        stralar.rb
   
   attr_reader :planets, :npcer, :raser
@@ -149,6 +149,20 @@ class Scenario
     return :annan_handelse
   end
   
+  # Sidohändelserna i ett scenario, 0-2 olika. Fler än så blir för mycket att hålla reda på
+  def bihandelser
+    rnd = rand(100)
+    antal   = 0 if rnd < 25
+    antal ||= 1 if rnd < 75
+    antal ||= 2
+    typer = Array.new
+    while typer.length < antal
+      typ = self.bihandelse
+      typer << typ unless typer.include?(typ)
+    end
+    return typer
+  end
+  
   # Namnet på en händelse, för rubriker
   def handelsenamn(handelse)
     return {:kidnappning => 'Kidnappning', :invasion => 'Invasion', :krig => 'Krig', :naturkatastrof => 'Naturkatastrof',
@@ -166,14 +180,14 @@ class Scenario
   def handelse_text(handelse)
     case handelse
     when :kidnappning    then "kidnappning av #{self.offer.slumpa}"
-    when :invasion       then "invasion av #{self.invasion.invasionsstyrka.chomp(',')}"
-    when :krig           then "krig mellan två parter, eftersom #{self.krig.krigsorsak_text}"
+    when :invasion       then "invasion av #{self.invasion.invasionsstyrka.chomp(',')}, och platsen är #{self.plats.slumpa}"
+    when :krig           then "krig mellan två parter #{self.plats.var_utomhus}, eftersom #{self.krig.krigsorsak_text}"
     when :naturkatastrof then self.naturkatastrof.katastroftyp.chomp('.')
     when :upptackt       then self.upptackt.text
     when :brott          then "ett brott: #{self.brott.text}"
     when :falla          then "en fälla: #{self.falla.text}"
     when :olycka         then "en #{self.olycka.olycksskala}"
-    when :overnaturligt  then self.overnaturligt.text
+    when :overnaturligt  then "#{self.overnaturligt.text}, och platsen är #{self.plats.slumpa}"
     else                      self.annan_handelse.text
     end
   end

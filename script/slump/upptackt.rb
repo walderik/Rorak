@@ -8,7 +8,7 @@ class Upptackt < Tabell
   # Tabell 5 - Upptäckter. Bara själva upptäckten
   def text
     rnd = rand(100)
-    return "en glömd civilisation av rasen #{@scenario.random_ras(nil, false).name} på #{@scenario.plats.historie_niva}-nivå upptäcks av #{@scenario.roll(self.vetenskapsman)}" if rnd < 2
+    return "en glömd civilisation av rasen #{@scenario.random_ras(nil, false).name} på #{@scenario.plats.niva} upptäcks av #{@scenario.roll(self.vetenskapsman)}" if rnd < 2
     return "ett ont rymdmonster av rasen #{@scenario.random_ras(nil, false).name} upptäcks av #{@scenario.roll(self.persontyp)}" if rnd < 4
     return "den okända planeten #{@scenario.random_planet.name} hittas av hobbyforskaren #{@scenario.roll(self.vetenskapsman)}" if rnd < 6
     return "en ny naturlag hittas av #{@scenario.roll(self.vetenskapsman)}"               if rnd < 7
@@ -19,7 +19,7 @@ class Upptackt < Tabell
     return "rymdskurken #{@scenario.rymdskurk.slumpa.name} hittas av #{@scenario.roll(self.persontyp)}" if rnd < 15
     return "en vidrig hemlighet avslöjas av #{@scenario.roll(self.persontyp)}"            if rnd < 16
     return "spår efter ett brott (#{@scenario.brott.text}) hittas av #{@scenario.roll(self.persontyp)}" if rnd < 18
-    return "spår av en tidsvikning till #{@scenario.plats.historie_niva}-nivå hittas av #{@scenario.roll(self.vetenskapsman)}" if rnd < 19
+    return "spår av en tidsvikning till #{@scenario.plats.niva} hittas av #{@scenario.roll(self.vetenskapsman)}" if rnd < 19
     return "den försvunna rymdprinsessan #{@scenario.ny_person(:is_man => false, :is_ond => false, :yrke => 'rymdprinsessa').name} hittas av #{@scenario.roll(self.persontyp)}" if rnd < 21
     return "en släkting till någon i gruppen hittas av #{@scenario.roll(self.persontyp)}" if rnd < 22
     return "en vetenskaplig uppfinning görs av #{@scenario.roll(self.vetenskapsman)}"     if rnd < 24
@@ -36,7 +36,7 @@ class Upptackt < Tabell
     return "en mystisk kemikalie uppfinns av #{@scenario.roll(self.vetenskapsman)}"       if rnd < 41
     return "en hotande virusinfektion isoleras av #{@scenario.roll(self.vetenskapsman)}"  if rnd < 42
     return "spår av ett gammalt krig hittas av den historiekunniga #{@scenario.roll(self.persontyp)}" if rnd < 43
-    return "resterna av en utdöd civilisation på #{@scenario.plats.historie_niva}-nivå hittas av #{@scenario.roll(self.persontyp)}" if rnd < 44
+    return "resterna av en utdöd civilisation på #{@scenario.plats.niva} hittas av #{@scenario.roll(self.persontyp)}" if rnd < 44
     return "en polymorf mask hittas av #{@scenario.roll(self.vetenskapsman)}"             if rnd < 45
     return "en magisk symbol för #{@scenario.magi.slumpa(true)} hittas av #{@scenario.roll(self.persontyp)}" if rnd < 47
     return "en rymdvirvel hittas av #{@scenario.roll(self.vetenskapsman)}"                if rnd < 48
@@ -69,8 +69,8 @@ class Upptackt < Tabell
     return "ett uråldrigt mystiskt byggnadsverk hittas av den kringresande #{@scenario.roll(self.vetenskapsman)}" if rnd < 92
     return "vindarnas ursprung hittas av den bergsbestigande #{@scenario.roll(self.persontyp)}" if rnd < 93
     return "naturförstöring orsakad av skurken #{@scenario.skurk.slumpa.name} upptäcks av den ekologiskt sinnade #{@scenario.roll(self.persontyp)}" if rnd < 94
-    return "domens dag (#{@scenario.naturkatastrof.domedagsmetod.downcase}) förutsägs av en #{Bem.livsaskadning(@scenario)} religiös fanatiker" if rnd < 95
-    return "domens dag (#{@scenario.naturkatastrof.domedagsmetod.downcase}) förutsägs av #{@scenario.roll(self.persontyp)}" if rnd < 96
+    return "domens dag (#{@scenario.naturkatastrof.domedagsmetod.sub(/\A./){|c| c.downcase}}) förutsägs av en #{Bem.livsaskadning(@scenario)} religiös fanatiker" if rnd < 95
+    return "domens dag (#{@scenario.naturkatastrof.domedagsmetod.sub(/\A./){|c| c.downcase}}) förutsägs av #{@scenario.roll(self.persontyp)}" if rnd < 96
     return "den mytiska platsen #{@scenario.plats.mytisk_plats} hittas av en ren slump av den fattiga #{@scenario.roll(self.persontyp)}" if rnd < 98
     return "livets mening (#{@scenario.annan_handelse.livets_mening}) hittas av #{@scenario.roll(self.persontyp)}, helt utan ambitioner i den riktningen" if rnd < 99
     return "en möjlighet att spara tid upptäcks av den ekonomiskt intresserade #{@scenario.roll(self.persontyp)}"
@@ -92,7 +92,7 @@ class Upptackt < Tabell
     return 'kvinnoforskare'                                                          if rnd < 18
     return "metavetenskapsman (forskar om hur man blir #{self.vetenskapsman})"       if rnd < 19
     return "utforskare av #{@scenario.plats.land}"                                   if rnd < 20
-    return "historiker (expert på #{@scenario.plats.historie_niva}-nivå)"            if rnd < 22
+    return "historiker (expert på #{@scenario.plats.niva})"            if rnd < 22
     return "vapenutvecklare (#{@scenario.krig.krigsmateriel})"                       if rnd < 23
     return 'värmeforskare'                                                           if rnd < 24
     return 'kriminolog'                                                              if rnd < 26
@@ -134,7 +134,7 @@ class Upptackt < Tabell
     return 'tortyringenjör'                                                          if rnd < 83
     return 'utforskare av övernaturliga varelser'                                    if rnd < 84
     return 'teolog'                                                                  if rnd < 86
-    return "konsthistoriker (expert på #{@scenario.plats.historie_niva}-nivå)"       if rnd < 88
+    return "konsthistoriker (expert på #{@scenario.plats.niva})"       if rnd < 88
     return "sökare efter #{@scenario.plats.mystiskt_land}"                           if rnd < 90
     return "PSI-utforskare (undersöker '#{@scenario.psi.slumpa}')"                   if rnd < 92
     return 'medicinare'                                                              if rnd < 94
@@ -154,7 +154,7 @@ class Upptackt < Tabell
     return 'litet barn'                                                                   if rnd < 3
     return "djur (#{@scenario.djur.slumpa(true)})"                                        if rnd < 4
     return 'hemmafru'                                                                     if rnd < 7
-    return 'kontorist som ingen tror på'                                                  if rnd < 8
+    return 'kontorist som aldrig blir trodd'                                                  if rnd < 8
     return "assistent till en #{self.vetenskapsman}"                                      if rnd < 10
     return 'fiskargubbe'                                                                  if rnd < 11
     return 'lantbrukare'                                                                  if rnd < 12
@@ -165,7 +165,7 @@ class Upptackt < Tabell
     return 'utpressare'                                                                   if rnd < 20
     return "ond #{self.vetenskapsman}"                                                    if rnd < 22
     return "religiös forskare (#{self.vetenskapsman})"                                    if rnd < 23
-    return "besökare av rasen #{@scenario.random_ras(nil, false).name} som ingen tror på" if rnd < 26
+    return "besökare av rasen #{@scenario.random_ras(nil, false).name} som aldrig blir trodd" if rnd < 26
     return "berömd #{self.vetenskapsman}"                                                 if rnd < 28
     return 'person som lider'                                                             if rnd < 31
     return 'kapten på en passagerarrymdraket'                                             if rnd < 32
@@ -186,7 +186,7 @@ class Upptackt < Tabell
     return 'medlem av Interplanetariska polisen'                                          if rnd < 48
     return 'framtidsvarelse'                                                              if rnd < 49
     return 'medium'                                                                       if rnd < 50
-    return "stum #{self.persontyp}"                                                       if rnd < 51
+    return Tabell.med_adjektiv('stum', self.persontyp)                                                       if rnd < 51
     return 'skolelev'                                                                     if rnd < 52
     return 'ensam skogshuggare'                                                           if rnd < 53
     return 'psykolog'                                                                     if rnd < 54

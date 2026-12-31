@@ -3,7 +3,7 @@ class Sak < Tabell
   # Tabell 17 - Sak
   # med_niva talar om ifall saken också ska få en civilisationsnivå från tabell 27.2
   def slumpa(med_niva = true)
-    return "#{self.slumpa(false)} (#{@scenario.plats.historie_niva}-nivå)" if med_niva
+    return "#{self.slumpa(false)} (#{@scenario.plats.niva})" if med_niva
     rnd = rand(100)
     return "en bok med #{@scenario.annan_handelse.sanning? ? 'sann' : 'falsk'} vishet eller profetia" if rnd < 1
     return "en äventyrsbok som är #{@scenario.annan_handelse.sanning? ? 'sann' : 'påhittad'}" if rnd < 2
@@ -91,7 +91,7 @@ class Sak < Tabell
   
   # Tabell 17.1 - Möbel
   def mobel(med_stil = true)
-    return "#{self.mobel(false)} (#{@scenario.plats.historie_niva}-stil)" if med_stil
+    return "#{self.mobel(false)} (i stil med #{@scenario.plats.historie_niva})" if med_stil
     rnd = rand(100)
     return 'en stol'                                            if rnd < 5
     return 'en tron'                                            if rnd < 10
@@ -117,7 +117,7 @@ class Sak < Tabell
   
   # Tabell 17.2 - Verktyg
   def verktyg(med_niva = true)
-    return "#{self.verktyg(false)} (#{@scenario.plats.historie_niva}-nivå)" if med_niva
+    return "#{self.verktyg(false)} (#{@scenario.plats.niva})" if med_niva
     rnd = rand(91) # 92-00 bestämmer Galactic Overlord själv
     return 'en hyvel'                                         if rnd < 2
     return 'en kniv'                                          if rnd < 4

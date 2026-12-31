@@ -10,7 +10,7 @@ class Rymdskurk < Tabell
   def rymdskurktyp
     rnd = rand(100)
     return {:yrke => "ond och galen #{@scenario.upptackt.vetenskapsman}", :skp_bonus => 20} if rnd < 8
-    return {:yrke => "ond och sadistisk härskare (#{@scenario.offer.ledare}) i #{@scenario.plats.land_el_planet}", :skp_bonus => 10} if rnd < 16
+    return {:yrke => "ond och sadistisk härskare (#{@scenario.offer.ledare}) #{@scenario.plats.i(@scenario.plats.land_el_planet)}", :skp_bonus => 10} if rnd < 16
     return {:yrke => 'barbar'}                                                              if rnd < 22
     return {:yrke => 'gangster'}                                                            if rnd < 28
     return {:yrke => 'svart magimästare', :ar_magiker => true, :skp_bonus => 20}            if rnd < 36
@@ -33,22 +33,22 @@ class Rymdskurk < Tabell
     return @scenario.plats.mystiskt_land                                                    if rnd < 13
     return 'ett palats i landet Nod, öster om Eden'                                         if rnd < 14
     return "som mäktig härskare i ett magiskt land (#{@scenario.plats.mystiskt_land})"      if rnd < 16
-    return "svårtillgängliga bergstrakter i #{@scenario.plats.land_el_planet}"              if rnd < 21
+    return "svårtillgängliga bergstrakter #{@scenario.plats.i(@scenario.plats.land_el_planet)}"              if rnd < 21
     return "ett flyttbart, halvstabilt levande moln över #{@scenario.plats.land_el_planet}" if rnd < 24
-    return "gömt i historien på #{@scenario.plats.historie_niva}-nivå"                      if rnd < 30
-    return "en underjordisk bunker i #{@scenario.plats.land_el_planet}"                     if rnd < 38
-    return "ett isberg i #{@scenario.plats.land_el_planet} som skyddas av en mäktig armé av #{@scenario.soldater.slumpa}" if rnd < 41
+    return "gömt i historien på #{@scenario.plats.niva}"                      if rnd < 30
+    return "en underjordisk bunker #{@scenario.plats.i(@scenario.plats.land_el_planet)}"                     if rnd < 38
+    return "ett isberg #{@scenario.plats.i(@scenario.plats.land_el_planet)} som skyddas av en mäktig armé av #{@scenario.soldater.slumpa}" if rnd < 41
     return "dolt av PSI-sköldar på en annan plats: #{@scenario.plats.slumpa}"               if rnd < 49
     return "mitten av en gigantisk elektronhjärna på planeten #{@scenario.random_planet.name}" if rnd < 51
     return 'en rymdraket som flyger på Jordens nattsida'                                    if rnd < 57
     return "ett palats på en mytisk plats (#{@scenario.plats.mytisk_plats})"                if rnd < 59
-    return 'en svart labyrint i ett svart hål'                                              if rnd < 61
-    return "en stor filminspelning i #{@scenario.plats.land_el_planet}, förklädd till galen #{@scenario.upptackt.vetenskapsman}" if rnd < 62
+    return "en svart labyrint i ett svart hål nära planeten #{@scenario.random_planet.name}"                                              if rnd < 61
+    return "en stor filminspelning #{@scenario.plats.i(@scenario.plats.land_el_planet)}, förklädd till galen #{@scenario.upptackt.vetenskapsman}" if rnd < 62
     return "nedborrat i #{HimlaKropp.random(@scenario)}"                                    if rnd < 68
-    return 'mitten av en stjärna'                                                           if rnd < 70
+    return "mitten av stjärnan som planeten #{@scenario.random_planet.name} kretsar kring"                                                           if rnd < 70
     return "ett svart slott på planeten #{@scenario.random_planet.name}"                    if rnd < 77
     return "källaren hos en marionetthärskare på planeten #{@scenario.random_planet.name}"  if rnd < 83
-    return "under ett hav i #{@scenario.plats.land_el_planet}"                              if rnd < 87
+    return "under ett hav #{@scenario.plats.i(@scenario.plats.land_el_planet)}"                              if rnd < 87
     return "en stor, svartmålad och tungt beväpnad rymdraket vid #{@scenario.plats.land_el_planet}" if rnd < 91
     return "ett flygande palats av #{@scenario.rymdraket.material_hard} ovanför #{@scenario.plats.slumpa}" if rnd < 96
     return "ett mångkilometerstort slott på den mörka sidan av planeten #{@scenario.random_planet.name}" if rnd < 98

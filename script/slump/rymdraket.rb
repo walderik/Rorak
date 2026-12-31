@@ -1,16 +1,18 @@
 # Tabell 13 - Rymdraket, med alla material
 class Rymdraket < Tabell
   MTRLS_FLOATING = ['terpentin','syra','slem','gelatin','vatten','alkohol','urin','blod','tid (ja, det är en vätska, kanske)','olja','kvicksilver','brom','fludium',
-                    'jod','bensin','tjära','flytande uran','supraledare','Supranäring','Gift','Nitroglycerin','Flytande ondska','Svavelsyra','Kungsvatten','Klor','Saltvatten',
+                    'jod','bensin','tjära','flytande uran','supraledare','supranäring','gift','nitroglycerin','flytande ondska','svavelsyra','kungsvatten','klor','saltvatten',
                     'galla','te','kaffe','metanol','flytande entropi','raketbränsle','rengöringsmedel','såpa','träsprit']
   
-  OVANLIGA_MATERIAL = ['antimateria','Papper','Mörk materia','kondenserad eter','flogiston','transuran','vishets-sten','antigravitationskristall','mineskristaller','mana-kristaller']
+  OVANLIGA_MATERIAL = ['antimateria','papper','mörk materia','kondenserad eter','flogiston','transuran','de vises sten','antigravitationskristall','minneskristaller','manakristaller']
   FINA_MATERIAL = ['nysilver','stål','amalgam','krom','mässing','sterlingsilver','bärnsten']
-  ORGANISKA_MATERIAL = ['organiska utsöndring','muskler','tvål','läder','velour','bakelit','gjutjärn','ben']
-  HARDA_MATERIAL = ['sten','marmor','gråsten','sandsten','glas','trä','plåt','plast','bly','Platina','koppar','keramiskt material','kisel','zink','rubin','grafit','zaphir',
-                    'tungsten','diamant','kristall','arsenik','guld','silver','brons','forsfor','pigment','uran','plutonium','pyrit','alluminium','kol',
+  ORGANISKA_MATERIAL = ['organiska utsöndringar','muskler','tvål','läder','velour','bakelit','gjutjärn','ben']
+  HARDA_MATERIAL = ['sten','marmor','gråsten','sandsten','glas','trä','plåt','plast','bly','platina','koppar','keramiskt material','kisel','zink','rubin','grafit','safir',
+                    'tungsten','diamant','kristall','arsenik','guld','silver','brons','fosfor','pigment','uran','plutonium','pyrit','aluminium','kol',
                     'nylon','tellurium','bly','elektrum','guld','osmium','iridium','flinta']
-  MATERIALEGENSKAPER = %w{komprimerad svampartad frätande kylande röd röd grön glänsande svart purpurfärgad glödande radioaktiv självlysande oljigt kristalint levande spröd}
+  MATERIALEGENSKAPER = %w{komprimerad svampartad frätande kylande röd grön glänsande svart purpurfärgad glödande radioaktiv självlysande oljig kristallin levande spröd}
+  MATERIAL_ETT    = /(silver|stål|krom|läder|papper|järn|glas|trä|bly|guld|uran|ium|kol|material|nylon|elektrum|amalgam|flogiston|slem|gelatin|vatten|blod|brom|jod|te|kaffe|bränsle|medel|glycerin|klor)\z/
+  MATERIAL_FLERA  = /(muskler|utsöndringar|kristaller|ben)\z/
   VATSKEEGENSKAPER = ['kall','kokande','frätande','illaluktande','giftig','självlysande','oljig','attackerande']
   
   # Hela raketen som en fras som går att använda mitt i en mening
@@ -92,7 +94,7 @@ class Rymdraket < Tabell
   # Tabell 13.2 - Ålder. Används för rymdraketer och magiker
   def alder(neutrum = false)
     rnd = rand(100)
-    return "från en annan tid (#{@scenario.plats.historie_niva}-nivå)" if rnd < 5
+    return "från en annan tid (#{@scenario.plats.niva})" if rnd < 5
     return neutrum ? 'uråldrigt' : 'uråldrig'                          if rnd < 15
     return neutrum ? 'gammalt'   : 'gammal'                            if rnd < 33
     return neutrum ? 'normalt gammalt' : 'normalt gammal'              if rnd < 60
@@ -139,7 +141,7 @@ class Rymdraket < Tabell
     return 'luktar illa'                                                            if rnd < 53
     return 'är slumpmässig'                                                         if rnd < 54
     return 'håller på att falla sönder'                                             if rnd < 55
-    return "utstrålar #{@scenario.stralar.slumpa}"                                  if rnd < 57
+    return "sänder ut #{@scenario.stralar.slumpa}"                                  if rnd < 57
     return 'ser ut som en stridsvagn'                                               if rnd < 58
     return 'har många vapen'                                                        if rnd < 60
     return 'är uppbyggd av moduler'                                                 if rnd < 62
@@ -189,27 +191,34 @@ class Rymdraket < Tabell
     
     prefixes = MATERIALEGENSKAPER
     prefix = prefixes.sample
-    return (prefix + ' ' + mtrl) if rand(100) < 6
+    return (self.boj(prefix, mtrl) + ' ' + mtrl) if rand(100) < 6
     if rand(100) < 6
       prefix2 = prefix
       while prefix2 == prefix do
         prefix2 = prefixes.sample
       end
-      return prefix + ' och ' + prefix2 + ' ' + mtrl
+      return self.boj(prefix, mtrl) + ' och ' + self.boj(prefix2, mtrl) + ' ' + mtrl
     end
     return mtrl
+  end
+  
+  # Böjer en materialegenskap så att den passar materialet
+  def boj(egenskap, material)
+    return Tabell.neutrum(egenskap) if material =~ MATERIAL_ETT
+    return Tabell.plural(egenskap)  if material =~ MATERIAL_FLERA
+    return egenskap
   end
   
   # Tabell 13.3.2 - Flytande material
   def material_floating
     if rand(100)<4
-      mtrl = "vätska med egenskap som #{@scenario.stralar.slumpa}"
+      mtrl = "en vätska med samma egenskaper som #{@scenario.stralar.slumpa}"
     elsif rand(100)<4
-      mtrl = "'#{@scenario.magi.slumpa(true)}'-drog"
+      mtrl = "en drog som ger #{@scenario.magi.slumpa(true)}"
     else
       mtrl = MTRLS_FLOATING.sample
     end
-    mtrl = VATSKEEGENSKAPER.sample + ' ' + mtrl if rand(100) < 13
+    mtrl = self.boj(VATSKEEGENSKAPER.sample, mtrl) + ' ' + mtrl.sub(/\Aen /, '') if rand(100) < 13
     return mtrl
   end
 end

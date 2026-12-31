@@ -15,7 +15,7 @@ class Offer < Tabell
   # Offret som text inne i en mening
   def slumpa
     text, singular = self.send(OFFER_METOD)
-    return text.sub(/\A(Alla|Allt|Befolkningen|Planeten) /){|ord| ord.downcase}
+    return text.sub(/\A(Alla|Allt|Befolkningen|Planeten|Hela) /){|ord| ord.downcase}
   end
   
   def kidnappningsmening
@@ -43,18 +43,18 @@ class Offer < Tabell
     elsif rnd < 50
       # diverse
       stad = RandomName.stad
-      return "#{stad} med alla husen", true if rand(100) < 50
+      return "Hela #{stad} med alla husen", true if rand(100) < 50
       return "Alla som bor i #{stad}", false
     elsif rnd < 80
       # Sak
       planet = @scenario.random_planet
       planet.civilisation ||= @scenario.plats.historie_niva
       planet.attributes << 'Befolkningen saknas'
-      return 'Befolkningen på planeten ' + planet.name + ' som har ' + planet.civilisation, false
+      return "Befolkningen på planeten #{planet.name}, som är på #{@scenario.plats.niva(planet.civilisation)},", false
     else
       # Sak
       planet = @scenario.ny_planet
-      planet_selections = ['Planeten','Allt av värde på planeten','Allt vatten på planten','Alla fordon på','Alla föräldrar',"Allt av #{@scenario.rymdraket.material_hard}"]
+      planet_selections = ['Planeten','Allt av värde på planeten','Allt vatten på planeten','Alla fordon på planeten','Alla föräldrar på planeten',"Allt av #{@scenario.rymdraket.material_hard} på planeten"]
       selection = planet_selections.sample
       planet.attributes << selection + ' är borta'
       return "#{selection} #{planet.name}", true
@@ -66,10 +66,10 @@ class Offer < Tabell
     rnd = rand(100)
     return self.offerperson('vän till gruppen')                                            if rnd < 3
     return self.offerperson('släkting till någon i gruppen')                               if rnd < 7
-    return "befolkningen på planeten #{@scenario.random_planet.name}, som är på #{@scenario.plats.historie_niva}-nivå" if rnd < 9
+    return "befolkningen på planeten #{@scenario.random_planet.name}, som är på #{@scenario.plats.niva}" if rnd < 9
     return "hela staden #{RandomName.stad}, #{%w(med utan).sample} husen"                  if rnd < 10
     return "planeten #{@scenario.random_planet.name}"                                      if rnd < 13
-    return "ett solsystem med #{rand(6)+1} planeter"                                       if rnd < 14
+    return "ett solsystem med #{rand(6)+2} planeter, bland annat #{@scenario.random_planet.name}"                                       if rnd < 14
     return @scenario.rymdraket.slumpa                                                      if rnd < 16
     return 'hela gruppen'                                                                  if rnd < 18
     return 'några av gruppen'                                                              if rnd < 20
@@ -89,11 +89,11 @@ class Offer < Tabell
     return self.offerperson("musiker (#{@scenario.musik.slumpa})")                         if rnd < 44
     return @scenario.brott.annat_mal                                                       if rnd < 45
     return self.offerperson("magiker (#{@scenario.magi.slumpa(true)})")                    if rnd < 46
-    return "#{rand(100)+1} #{@scenario.soldater.slumpa}"                                   if rnd < 47
-    return 'parterna i ett krig'                                                           if rnd < 48
+    return "#{rand(100)+2} #{@scenario.soldater.slumpa}"                                   if rnd < 47
+    return "parterna i ett krig #{@scenario.plats.var_utomhus}"                                                         if rnd < 48
     return "#{(rand(20)+1)*(rand(100)+1)} utövare av #{@scenario.idrott.slumpa}"           if rnd < 49
     return "den onda konungen #{@scenario.ny_person(:is_ond => true, :yrke => 'ond konung', :onda_egenskaper => rand(2)+1).name}" if rnd < 50
-    return "en #{@scenario.random_ras(nil, false).name}"                                   if rnd < 55
+    return "en varelse av rasen #{@scenario.random_ras(nil, false).name}"                                   if rnd < 55
     return "#{rand(100)+1} stycken #{@scenario.random_ras(nil, false).name}"               if rnd < 56
     return self.offerperson("person från #{@scenario.plats.land_el_planet}")               if rnd < 57
     return self.offerperson("snål #{self.ledare}")                                         if rnd < 58
@@ -117,17 +117,17 @@ class Offer < Tabell
     return self.offerperson("tjallare som har tjallat på skurken #{@scenario.skurk.slumpa.name}") if rnd < 77
     return self.offerperson("underbarn (#{@scenario.upptackt.vetenskapsman})")             if rnd < 78
     return self.offerperson("fanatisk #{@scenario.upptackt.vetenskapsman}")                if rnd < 80
-    return self.offerperson("#{@scenario.upptackt.vetenskapsman} på nyckelposition i regeringen i #{@scenario.plats.land}") if rnd < 81
-    return self.offerperson("otroligt rik #{@scenario.upptackt.persontyp}")                if rnd < 82
-    return self.offerperson("rik #{@scenario.upptackt.persontyp}")                         if rnd < 83
+    return self.offerperson("#{@scenario.upptackt.vetenskapsman} på nyckelposition i regeringen #{@scenario.plats.i(@scenario.plats.land)}") if rnd < 81
+    return self.offerperson(Tabell.med_adjektiv('otroligt rik', @scenario.upptackt.persontyp))                if rnd < 82
+    return self.offerperson(Tabell.med_adjektiv('rik', @scenario.upptackt.persontyp))                         if rnd < 83
     return self.offerperson("vanlig människa: #{@scenario.upptackt.persontyp}")            if rnd < 84
     return "en missförstådd övernaturlig varelse (#{@scenario.overnaturligt.monstertyp})"  if rnd < 85
     return "en vänlig övernaturlig varelse (#{@scenario.overnaturligt.monstertyp})"        if rnd < 86
     return "en stormrik övernaturlig varelse (#{@scenario.overnaturligt.monstertyp})"      if rnd < 87
     return self.offerperson("barn som kan #{@scenario.psi.flera(3)}")                      if rnd < 89
-    return self.offerperson("rik #{@scenario.upptackt.persontyp} som kan #{@scenario.psi.slumpa}") if rnd < 90
+    return self.offerperson("#{Tabell.med_adjektiv('rik', @scenario.upptackt.persontyp)} som kan #{@scenario.psi.slumpa}") if rnd < 90
     return self.offerperson("#{@scenario.upptackt.persontyp}, strålskadad av #{@scenario.stralar.slumpa}") if rnd < 91
-    return "en skolklass med #{rand(10)+rand(10)+2} barn"                                  if rnd < 93
+    return "en skolklass med #{rand(10)+rand(10)+2} barn från #{RandomName.stad}"                                  if rnd < 93
     return self.offerperson('rymdprinsessas närmaste väninna')                             if rnd < 94
     return self.offerperson("mystiker från #{@scenario.plats.mytisk_plats}")               if rnd < 95
     return self.offerperson("#{self.ledare} på den mytiska platsen #{@scenario.plats.mytisk_plats}") if rnd < 96

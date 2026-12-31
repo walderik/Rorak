@@ -1,14 +1,14 @@
 # Tabell 26 - PSI-egenskaper
 class Psi < Tabell
-  PSI_EGENSKAPER = ['Höra avlägsna röster','Höra hjälpande röster','Prekognition (se viktiga händelser i framtiden)','Sanndrömmar','ESP','Höra radiovågor',
-                    'Transmutation (förvandla saker till en annan sak)','Se andar','Hypno-suggestioner','Telepati','Telepati','Telepati','Telepati',
-                    'Clairvoyante (se avlägsna föremål eller händelser)','Psykokinesi (förflytta föremål)','Fysisk skyddssköld','Psykisk skyddsköld',
-                    'Psykisk attack','Göra föremål heta/kalla','Deja vu (framtidsminne)','Paraoptik (se med huden)','Framkalla poltergeists','Levitation (sväva)',
-                    'Psykometri (läsa en saks historia eller ägare genom beröring)','Psykopyretik (tända eld på saker)','Göra sig osynlig',
-                    'Tankebilder (ta fotografier av andar eller osynliga väsen)', 'Tur eller otursmanipulator','Kreativitet (skapa grejer ur intet, av ingenting)',
-                    'Okänslig för smärta','Behöver ej mat, dryck eller annat bränsle','Teleportation','Teleportation',
-                    'Påverka centrala kroppsfunktioner, som t ex puls eller andning','Skicka ut hallucinationer','Spränga föremål med tanken',
-                    'Spränga varelser med tanken','Få folks hjärnor att koka','Mesmerism, animalisk magnetism','Fantastisk charm','Stigmatisering']
+  PSI_EGENSKAPER = ['höra avlägsna röster','höra hjälpande röster','prekognition (se viktiga händelser i framtiden)','sanndrömmar','ESP','höra radiovågor',
+                    'transmutation (förvandla saker till en annan sak)','se andar','hypno-suggestioner','telepati','telepati','telepati','telepati',
+                    'clairvoyante (se avlägsna föremål eller händelser)','psykokinesi (förflytta föremål)','fysisk skyddssköld','psykisk skyddssköld',
+                    'psykisk attack','göra föremål heta/kalla','deja vu (framtidsminne)','paraoptik (se med huden)','framkalla poltergeists','levitation (sväva)',
+                    'psykometri (läsa en saks historia eller ägare genom beröring)','psykopyretik (tända eld på saker)','göra sig osynlig',
+                    'tankebilder (ta fotografier av andar eller osynliga väsen)', 'manipulera tur och otur','kreativitet (skapa grejer ur intet, av ingenting)',
+                    'stänga av smärta','klara sig utan mat, dryck och annat bränsle','teleportation','teleportation',
+                    'påverka centrala kroppsfunktioner, som till exempel puls eller andning','skicka ut hallucinationer','spränga föremål med tanken',
+                    'spränga varelser med tanken','få folks hjärnor att koka','mesmerism, animalisk magnetism','fantastisk charm','stigmatisering']
   
   # Tabell 26 - PSI-egenskap
   def slumpa

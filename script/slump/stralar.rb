@@ -1,27 +1,29 @@
 # Tabell 28 - Strålar
 class Stralar < Tabell
-  STRALTYPER = ['Kärleks','Jordbävnings','Teleportations','Döds','Döds','Döds','Värme','Kyl','Pest','Hypnos','Flygnings','Intelligensgivar','Intelligenssugar','Förstelnings','Ljus',
-                'Gravitations','Maser','X','Lasso','Livsenergi',
-                'Antigravitations','Radioktivitets','Orgon','Röntgen','Frys','Energi','Elektricitets','Kraft','Svaghets','Förvirrings','Galenskaps','Förstorings','Förminskning',
-                'Tanke','Laser','Explosions','Traktor- (attraktions, knuff eller drag)','Uran','Svart ljus','Föryngrings','Föråldrings','Tids','Skyddsfälts','Reklam','Dröm',
-                'Osynlighets','Röntgen','Antistrål','Purpur','Mutations','Stress','Lugnande','Aggresivitetsskapande','Glädje']
+  # Första halvan av ordet. De som slutar med bindestreck eller mellanslag skrivs inte ihop med 'strålar'
+  STRALTYPER = ['kärleks','jordbävnings','teleportations','döds','döds','döds','värme','kyl','pest','hypnos','flygnings','intelligensgivar','intelligenssugar','förstelnings','ljus',
+                'gravitations','maser','X-','lasso','livsenergi',
+                'antigravitations','radioaktivitets','orgon','röntgen','frys','energi','elektricitets','kraft','svaghets','förvirrings','galenskaps','förstorings','förminsknings',
+                'tanke','laser','explosions','traktor','uran','svartljus','föryngrings','föråldrings','tids','skyddsfälts','reklam','dröm',
+                'osynlighets','röntgen','antistrålnings','purpur','mutations','stress-','lugnande ','aggressivitetsskapande ','glädje']
   
   # Tabell 28 - strålar
   def slumpa
 #34-35 Slump [Tab. 20.6]
-    return 'Ondskestrålar (-2 HjP/påverkan)' if rand(100) < 2
-    return 'Förvandlings till ' + @scenario.ny_ras.name + '-strålar' if rand(100) < 3
-    return 'Strålar som ger ' + @scenario.psi.slumpa + ' som PSI-kraft' if rand(100) < 3
+    return 'ondskestrålar (-2 HjP/påverkan)'                         if rand(100) < 2
+    return "strålar som förvandlar folk till #{@scenario.ny_ras.name}" if rand(100) < 3
+    return "strålar som ger PSI-kraften '#{@scenario.psi.slumpa}'"    if rand(100) < 3
     
-    out   = @scenario.magi.slumpa(true).capitalize if rand(100) < 3
-    out ||= @scenario.musik.slumpa.capitalize   if rand(100) < 3
-    out ||= @scenario.annan_handelse.kanslor.capitalize if rand(100) < 3
-    out ||= @scenario.mutation.mutationsperiod + ' ' + @scenario.mutation.slumpa if rand(100) < 3
-
-    rays = STRALTYPER
-    
-    out ||= rays.sample
-    out += '- och ' + rays.sample if rand(100) < 10
-    return out + '-strålar'
+    typ = STRALTYPER.sample
+    ut   = "strålar av #{@scenario.magi.slumpa(true)}"            if rand(100) < 3
+    ut ||= "strålar av #{@scenario.musik.slumpa}"                 if rand(100) < 3
+    ut ||= "strålar som väcker #{@scenario.annan_handelse.kanslor}" if rand(100) < 3
+    ut ||= "strålar som får folk att #{@scenario.mutation.mutationsperiod} #{@scenario.mutation.slumpa}" if rand(100) < 3
+    if rand(100) < 10
+      return "#{ut} och #{typ}strålar" if ut
+      forsta = STRALTYPER.sample
+      return forsta.sub(/([^ -])\z/, '\1-').sub(/ \z/, '') + " och #{typ}strålar" if forsta != typ
+    end
+    return ut || typ + 'strålar'
   end
 end
