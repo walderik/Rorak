@@ -107,7 +107,7 @@ class Person
     @name = @options[:name] || "#{(@options[:is_man] ? RandomName.boy(ledare) : RandomName.girl(ledare))} #{RandomName.last}"
     
     @typ = Tabell.stor(@options[:typ]) if @options[:typ].present?
-    @typ ||= self.get_typ
+    @typ ||= self.typ_efter_yrke(@options[:yrke]) || self.get_typ
     @yrke = Tabell.stor(@options[:yrke]) if @options[:yrke].present?
     
     unless options[:stubb]
@@ -115,7 +115,7 @@ class Person
       @relation = self.relation if @options[:har_relation]
     
       @skp = @options[:is_ond] ? self.get_skp(@options[:ar_rymdskurk]) : -self.get_skp(false)
-      @skp += self.get_skp(false) if @typ.include?('android') && @skp > 0 # Alla vet att androider är extra onda
+      @skp += self.get_skp(false) if @typ =~ /\bandroid\b/i && @skp > 0 # Alla vet att androider är extra onda
       @skp += @options[:skp_bonus].to_i
       @options[:is_ond] = false if @skp < 0 && @options[:is_ond]
       
@@ -155,6 +155,8 @@ class Person
     @options[:onda_egenskaper].to_i.times do
       @attributes << self.ond_egenskap
     end
+    # Robotar och androider kan göra sådant som människor inte kan
+    @no_skills = !@options[:stubb] && self.robot_eller_android? ? @scenario.ofardighet.slumpa(self.robottyp, (@typ =~ /\bandroid\b/i).present?) : Array.new
     @tillhall = @options[:tillhall]
     # Ta sist reda på var personen bor, om ens känt
     @boplatser << @options[:boplats] if  @options[:boplats].present?
@@ -193,6 +195,7 @@ class Person
       out.concat Utskrift.falt('Bor',       @boplatser.first, bredd)
     end
 #    out << ' - MONSTER' if self.is_a?(Monster)
+    out.concat Utskrift.lista('Ofärdigheter', self.ofardigheter, bredd)
     out.concat Utskrift.lista('Information', self.attributes.uniq, bredd)
     if self.sidekicks.present?
       out << ''
@@ -262,6 +265,32 @@ class Person
     return typ
   end
   
+  
+  # Den som är till exempel kockrobot eller förklädd android till yrket skall också vara det
+  def typ_efter_yrke(yrke)
+    return 'Android' if yrke =~ /\A(\S+ )?android\b/i
+    return "Robot - #{$1.capitalize}" if yrke =~ /\A(?:\S+ )?(\S+robot)(?=\z|,| som )/i
+    return nil
+  end
+  
+  def robot_eller_android?
+    return (@typ =~ /\b(robot|android)\b/i).present?
+  end
+  
+  # Bara robotar, androider och BeM:ar har ofärdigheter. En BeM har samma som resten av sin ras
+  def ofardigheter
+    ras = @ras || @scenario.raser[@typ[/\Abem - (.+)\z/i, 1]]
+    return ras.present? ? ras.no_skills : @no_skills
+  end
+  
+  # Vilken sorts robot det är, till exempel 'kock'. Står i typen eller i yrket
+  def robottyp
+    [@typ.sub(/\A.*\brobot - /i, ''), @yrke.to_s.sub(/\A(galen|besatt) /i, '')].each do |text|
+      typ = text.downcase[/\A(.+)robot\b/, 1]
+      return typ if typ.present? && @scenario.ofardighet.efter_robottyp(typ).present?
+    end
+    return nil
+  end
   
   def han_hon
     return @options[:is_man] ? 'han' : 'hon'

@@ -27,6 +27,7 @@ class Scenario
   require 'script/slump/plats'
   require 'script/slump/stralar'
   require 'script/slump/vittne'
+  require 'script/slump/ofardighet'
   
   require 'script/slump/utskrift'
   require 'script/slump/random_name'
@@ -66,12 +67,13 @@ class Scenario
   #  26 PSI            psi.rb
   #  27 Plats          plats.rb           27.1 Land, 27.2 Historienivå, 27.3 Mystiskt land, 27.4 Land eller planet, och var något ligger
   #  28 Strålar        stralar.rb
+  #  -  Ofärdigheter   ofardighet.rb      För robotar och androider. BeM:ar har sina i bem.rb
   #  -  Vittnen        vittne.rb          Egen tabell, används av 1 Kidnappning, 6 Brott och 9 Övernaturligt
   
   attr_reader :planets, :npcer, :raser
   attr_reader :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :falla, :olycka,
               :overnaturligt, :annan_handelse, :skurk, :rymdskurk, :rymdraket, :magi, :bioniskt, :djur,
-              :sak, :musik, :soldater, :mutation, :idrott, :psi, :plats, :stralar, :vittne
+              :sak, :musik, :soldater, :mutation, :idrott, :psi, :plats, :stralar, :vittne, :ofardighet
   
   def initialize(seed = nil)
     # Spara och skriv ut fröet som faktiskt används, så att samma scenario kan tas fram igen med Scenario.new(frö)
@@ -105,6 +107,7 @@ class Scenario
     @plats          = Plats.new(self)
     @stralar        = Stralar.new(self)
     @vittne         = Vittne.new(self)
+    @ofardighet     = Ofardighet.new(self)
   end
   
   # Töm registren över planeter, personer och raser

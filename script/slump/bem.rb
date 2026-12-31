@@ -76,8 +76,9 @@ class Bem
   NO_SKILLS = ['Bränna','Dela sig','Pansar','Explodera','Flyga','Radiovågor','Regenerera','Rymdtidsvävshoppa','Krossa','Röntgensyn','Kärnreaktion','Svälla','Tända eld',
                'Krympa','Mala','Titta långt','Titta nära','Målsöka','Värme','Kyla','Osynlighet','Äta fiender','Slemma','Bli vätska','Ostoppbar','Telepati','Studsa',
                'Ignorera gravitationen','Skjuta projektiler']
-  OVANLIGA_NO_SKILLS = ['Osårbar','Ge energi','Regenerera','Gudsemulering','Räkna svåra tal','Mångdimensionalogi','Visa rörliga bilder','Katalysera','Förtunna sig',
-                        'Månggenerationsminne','Spå framtiden','Klona sig','Bygga kopior av sig själv','Skapa liv','Byta kropp']
+  CHANS_ROBOT_OFARDIGHET = 25 # Procents chans att en slumpad ofärdighet är en som robotar eller androider brukar ha
+  OVANLIGA_NO_SKILLS = ['Osårbar','Ge energi','Regenerera','Gudsemulering (%{gud})','Räkna svåra tal','Mångdimensionalogi','Visa rörliga bilder','Katalysera','Förtunna sig',
+                        'Månggenerationsminne','Spå framtiden','Klona sig','Bygga kopior av sig själv','Skapa liv','Byta kropp med %{djur}']
   
   def initialize(scenario, is_befolkning, set_fortplantning=false)
     @scenario = scenario
@@ -268,8 +269,9 @@ class Bem
       @kommunikation = self.get_kommunikation if rand(100) < 15
       self.set_estetik
       @siz = ['','','','ganska ','väldigt ','mycket '].sample + self.storlek
-      @no_skills << 'Ge ' + energi
-      @no_skills << 'Neutralisera '+energi   if rand(100) < 40
+      ren_energi = energi.sub(/(fält|aktivitet|gravitation)s\z/){ $1 } # Utan s, 'ljusfälts' passar bara i 'ljusfälts-varelser'
+      @no_skills << 'Ge ' + ren_energi
+      @no_skills << 'Neutralisera '+ren_energi   if rand(100) < 40
       @no_skills << 'Regenerera'             if rand(100) < 30
       return "#{color.capitalize} #{energi}-varelser"
     elsif rnd < 27
@@ -673,6 +675,7 @@ class Bem
       no_skill = Bem.no_skill(@scenario)
       @no_skills << no_skill unless @no_skills.include? no_skill
     end
+    @no_skills = @no_skills.map{|no_skill| Tabell.stor(no_skill)}.uniq
   end
   
   # Tabell 20.3 - Estetik
@@ -714,6 +717,7 @@ class Bem
   
   # Nya slumpsaker
   def Bem.no_skill(scenario)
+    return scenario.ofardighet.fran_robot_eller_android if rand(100) < CHANS_ROBOT_OFARDIGHET
     if rand(100) < 60
       return NO_SKILLS.sample
     end
@@ -726,8 +730,8 @@ class Bem
     return 'Förvandla vätska till ' + scenario.rymdraket.material_floating if rand(100) < 4
     return 'Spruta ' + scenario.rymdraket.material_floating                if rand(100) < 4
     if rand(100) < 80
-      return OVANLIGA_NO_SKILLS.sample
+      return scenario.ofardighet.fyll(OVANLIGA_NO_SKILLS.sample)
     end
-    return ['Komma på lösning av scenario','Resa i tiden'].sample
+    return scenario.ofardighet.fyll(['Komma på lösning av scenario','Resa i tiden till %{tid}'].sample)
   end
 end
