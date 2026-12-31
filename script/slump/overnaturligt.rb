@@ -5,7 +5,8 @@ class Overnaturligt < Tabell
   
   # Tabell 9 - Övernaturligt
   def slumpa
-    return [self.text, "Platsen är #{@scenario.plats.slumpa}", "Den som upptäcker det är #{@scenario.roll(@scenario.upptackt.persontyp)}"].map{|line| self.mening(line)}
+    return [self.text, "Platsen är #{@scenario.plats.slumpa}", "Den som upptäcker det är #{@scenario.roll(@scenario.upptackt.persontyp)}"].map{|line| self.mening(line)} +
+           @scenario.vittne.slumpa(:overnaturligt)
   end
   
   # Tabell 9 - Övernaturligt. Bara själva händelsen

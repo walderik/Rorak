@@ -79,7 +79,7 @@ class Utskrift
     self.rubrik("Scenario: #{@scenario.handelsenamn(huvud)}")
     puts Utskrift.radbryt('Det här är huvuduppgiften, det som spelet går ut på att lösa.')
     puts
-    puts Utskrift.radbryt(texter.first)
+    self.skriv_stycken(texter.first)
     self.skriv_sidohandelser(sidohandelser, texter.drop(1))
     self.skriv_register(texter.join(' '))
   end
@@ -95,7 +95,15 @@ class Utskrift
     typer.each_with_index do |typ, i|
       puts
       puts Utskrift.namn(@scenario.handelsenamn(typ))
-      puts Utskrift.radbryt(texter[i])
+      self.skriv_stycken(texter[i])
+    end
+  end
+  
+  # Skriv ut en löpande text. Varje radbrytning i texten blir ett nytt stycke
+  def skriv_stycken(text)
+    text.split("\n").each_with_index do |stycke, i|
+      puts if i > 0
+      puts Utskrift.radbryt(stycke)
     end
   end
   

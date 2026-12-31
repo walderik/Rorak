@@ -9,7 +9,7 @@ class Offer < Tabell
     skurk = @scenario.skurk.slumpa
     lines << "Bakom det hela ligger skurken #{skurk.name}"
     lines << "Skurkens tillhåll är #{skurk.tillhall}" if skurk.tillhall.present?
-    return lines.map{|line| self.mening(line)}
+    return lines.map{|line| self.mening(line)} + @scenario.vittne.slumpa(:kidnappning, skurk)
   end
   
   # Offret som text inne i en mening

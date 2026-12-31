@@ -4,8 +4,9 @@ class Brott < Tabell
   def slumpa
     typ, har_skurk = self.brottstyp
     lines = ["Ett brott har begåtts: #{typ}", "Offret är #{@scenario.offer.offer_tabell}"]
-    lines << "Bakom brottet ligger skurken #{@scenario.skurk.slumpa.name}" if har_skurk
-    return lines.map{|line| self.mening(line)}
+    skurk = @scenario.skurk.slumpa if har_skurk
+    lines << "Bakom brottet ligger skurken #{skurk.name}" if har_skurk
+    return lines.map{|line| self.mening(line)} + @scenario.vittne.slumpa(:brott, skurk)
   end
   
   # Bara själva brottet som text

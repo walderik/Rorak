@@ -57,8 +57,8 @@ class Person
   SLAKTEGENSKAPER = %w(elak snäll älskad givmild generös snål tjuvaktig lättglömd elak snäll nära skämtsam lömsk)
   RELATIONER = ['God vän med','Bästa vän med','Fiende till','Dödsfiende till','Skolkamrat med','Kusin till','Hatar','Förälskad i','Syssling till']
   SLA_SATT = %w(rasande lugnt iskallt överraskande kreativt brutalt sadistiskt)
-  ONDA_EGENSKAPER = ['Galen','Schizofren','Hungrig','Paranoid','Giftassugen','Matematiker','Var tidigare %{brottsling}','Är %{brottsling2}','Sexfixerad','Fanatisk %{samlar}samlare',
-                     'Maktgalen','Död','Fult ansikte','Äckligt skratt','Plötsliga raserianfall','Tenderar att straffa alla som säger emot på ett %{satt} sätt','Känd %{samlar2}samlare',
+  ONDA_EGENSKAPER = ['Galen','Schizofren','Hungrig','Paranoid','Giftassugen','Matematiker','Var tidigare %{brottsling}','Är %{brottsling}','Sexfixerad','Fanatisk %{samlar}samlare',
+                     'Maktgalen','Död','Fult ansikte','Äckligt skratt','Plötsliga raserianfall','Tenderar att straffa alla som säger emot på ett %{satt} sätt','Känd %{samlar}samlare',
                      'Talar på ett %{satt} sätt', 'Gillar att leka katt och råtta med fiender','Tycker om att plåga oskyldiga','Dolda tentakler','Sinne för dramatik','Tränar jaktfalkar',
                      'Estetikmotiverad','Talför (ormstunga)','Äckliga fysiska vanor','Stammar i ilska','Taskig barndom','Hobbypatolog','Älskar tåg','Tycker om att glänsa','Äter rått kött','Ekonom',
                      'Skrytsam','Genomför sina planer på ett %{satt} sätt','Sprängämnesexpert','Älskar explosioner','Röker cigarrer','Har lapp för ögat','Har en guldtand','Pratar gnälligt',
@@ -70,7 +70,13 @@ class Person
                      'Ädel','Älskar att låta folk vänta','Älskar gåtor','Gör practical jokes mot fiender','Ansikte som liknar en dödskalle','Lögnare','Manipulatör','Nedvärderar andra',
                      'Fascinerad av smärta','Flottigt hår','Vassa armbågar','Bär prydnadssvärd','Lismande','Bjuder på godis vid gott humör','Hatar potatis','Alkoholiserad','Röker opium',
                      'Har en stark säkerhetstjänst','Har kalla händer','Fascist','Luktar sur mjölk','Skatteindrivare','Njuter av andras olycka','Snål',
-                     'Stjäl gärna från barn','Sjunger och sjunger falskt','Älskar parader','Har kalla händer','Har lysande ögon','Har hederskodex','Vill rädda världen','Groteskt fet']
+                     'Stjäl gärna från barn','Sjunger och sjunger falskt','Älskar parader','Har kalla händer','Har lysande ögon','Har hederskodex','Vill rädda världen','Groteskt fet',
+                     'Använder ofta %{sak}','Hatar %{enkel_sak}',
+                     'Klappar ständigt %{djur} i knät','Spelar orgel mitt i natten','Talar om sig själv i tredje person','Bär mask och tar aldrig av den',
+                     'Lämnar alltid %{enkel_sak} som visitkort på brottsplatsen','Blev utskrattad av vetenskapsakademin och skall visa dem allihop',
+                     'Vill gifta sig med en rymdprinsessa, vare sig hon vill eller inte','Svär hämnd på %{fiende}','Vill byta ut mänskligheten mot %{bem}',
+                     'Bygger ett jättelikt monument av %{material} över sig själv','Lämnar alltid hjältarna ensamma i dödsfällan','Har en stor röd självförstöringsknapp i sitt tillhåll',
+                     'Har en dubbelgångare som tar smällarna','Flyr alltid i sista stund genom en lönndörr','Är livrädd för %{flera_djur}','Visar gärna fångar hela sin plan på en karta']
   HENCHMAN_EGENSKAPER = ['lojal','hjälpsam','inställsam','inkompetent','sadistisk','småleende','ointelligent','girig','lismande','skjutglad','tystlåten','har ett gnisslande skratt','fnittrar lätt',
                          'hatisk','ganska snäll','sadomasochist','masochist','oskicklig','luktar illa','mutbar','oförmögen att följa order','oduglig','stabil','överskattar sin förmåga',
                          'illojal','solidarisk','trofast','kamratlig','spelat vänlig','tillgiven','schysst','trogen','trofast','renhårig','plikttrogen','yrkeskriminell','Har en fobi mot %{fobi}',
@@ -376,12 +382,29 @@ class Person
     return "Döljer en hemlighet: #{@scenario.upptackt.text}"                               if rnd < 43
     return "Planerar en katastrof: #{@scenario.naturkatastrof.katastroftyp}"               if rnd < 44
     
-    sla_satt = SLA_SATT.sample
-    val = Tabell.fyll(ONDA_EGENSKAPER,
-            :brottsling => BROTTSLINGSTYPER.sample, :brottsling2 => BROTTSLINGSTYPER.sample, :samlar => SAMLA.sample,
-            :satt => sla_satt, :samlar2 => SAMLA.sample, :fobi => FOBITYPER.sample)
-
-    return val.sample
+    # Välj egenskapen först, så att det bara slås på de tabeller som just den behöver
+    return ONDA_EGENSKAPER.sample.gsub(/%\{(\w+)\}/){ self.ond_detalj($1.to_sym) }
+  end
+  
+  # Slå fram det som skall stå i en lucka i ONDA_EGENSKAPER
+  def ond_detalj(lucka)
+    case lucka
+    when :brottsling then return BROTTSLINGSTYPER.sample
+    when :samlar     then return SAMLA.sample
+    when :satt       then return SLA_SATT.sample
+    when :fobi       then return FOBITYPER.sample
+    when :sak        then return @scenario.sak.slumpa
+    when :enkel_sak  then return @scenario.sak.slumpa(false)
+    when :djur       then return Tabell.en(@scenario.djur.slumpa(true))
+    when :flera_djur then return @scenario.djur.slumpa(false)
+    when :material   then return @scenario.rymdraket.material_hard
+    when :bem        then return "BeM av rasen #{@scenario.random_ras((@ras.name if @ras.present?), false).name}"
+    when :fiende
+      roll   = @scenario.upptackt.persontyp
+      person = @scenario.ny_person(:yrke => roll, :is_ond => false, :ar_rymdskurk => false)
+      person.attributes << "#{self.name} har svurit att hämnas på #{person.han_hon == 'han' ? 'honom' : 'henne'}"
+      return "#{person.name} (#{roll})"
+    end
   end
   
   def sidekick(ond)
