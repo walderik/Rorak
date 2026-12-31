@@ -2,42 +2,53 @@
 
 class Scenario
   require 'script/slump/diverse'
+  require 'script/slump/saker'
+  require 'script/slump/roller'
+  require 'script/slump/orsaker'
+  require 'script/slump/handelser'
+  require 'script/slump/helascenariot'
   
   require 'script/slump/random_name'
   require 'script/slump/bem'
   require 'script/slump/planet'
+  require 'script/slump/rymdraket'
+  require 'script/slump/krig'
   require 'script/slump/himlakropp'
   require 'script/slump/person'
   require 'script/slump/monster'
   
   include Diverse
+  include Saker
+  include Roller
+  include Orsaker
+  include Handelser
+  include HelaScenariot
 
-  #  01-15 Kidnappning [Tab 1]
-  #  15-30 Invasion        [Tab 2]
-  #  31-45 Krig            [Tab 3] 
-  #  46-55 Naturkatastrof  [Tab 4]
-  #  56-60 Upptäckter      [Tab 5]
-  #  61-75 Brott           [Tab 6]
-  #  76-80 Fälla           [Tab 7]
-  #  81-85 Olycka          [Tab 8]
-  #  86-95 Övernaturligt   [Tab 9]
-  #  96-00 Annat           [Tab 10]
   def initialize(seed = nil)
     # Spara och skriv ut fröet som faktiskt används, så att samma scenario kan tas fram igen med Scenario.new(frö)
     @seed = seed || rand(1_000_000_000)
     srand(@seed)
     puts "Frö: #{@seed}"
-#    @planets = Hash.new
-#    @npcer = Hash.new
-#    @raser = Hash.new
+    self.nollstall
+  end
+  
+  # Töm registren över planeter, personer och raser
+  def nollstall
+    @planets = Hash.new
+    @npcer = Hash.new
+    @raser = Hash.new
+    @unika_raser = Array.new
   end
   
   # Hämta ett scenarioförslag
   def go
-    @planets = Hash.new
-    @npcer = Hash.new
-    @raser = Hash.new
-    @unika_raser ||= Array.new
+    self.nollstall
+    self.skriv_scenario
+  end
+  
+  # Prova enstaka tabeller. Det här är vad go gjorde innan tabell 0.1 och 0.2 fanns
+  def prova_tabeller
+    self.nollstall
     
 #    10.times do
 #      puts self.katastroftyp
@@ -61,7 +72,8 @@ class Scenario
 #    self.ny_person
 #    self.ny_person
     self.ny_person
-    self.ny_person(:ar_rymdskurk => true)
+    self.ny_skurk
+    self.ny_rymdskurk
     self.ny_person(:ar_magiker => true)
 #    self.ny_planet
 #    self.ny_planet
@@ -72,42 +84,7 @@ class Scenario
 #    self.ny_ras
 #    self.ny_ras
 
-
-    if @npcer.present?
-      puts
-      puts 'Personer:'
-      @npcer.each_key do |key|
-        puts @npcer[key].to_s
-        puts
-      end
-    end
-    if @planets.present?
-      puts
-      puts 'Planeter:'
-      puts "Observera att en befolkning på en planet kan ha en annan nivå av civilisation än resten av rasen. Det gäller speciellt människor som har spritt sig mycket genom årtusendena."
-      puts
-      @planets.each_key do |key|
-        puts @planets[key].to_s
-        puts
-      end
-    end
-    if @raser.present?
-      puts
-      puts 'Raser:'
-      @raser.each_key do |key|
-        puts '== ' + @raser[key].to_s
-        puts
-      end
-    end
-  end
-  
-  def kidnappning
-    lines = Array.new
-    what = %w(bortrövad kidnappad kidnappad bortförd stulen).sample
-    victim, singular = offer
-    lines << [victim, 'har blivit', what]
-    texts = lines.map{|text| text.join(' ') + '.'}
-    return texts
+    self.skriv_register
   end
   
   # Returnerar vad som är offer och om det är en eller flera
@@ -211,29 +188,4 @@ class Scenario
     @raser[bem.name] = bem
   end
   
-end   
-
-
-
-# Krig är ofta förekommande
-class Krig
-  attr_accessor :type
-  def initialize
-    @type = ['Krig','Krig','Krig','Krig','Inbördeskrig','Krig som egentligen är ett missförstånd','Hemligt krig','Krig som dom deltagande inte känner till'].sample
-  end
-  
-  def to_a
-    out = [@type]
-#      out << "Kön: " + (@is_man ? "Man" : "Kvinna")
-#      out << "Relation: " + [han_hon.capitalize, 'är', @relation].join(' ')
-    return out
-  end
-  
-  def to_s
-    return self.to_a.join("\r\n")
-  end
-  
-  def part
-    return 'Rymdmonsterras med civ '
-  end
 end

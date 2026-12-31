@@ -51,7 +51,7 @@ class Person
              BEM kylskåpsmagnets handduks cyklar slem amorin souvenir ordspråks gåt)
       
   
-  attr_accessor :name, :relation, :magi, :skp, :typ, :ras, :alignment, :ond_religion, :attributes, :sidekicks, :boplatser, :skills
+  attr_accessor :name, :relation, :magi, :skp, :typ, :ras, :alignment, :ond_religion, :attributes, :sidekicks, :boplatser, :skills, :yrke, :tillhall
   
   def initialize(options)
     options ||= Hash.new
@@ -75,6 +75,7 @@ class Person
     
     @typ = @options[:typ].titleize if @options[:typ].present?
     @typ ||= self.get_typ
+    @yrke = @options[:yrke].sub(/\A./){|c| c.upcase} if @options[:yrke].present?
     
     unless options[:stubb]
       @level += rand(10) if self.is_a?(Monster)
@@ -117,12 +118,17 @@ class Person
         end
       end
     end
+    # Extra onda egenskaper för vissa skurktyper
+    @options[:onda_egenskaper].to_i.times do
+      @attributes << self.ond_egenskap
+    end
+    @tillhall = @options[:tillhall]
     # Ta sist reda på var personen bor, om ens känt
     @boplatser << @options[:boplats] if  @options[:boplats].present?
     while rand(100) < 25 && @boplatser.length < 3
       somewhere = nil
       somewhere   = @scenario.mytisk_plats     if rand(100)<2
-      somewhere ||= @scenario.plats            if rand(100)<500
+      somewhere ||= @scenario.plats            if rand(100)<50
       somewhere ||= RandomName.stad            if rand(100)<15
       somewhere ||= @scenario.land_el_planet # Anropa bara den här metoden en gång för den kan skapa en ny planet i ett anrop
       @boplatser << somewhere
@@ -146,6 +152,7 @@ class Person
     out << 'Ond/God:     ' + @alignment.capitalize
     out << 'Skurkpoäng:  ' + @skp.to_s if @skp > 0
     out << 'Hjältepoäng: ' + (-@skp).to_s if @skp < 0
+    out << 'Tillhåll:    ' + @tillhall if @tillhall.present?
     out << 'Bor:         ' + @boplatser.join(', ') if @boplatser.present?
 #    out << ' - MONSTER' if self.is_a?(Monster)
     self.attributes.uniq.each do |attribute|
@@ -210,7 +217,7 @@ class Person
       typ << (' - ' + robot_typ)
       @yrke = robot_typ
     elsif typ == 'Människa' || typ == 'Android'
-      @yrke = Person::YRKEN.sample
+      @yrke = (rand(100) < 20) ? @scenario.vetenskapsman.sub(/\A./){|c| c.upcase} : Person::YRKEN.sample
     end
     return typ
   end
@@ -253,29 +260,10 @@ class Person
   
   # Tabell 25 - Ond Egenskap
   def ond_egenskap
-    # Annan brottskarriär [Tab. 11]
-#    23 Bionisk kroppsdel [Tab. 15]
-#    30 Galen fanatisk forskare [Tab. 5.1]
 #    32 Eg. övernaturlig [Tab. 9.1]
 #    39 Annan egenskap [Tab. 20.6]
-#    43 Hatar... [Tab. 3.2] - Part i krig
-#    44 Hatar Tabell 17 - Sak
 #    46 Hatar... [Tab. 1.2]
-#    49 General [Tab. 19]
-#    50 Förvarar ett kidnappningsoffer i sin källare [Tab. 1, utom [Tab. 11]]
-#    58 Samlar... [Tab. 17] - Sak
-#    60 Har en skurkaktig medhjälpare [Tab. 11]
-#    62 Rutten kroppsdel [Tab. 21.1]
 
-#    64 Verktygsmördare [Tab. 17.2]
-#    65 Döljer en hemlighet [Tab. 5]
-#    67 Planerar en katastrof [Tab. 4.1]
-#    69 Har en skurkaktig släkting [Tab. 1.1] + [Tab. 11]
-#    70 Har mördat en släkting [Tab. 1.1]
-#       Äger en hemlig trupp med [1D100] soldater som används vid personlig fara [Tab. 19]
-#    81 Har mördat en person [Tab. 5.2]
-#    82 Amatörforskare [Tab. 5.1]
-#    83 Har en slav [Tab. 5.2]
     rnd = rand(120)
     return "Spelar #{@scenario.musik}"                    if rnd < 1
     return "Till hälften #{@scenario.djur(true)}"         if rnd < 2
@@ -329,6 +317,31 @@ class Person
     end
     return "Har #{@scenario.kroppsdel} av #{@scenario.material_hard}" if rnd < 25
     return "Har ruttet #{@scenario.kroppsdel.capitalize}"             if rnd < 26
+    
+    return "General över #{@scenario.soldater}"                       if rnd < 27
+    return "Äger en hemlig trupp (#{rand(100)+1} st) som används vid personlig fara: #{@scenario.soldater}" if rnd < 28
+    return "Har #{@scenario.bionisk_sak}"                             if rnd < 29
+    return "Galen och fanatisk #{@scenario.vetenskapsman}"            if rnd < 30
+    return "Hatar #{@scenario.sak(false)}"                            if rnd < 31
+    return "Samlar på allt som liknar #{@scenario.sak(false)}"        if rnd < 32
+    return "Verktygsmördare (använder #{@scenario.verktyg(false)})"   if rnd < 33
+    return "Amatörforskare (#{@scenario.vetenskapsman})"              if rnd < 34
+    return "Har också en annan brottskarriär (#{@scenario.skurktyp[:yrke]})" if rnd < 35
+    if rnd < 36
+      skurk = @scenario.ny_skurk(:attributes => ["Skurkaktig medhjälpare till #{self.name}"])
+      return "Har en skurkaktig medhjälpare (#{skurk.name})"
+    end
+    if rnd < 37
+      skurk = @scenario.ny_skurk(:attributes => ["Släkt med #{self.name}"])
+      return "Har en skurkaktig släkting (#{skurk.name})"
+    end
+    return "Har mördat en släkting (#{self.slakting})"                if rnd < 38
+    return "Har mördat en #{@scenario.persontyp}"                     if rnd < 39
+    return "Har en slav (#{@scenario.persontyp})"                     if rnd < 40
+    return "Hatar alla som är #{@scenario.parttyp}"                   if rnd < 41
+    return "Förvarar ett kidnappningsoffer i sin källare: #{@scenario.offer_tabell}" if rnd < 42
+    return "Döljer en hemlighet: #{@scenario.upptackt_text}"          if rnd < 43
+    return "Planerar en katastrof: #{@scenario.katastroftyp}"         if rnd < 44
     
     sla_satt = %w(rasande lugnt iskallt överraskande kreativt brutalt sadistiskt).sample
     val = ['Galen','Schizofren','Hungrig','Paranoid','Giftassugen','Matematiker',"Var tidigare #{BROTTSLINGSTYPER.sample}","Är #{BROTTSLINGSTYPER.sample}",'Sexfixerad',"Fanatisk #{SAMLA.sample}samlare",

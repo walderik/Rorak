@@ -34,14 +34,30 @@ module Diverse
                    'Monsterön','Dödskalleön','Moreaus ö','Axis mundi (center av Jorden mellan Himlen och Helvetet)','Elysium','Livets källa','Hel','Iram','Area 51']
   
   
+  # Tabell 10.4 - Tidshopp
+  TIDSHOPP = ['Sherlock Holmes London','Odysséns tid','Napoleons Frankrike','Iliaden (Trojas fall)','Platons Grekland','Djingis Khans Mongoliet','Faraonernas Egypten',
+              'ett vikingatåg','Vilda Västern med alla berömda skurkar','medeltiden med riddare och alkemister','Cyrano de Bergeracs Paris','Neros Rom',
+              'pirateran med Kapten Blod och gänget','Hitlertyskland','Kommunistryssland','korstågen med Rikard Lejonhjärta','Robin Hoods England','Padmasambhavas Tibet',
+              'Buddhas Indien','Jesus Jerusalem']
+  
+  # Tabell 10.5 - Livets mening
+  LIVETS_MENING = ['Bibeln','fågelsträck','rätt kost','en balanserad livshållning','den inneboende synergin i varandet och vetandet','en gammal möglig bok','stjärnornas läge',
+                   'medvetandets inre skikt','tidigare liv','rekursivt leverne','11:11','god mat och glad sång','harmoni och kärlek','kreativt skapande','valars sång','pengar',
+                   'det första gryende morgonljuset','den ständigt överlevande klättrande kampen','Rödluvan och Vargen','sökandet efter vishet i sig','varandet framför vetandet',
+                   'vetandet framför varandet','en god natts sömn efter en god dags hårt och dygdigt arbete','renlighet','att vörda Gud i evinnerligheters evinnerligheter',
+                   'att ta det piano','sex','varje gruskorn','den inneboende heligheten i talet 7','atomernas sång']
+  
   # Tabell 3.2.1
   # Olika raser / folk och liknande som kan användas här och där. Mest som parter i krig.
   def ras
-#    46-52 Invasionsarme som har kämpat vidare/försöker på annan plats [Tab. 2]
-#    60-66 1D6 Rymdskurkar [Tab. 12]
-#    67-70 Rymdskurk, 1 st [Tab. 12]
 #    71-72 PSI-kunniga människor [Tab. 26] med ursprung från [Tab. 27.1]
-#    95-96 Forskargrupp [Tab. 5.1]
+    if rand(100) < 5
+      skurkar = Array.new(rand(100) < 60 ? rand(6)+1 : 1){ self.ny_rymdskurk.name }
+      return "Rymdskurken #{skurkar.first}" if skurkar.length == 1
+      return "Rymdskurkarna #{skurkar.join(', ')}"
+    end
+    return "En forskargrupp ledd av en #{self.vetenskapsman}" if rand(100) < 2
+    return "En gammal invasionsarmé som försöker igen: #{self.invasionsstyrka.chomp(',')}" if rand(100) < 5
     rnd = rand(100)
     if rnd < 13
       ras = self.random_ras(nil, true)
@@ -95,17 +111,10 @@ module Diverse
   # Tabell 4.1 - Katastroftyp
   def katastroftyp
 # -------    Tabell 27 är self.plats
-    #  13-15 Fruktansvärd farsot drabbar... [Tab. 4.1.2]
-    #  22-24 Den Babyloniska språkförbistringen drabbar [Tab. 4.1.2]
     #  25-27 Universum kolliderar med ett annat universum [Tab. 4.1.1]
-    #  31-33 Reklamen uppfinns av falsk företagsledare, [Tab. 1.3] är egentligen [Tab. 11] på plats [Tab. 27]
-    #  34-36 Massiv våg av otur drabbar... [Tab. 4.1.2]
-    #  37-39 Porrtidningen uppfinns av [Tab. 11] i [Tab. 27]
-    #  55-57 Ond Gud [Tab. 9.2] vill börja om från begynnelsen och [Tab. 4.1.1]
     #  58-60 Slå 1D3+1 ggr till på Tabellen, men platsen är densamma
     #  79-81 Regn av purpurstenar som orsakar sjukdom sänds ut av Rymdhärskare (GO?), [Tab. 27] och [Tab. 1.3]
-    #  98-00 Vetenskapsman [Tab. 5.1, +25 SkP] tröttnar på livet och sabbar allt [Tab. 4.1.1]
-    rnd = rand(32)
+    rnd = rand(39)
     # Ta 3% i varje steg
     return "Harmoniska svängningar i realiteten får universum att börja spricka och gå under. #{self.universums_slut}" if rnd < 3
     if rnd < 7 # Special för om något händer med en planet så vi bara plockar fram en planet i koden.
@@ -152,7 +161,14 @@ module Diverse
     return "En jätteinsektinvasion drabbar #{self.plats} med #{self.insekt(false)}."  if rnd < 29
     return "Jättelika #{self.mamalian(false)} anfaller och invaderar #{self.plats}."  if rnd < 30
     return "Alla i #{self.land} drabbas av ett gasmoln som får dem att #{self.mutation}" if rnd < 31
-    return "Alla i #{self.plats} drabbas av ett regn av #{regns.sample} som får dem att #{self.mutationsperiod} kunna #{self.mutation}"
+    return "Alla i #{self.plats} drabbas av ett regn av #{regns.sample} som får dem att #{self.mutationsperiod} kunna #{self.mutation}" if rnd < 32
+    return "Reklamen uppfinns vid #{self.plats} av en falsk företagsledare, som egentligen är skurken #{self.ny_skurk.name}." if rnd < 33
+    return "Porrtidningen uppfinns av skurken #{self.ny_skurk.name} vid #{self.plats}." if rnd < 34
+    return "Vetenskapsmannen #{self.ny_vetenskapsman(:is_ond => true, :skp_bonus => 25).name} tröttnar på livet och sabbar allt. #{self.universums_slut}" if rnd < 35
+    return "En fruktansvärd farsot drabbar #{self.massoffer}."                        if rnd < 36
+    return "Den babyloniska språkförbistringen drabbar #{self.massoffer}."            if rnd < 37
+    return "En massiv våg av otur drabbar #{self.massoffer}."                         if rnd < 38
+    return "Den onda guden #{self.gudanamn} vill börja om från begynnelsen. #{self.universums_slut}"
   end
   
   # Tabell 4.1.1 - Universums slut
@@ -183,8 +199,8 @@ module Diverse
   # Tabell 4.1.1.2 - Spridning
   # Texten 'Det sprids  ...'
   def spridning
-    #  81-90 Med en ovetande oskyldig resenär [Tab. 5.2]
-    #  96-00 Medvetet av nyfiken forskare [Tab. 5.1]
+    return "med den ovetande och oskyldiga resenären #{self.ny_persontyp(:is_ond => false).name}" if rand(100) < 10
+    return "medvetet av den nyfikna forskaren #{self.ny_vetenskapsman.name}" if rand(100) < 5
     if rand(100) < 5
       fanatism = %w(frihetsälskande stirrande dum extrem känslokall mördande rik fattig galen psykopatisk ologisk skrikande lönnmördande fradgetuggande barnhatande barnälskande viskande)
       fanatiker ||= self.ny_person(:attributes => ["#{fanatism.sample} fanatiker"]) if rand(100) < 60
@@ -295,7 +311,6 @@ module Diverse
   # Tabell 14 - Magiker
   def magityp(simple_type = false)
       #  89-92 Naturkatastrofsmagiker [Tab. 4.1]
-      #  97-00 Bionisk magiker [Tab. 15]
     if rand(100) < 4
       ras = self.random_ras(false)
       return "'#{ras.name}''-magi"
@@ -311,11 +326,12 @@ module Diverse
     return "'PSI #{self.psi_egenskap}'-magi"                   if rand(100) < 4
     return "Magi som använder #{self.material_hard}"           if rand(100) < 4
     return "'Frammana #{self.djur(false)}'-magi"               if rand(100) < 4
+    return "Bionisk magi (#{self.bionisk_sak})"                if rand(100) < 4
     return "Generell mutageni-magi"                            if rand(100) < 1
     typer = ['Nekromantik','Illusioni','Dimensionsförvrängning','Mutageni (muterar)','Blixtskjutning','Mörkermagi','Brinnande misiler-magi','Kaosmagi','Andedjur-magi',
              "Magi som kräver #{self.material_floating}","Formändrarmagi",'Elementarmagi','Luftmagi','Vattenmagi','Växtmagi','Spegelmagi','Vädermagi','Runmagi','Modergudinne-magi',
              'Eldmagi','Portalmagi','Naturmagi','Växtmagi','Förbannelser','Kabbalism','Helning','New Age-magi','God religiös magi','Kristallmagi','Demonologi']
-    typer.concat ['Naturkatastrofsmagi',"#{self.musik}-magi",'Bionisk magi']
+    typer.concat ['Naturkatastrofsmagi',"#{self.musik}-magi"]
     return typer.sample
   end
   
@@ -383,7 +399,7 @@ module Diverse
   # Tabell 18 - Musiker
   def musik
     #  Krigsmusiker [Tab. 3]
-    #  69-74 Musikkrigare [Tab. 19]
+    return "krigsmusik spelad av #{self.soldater}" if rand(100) < 5
     return "musik som spelas under tävlingar i #{self.idrott}" if rand(100) < 4
     if rand(100) < 5
       varelse = Monster.overnat_varelse({:scenario => self, :stubb => true})
@@ -452,8 +468,6 @@ module Diverse
   end
     
   def mutera
-    # 83-84 Omforma... till verktyg [Tab. 21.1] + [Tab. 17.2]
-    # 87-88 Omforma kroppen till annan sak [Tab. 17]
     rnd = rand 113
     return 'Mutera storleken'                            if rnd < 6
     return 'Mutera färgen'                               if rnd < 14
@@ -471,9 +485,9 @@ module Diverse
     return "Mutera fram egenskaperna #{self.psi_egenskap} och #{self.psi_egenskap}" if rnd < 77
     return "Mutera till sig #{self.magityp(true)}"       if rnd < 82
     return "Omforma #{self.kroppsdel} till vapen"        if rnd < 86
-    return "Omforma #{self.kroppsdel} till verktyg" if rnd < 89
+    return "Omforma #{self.kroppsdel} till verktyg (#{self.verktyg(false)})" if rnd < 89
     return "Omforma hela kroppen till vad som helst"     if rnd < 91
-    return "Omforma kroppen till annan sak"     if rnd < 94
+    return "Omforma kroppen till #{self.sak(false)}" if rnd < 94
     return "Imitera annan människa"                      if rnd < 99
     return "Omforma hela kroppen och imitera en #{self.djur(true)}" if rnd < 103
     return "Omforma rösten och imitera en #{self.djur(true)}"       if rnd < 105
@@ -547,8 +561,8 @@ module Diverse
   end
   
   # Tabell 22 - Idrotter
-  def idrott
-    # 24-26 Raketkapplöpning [Tab 13]
+  # bioniskt = false ger aldrig bioniska hjälpmedel, det används när idrotten själv står i tabell 15
+  def idrott(bioniskt = true)
     rnd = rand 120
     sp   = self.cricket                             if rnd < 4
     sp ||= self.fotboll                             if rnd < 10                           
@@ -556,8 +570,9 @@ module Diverse
     sp ||= "skicklighet i #{self.psi_egenskap}-psi" if rnd < 18
     sp ||= self.djur(true)+'-dressyr'               if rnd < 22
     sp ||= self.skidsport                           if rnd < 27
+    sp ||= 'raketkapplöpning'                       if rnd < 33 && rnd >= 30
     sp ||= "surfing på #{self.ray}"                 if rnd < 30
-    sp ||= "dueller i #{self.magityp(true)}"        if rnd < 33
+    sp ||= "dueller i #{self.magityp(true)}"        if rnd < 36
     sp ||= ['snottboll','ishockey','landhockey','brottning','vattenpolo','retorik','stöld','kassaskåpsöppning','skytte','megabiljard','planettennis/ping-pong','pilkastning',
           'utrotning','kreativ konst','fäktning','simning','balansering','basket','planetbasket','pingis','orientering','konstsim','gymnastik','matematik','svampplockning',
           'shopping','bågskytte','cykling','tennis','volleyboll','beachvolleyboll','basket','golf','badminton','surfing','meditation','tyngdlyftning','kurragömma','boxning',
@@ -573,6 +588,7 @@ module Diverse
     sp = 'extrem '+sp if rand(100) < 5
     sp = 'improviserad '+sp if rand(100) < 3
     sp = 'mixed '+sp if rand(100) < 5
+    sp = sp + " med bioniskt hjälpmedel (#{self.bionisk_sak})" if bioniskt && rand(100) < 4
     sp = sp + ' från ' + self.land_el_planet if rand(100) < 5
     return sp
   end
@@ -592,7 +608,6 @@ module Diverse
   # Tabell 22.2 - Fotboll
   def fotboll
     rnd = rand 110
-    #  71-75 Raketboll [Tab. 13]
     return "fotboll som det spelades på #{self.historie_niva} nivån" if rnd < 5
     return self.djur(false)+'-polo'                    if rnd < 10
     return self.random_ras(nil, false).name+'-fotboll' if rnd < 15
@@ -600,14 +615,13 @@ module Diverse
     return self.psi_egenskap+'-psi förstärkt fotboll'  if rnd < 25
     return self.cricket                                if rnd < 30
     fb = ['amerikansk fotboll','spaceball','australiensisk fotboll','rugby','polo','korpboll','planetboll','gatufotboll','cykelboll','kraftfotboll','medicinboll','byfotboll',
-            'anarkistboll','pärl','fotboll','fotboll','spökboll','hinderfotboll','femmannafotboll','inomhusfotboll','strandfotboll','mongolisk fotboll'].sample
+            'anarkistboll','pärl','fotboll','fotboll','spökboll','hinderfotboll','femmannafotboll','raketboll','inomhusfotboll','strandfotboll','mongolisk fotboll'].sample
     return 'cykel'+fb if rand(100) < 5
     return fb
   end
   
   # Tabell 22.3 - Skidsporter
   def skidsport
-    #  66-72 Raketskidor [Tab. 22.3] och [Tab. 13.1]
     rnd = rand 135
     return "slalom"                     if rnd < 6
     return "längdskidor"                if rnd < 12
@@ -626,7 +640,7 @@ module Diverse
       end
       return 'vatten'+txt
     end
-    return "raketskidor"                if rnd < 72
+    return "raketskidor som drivs med #{self.framdrivning}" if rnd < 72
     return 'skidbrottning'              if rnd < 78
     return 'puckelpiståkning'           if rnd < 83
     return 'trickhoppning med skidor'   if rnd < 88
@@ -662,22 +676,27 @@ module Diverse
   
   # Tabell 27 - Plats
   def plats
-    #  09-10 Något annat [Tab. 6.1]
     #  29-30 En militärmakts högkvarter [Tab. 3.2.1 (befolkning) - 3.2.3] och [Tab. 23]
-    #  39-40 En rymdraket [Tab. 13]
-    #  45-46 Krigsmaterielförråd [Tab. 3.2.3] och [Tab. 27.4] #{self.land_el_planet}
 
     #  56-60 Planet med annat civilisationsstadium [Tab. 27.2] plus [Tab. 23.1], [Tab. 23.2]
-    #  65-66 Ett forskningslabb [Tab. 5.1] och [Tab. 27.4]
-    #  67-68 Ett gigantiskt forskningscentrum [Tab. 5.1] och [Tab. 27.4]
 
-    #  75-76 Boplats för övernaturlig varelse [Tab. 9.1] och [Tab. 27.4]
-    #  77-78 Hemsökt plats [Tab. 9.1] och [Tab. 27] igen
-    #  83-84 Ett palats för en härskare [Tab. 1.3], [Tab. 20.8], [Tab. 27.4]
-    #  87-88 En institution för PSI-studier [Tab. 26] och [Tab. 27.4]
-    #  89-90 Skurks högkvarter [Tab. 11, hänvisar vidare till högkvarteret]
-    #  91-92 Någons hem [Tab. 5.2] och [Tab. 27.4]
-    #  93-94 Fabrik [Tab. 17] och [Tab. 27.4]
+    return self.annat_mal if rand(100) < 2 # 09-10 Något annat [Tab. 6.1]
+    # Rader från tabell 27 som hänvisar till saker, forskare, personer och skurkar, 2% var
+    rnd = rand(100)
+    return Rymdraket.new(self).to_s                                                    if rnd < 2
+    return "ett förråd med #{self.krigsmateriel} i #{self.land_el_planet}"             if rnd < 4
+    return "ett forskningslabb för en #{self.vetenskapsman} i #{self.land_el_planet}"  if rnd < 6
+    return "ett gigantiskt forskningscentrum för en #{self.vetenskapsman} i #{self.land_el_planet}" if rnd < 8
+    return "en fabrik som tillverkar #{self.sak(false)} i #{self.land_el_planet}"      if rnd < 10
+    return "boplatsen för en övernaturlig varelse (#{self.monstertyp}) i #{self.land_el_planet}" if rnd < 12
+    return "en plats som hemsöks av en övernaturlig varelse (#{self.monstertyp}): #{self.plats}" if rnd < 14
+    return "ett palats för en härskare (#{self.livsaskadning} #{self.ledare}) i #{self.land_el_planet}" if rnd < 16
+    return "en institution för studier av PSI-egenskapen '#{self.psi_egenskap}' i #{self.land_el_planet}" if rnd < 18
+    if rnd < 20
+      skurk = self.ny_skurk
+      return "skurken #{skurk.name}s högkvarter (#{skurk.tillhall})"
+    end
+    return "hemmet för en #{self.persontyp} i #{self.land_el_planet}"                  if rnd < 22
     rnd = rand(680)
     if rnd < 160 # Platsen är en planet av något slag
 #      rnd2 = rand(100)
@@ -882,7 +901,7 @@ module Diverse
     return 'öde rymden'            if rnd < 21
     return self.random_planet.name if rnd < 50
     return self.land               if rnd < 87
-    return "en tidsdimensions på #{self.historie_niva}-nivå" if rnd < 95
+    return "en tidsdimension på #{self.historie_niva}-nivå" if rnd < 95
     return 'asteroidbälte'         if rnd < 100
     return self.mystiskt_land
   end
@@ -908,6 +927,159 @@ module Diverse
     out ||= rays.sample
     out += '- och ' + rays.sample if rand(100) < 10
     return out + '-strålar'
+  end
+  
+  # Tabell 3.1 - Antalet parter i ett krig
+  # Returnerar antalet parter och en beskrivning (eller nil om det inte är något speciellt)
+  def antal_parter
+    rnd = rand(100)
+    return 1, nil if rnd < 5
+    return 2, nil if rnd < 36
+    return 3, nil if rnd < 46
+    return 4, nil if rnd < 54
+    return 5, nil if rnd < 61
+    return 6, nil if rnd < 66
+    return 2, 'Allt är ett missförstånd'                            if rnd < 71
+    return rand(3)+3, 'Antalet parter växlar, två är med just nu'   if rnd < 75
+    return self.antal_parter[0], 'Ingen vet hur många parterna är'  if rnd < 79
+    return 0, 'Ingen deltar egentligen i kriget'                    if rnd < 83
+    return rand(3)+2, 'Den sista parten är på väg in i kriget'      if rnd < 88
+    return 2, 'Båda parterna är ickestridande'                      if rnd < 93
+    return rand(20)+1, nil if rnd < 96
+    return self.antal_parter[0], 'Kriget är hemligt'
+  end
+  
+  # Tabell 3.4 - Antalet sidor. Kan aldrig bli fler än antalet parter
+  def antal_sidor(parter = nil)
+    rnd = rand(100)
+    sidor   = 2 if rnd < 50
+    sidor ||= 3 if rnd < 80
+    sidor ||= 4 if rnd < 90
+    sidor ||= 0 if rnd < 95
+    sidor ||= rand(10)+1
+    return parter.present? ? [sidor, parter].min : sidor
+  end
+  
+  # Tabell 6.1 - Vad åker dit?
+  def annat_mal
+    rnd = rand(100)
+    return 'hela universum'                                       if rnd < 5
+    return 'en hel galax'                                         if rnd < 10
+    return 'ett helt solsystem'                                   if rnd < 15
+    return "den närbelägna planeten #{self.random_planet.name}"   if rnd < 20
+    if rnd < 25
+      ras = self.random_ras(nil, false)
+      ras.attributes << 'Utrotningshotade'
+      return "den utrotningshotade rasen #{ras.name}"
+    end
+    return "ett kulturellt centrum på #{self.historie_niva}-nivå" if rnd < 30
+    return "ett universitet på #{self.historie_niva}-nivå"        if rnd < 35
+    return "en #{self.livsaskadning} stad på #{self.historie_niva}-nivå" if rnd < 40
+    return HimlaKropp.random(self)                                if rnd < 45
+    return "en liten stad i mellersta #{self.land}"               if rnd < 50
+    return self.plats
+  end
+  
+  # Tabell 8.2 - Skala på olycka
+  def olycksskala
+    rnd = rand(100)
+    return 'liten olycka (som att sticka sig i fingret)'          if rnd < 14
+    return 'mellanstor olycka (en liten grupp människor drabbas)' if rnd < 29
+    return 'stor olycka (en by eller stad drabbas)'               if rnd < 44
+    return 'gigantisk olycka (ett land eller en kontinent drabbas)' if rnd < 58
+    return 'planetär olycka (befolkningen på en planet hotas)'    if rnd < 73
+    return 'stellär olycka (ett helt solsystem hotas)'            if rnd < 87
+    return 'galaktisk olycka'
+  end
+  
+  # Tabell 10.1 - Situationer
+  def situation(enkel = false)
+    rnd = rand(enkel ? 93 : 100)
+    return 'estetisk'                      if rnd < 8
+    return 'filosofisk'                    if rnd < 16
+    return 'religiös'                      if rnd < 24
+    return 'juridisk'                      if rnd < 32
+    return 'moralisk'                      if rnd < 40
+    return 'politisk'                      if rnd < 48
+    return 'logisk'                        if rnd < 55
+    return 'humanitär'                     if rnd < 63
+    return 'diplomatisk'                   if rnd < 70
+    return "känslomässig (#{self.kanslor})" if rnd < 78
+    return 'livsavgörande'                 if rnd < 86
+    return 'humoristisk'                   if rnd < 93
+    # Kombination av 1D6 situationer
+    return Array.new(rand(6)+1){ self.situation(true) }.uniq.join(' och ')
+  end
+  
+  # Tabell 10.3.1 - Lögn/Sanning. Sant om påståendet är sant
+  def sanning?
+    return rand(100) >= 50
+  end
+  
+  # Tabell 10.4 - Tidshopp. Vart man hamnar
+  def tidshopp
+    rnd = rand(100)
+    return "en tid på #{self.historie_niva}-nivå"          if rnd < 12
+    return "år #{(rand(20)+1)*100 + rand(100)+1 - 100}"    if rnd < 16
+    return "år #{(rand(100)+1)*100 + rand(100)+1 + 2000}"  if rnd < 20
+    return TIDSHOPP.sample
+  end
+  
+  # Tabell 10.5 - Livets mening. Var man kan hitta den
+  def livets_mening
+    rnd = rand(100)
+    return "en kille vid namn Sölve från #{self.plats}"    if rnd < 3
+    return "att spela #{self.musik}"                       if rnd < 6
+    return "magi (#{self.magityp(true)})"                  if rnd < 10
+    return LIVETS_MENING.sample
+  end
+  
+  # Tabell 13.2 - Ålder. Används för rymdraketer och magiker
+  def alder(neutrum = false)
+    rnd = rand(100)
+    return "från en annan tid (#{self.historie_niva}-nivå)" if rnd < 5
+    return neutrum ? 'uråldrigt' : 'uråldrig'               if rnd < 15
+    return neutrum ? 'gammalt'   : 'gammal'                 if rnd < 33
+    return neutrum ? 'normalt gammalt' : 'normalt gammal'   if rnd < 60
+    return neutrum ? 'nytt'      : 'ung'                    if rnd < 82
+    return 'från framtiden'                                 if rnd < 97
+    return 'från ett annat universum'
+  end
+  
+  # Tabell 19 - Soldattyper (i plural)
+  def soldater
+    rnd = rand(100)
+    return "legoknektar på #{self.historie_niva}-nivå"     if rnd < 8
+    return 'soldater'                                      if rnd < 15
+    return "spioner från #{self.land}"                     if rnd < 23
+    return 'skattmasar'                                    if rnd < 31
+    return 'prisjägare'                                    if rnd < 39
+    return 'adelsmän'                                      if rnd < 46
+    if rnd < 55
+      askadning = self.livsaskadning(false)
+      return "prästkrigare som dyrkar #{self.ond_gud}"     if askadning == 'onda'
+      return "#{askadning} prästkrigare"
+    end
+    return "flottister från #{self.flotta}"                if rnd < 64
+    if rnd < 69
+      psi = Array.new(rand(3)+2){ self.psi_egenskap }.uniq
+      return "PSI-soldater som kan #{psi.join(' och ')}"
+    end
+    return "magikerkrigare med #{self.magityp(true)}"      if rnd < 77
+    return 'battlebotjockeys'                              if rnd < 84
+    return "soldater som rider på #{self.djur(false)}"     if rnd < 92
+    return 'kommandosoldater'
+  end
+  
+  # Tabell 19.1 - Flottor
+  def flotta
+    rnd = rand(100)
+    return 'rymdflottan'         if rnd < 19
+    return 'havsflottan'         if rnd < 35
+    return 'undervattensflottan' if rnd < 51
+    return 'dimensionsflottan'   if rnd < 67
+    return 'tidsflottan'         if rnd < 83
+    return 'markflottan'
   end
   
   # Nya slumpsaker

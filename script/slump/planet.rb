@@ -75,28 +75,13 @@ class Planet
     #  15 Krigsplats [Tab. 3]
     #  18 Mutagena effekter [Tab. 21]
     #  20 Livsmiljö [Tab. 20.7]
-    #  21 Annat attribut [Tab. 13.3]
-    #  22 Saktillverkning [Tab. 17]
-    #  23 I brist av saker [Tab. 17]
     #  24 Har en gigantisk härjande... [Tab. 16.2]
     #  25 Består av mycket [Tab. 13.3.1]
-    #  26 Okänt högkvarter för en rymdskurk [Tab. 12]
-    #  27 Har en fälla [Tab. 7]
-    #  28 Gömställe för en skurk [Tab. 11]
     #  29 Annat attribut [Tab. 20.6] ??? Vet inte hur det ska funka. Det är andra attributes på Bems inte en planet.
     #  31 En släkting till någon i gruppen bor här [Tab. 1.1]
     #  32 Enkönad befolkning [Tab. 1.2]
-    #  33 Befolkningen är... [Tab. 3.2.2]
-    #  36 Majoriteten är [Tab. 3.3.2]
 
-    #  62 Ond ledare [Tab. 1.3]
-    #  66 Hotande krig [Tab. 3]
-    #  67 Rymdraketsvarv [Tab. 13]
-    #  70 Här har gjorts en upptäckt [Tab. 5]
-    #  71 Samlande ledare [Tab. 17] och [Tab. 1.3]
-    #  79 Revolt p.g.a. något som hänt nyligen [Tab. 3.3]
     #  81 Många övernaturliga varelser [Tab. 9.1]
-    #  96 Många försäljare [Tab. 17]
     befolkad = @befolkningar.present? && @befolkningar.length > 0
     rnd = rand(132)
     if rnd < 2
@@ -190,6 +175,21 @@ class Planet
     end
     return "Befolkningen har nyligen blivit #{@scenario.estetik}" if rnd < 30 && befolkad
     return "Många övernaturliga varelser (#{Monster.overnat_varelse(:scenario => @scenario, :stubb => true).typ})." if rnd < 31 && befolkad
+    return "Planeten #{@scenario.rymdraket_attribut}"                         if rnd < 32
+    return "Tillverkar #{@scenario.sak(false)}"                               if rnd < 33 && befolkad
+    return "Här råder brist på #{@scenario.sak(false)}"                       if rnd < 34 && befolkad
+    return "Har ett rymdraketsvarv som bygger #{Rymdraket.new(@scenario)}"    if rnd < 35 && befolkad
+    return "Har många försäljare som säljer #{@scenario.sak(false)}"          if rnd < 36 && befolkad
+    return "Okänt högkvarter för rymdskurken #{@scenario.ny_rymdskurk(:tillhall => "planeten #{self.name}").name}" if rnd < 37
+    return "Gömställe för skurken #{@scenario.ny_skurk(:tillhall => "planeten #{self.name}").name}" if rnd < 38
+    return "Befolkningen är #{@scenario.parttyp}"                             if rnd < 39 && befolkad
+    return "Majoriteten är #{@scenario.nagra_ar}"                             if rnd < 40 && befolkad
+    return "Har en ond ledare (#{@scenario.ny_ledare(:is_ond => true).name})" if rnd < 41 && befolkad
+    return "Har en ledare (#{@scenario.ny_ledare.name}) som samlar på #{@scenario.sak(false)}" if rnd < 42 && befolkad
+    return "Revolt pågår. Orsak: #{@scenario.krigsorsak}"                     if rnd < 43 && befolkad
+    return "Har en fälla: #{@scenario.falla_text}"                            if rnd < 44
+    return "Hotas av krig. Orsak: #{@scenario.krigsorsak}"                    if rnd < 45 && befolkad
+    return "Här har gjorts en upptäckt: #{@scenario.upptackt_text}"           if rnd < 46
 
     
     texts = ['Har intelligenta ' + @scenario.djur(false), 'Har gigantiska ' + @scenario.djur(false), 'Har urtidsfauna, bland annat ' + @scenario.urtidsdjur(false),

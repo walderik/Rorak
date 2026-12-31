@@ -22,10 +22,10 @@ class HimlaKropp
   end
   
   def get_type
-#65-68 Månggenerationsrymdraket [Tab. 13]
     @planet ||= @scenario.random_planet              if rand(100) < 25
     return "#{@planet.planettyp} (#{@planet.name})"  if @planet.present?
     return "en stjärna som strålar #{@scenario.ray}" if rand(100) < 5
+    return "en månggenerationsrymdraket (#{Rymdraket.new(@scenario)})" if rand(100) < 4
     options ||= ["en röd sol", "en jättestjärna", 'en supernova','en vanlig sol', 'en vanlig stjärna', "ett system av #{(rand(6)+2)} solar", 
                "ett svart hål",'en asteroid av sten','en hotfull komet','en dvärgplanet',
                "en nebulosa",'en iskomet','en eldkomet','en stor asteroid','en liten asteroid','en kringflygande hög av skrot','en planetoid','ett asteroidbälte']

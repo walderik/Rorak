@@ -88,7 +88,6 @@ class Bem
   #  Om det inte blir det, fortsätt då med tabell 20.1 - 20.11
   #  i nummerordning, utan att hoppa över någon av tabellerna
   def special_bem(rnd, is_befolkning)
-    #  17-19 Levande rymdraket [Tab 13]
     # Andra kan vara 'blobbar','hyperintelligent ljus'
     rnd += 5 unless is_befolkning
 #    return nil, nil if rnd < 33
@@ -194,7 +193,7 @@ class Bem
       @no_skills << 'Skjuta projektiler'     if rand(100) < 90
       @no_skills << 'Mångdimensionalogi'     if rand(100) < 20
       @no_skills << 'Pansar'                 if rand(100) < 20
-      return "Levande rymdraket", nil
+      return "Levande rymdraketer (till exempel #{Rymdraket.new(@scenario)})", nil
     elsif rnd < 21
       @int = self.intelligens
       self.set_estetik
@@ -335,7 +334,6 @@ class Bem
   
   # Tabell 20.2 - Intelligens
   def intelligens(animal_how = nil)
-    # 73-87 Vetenskapliga genier [Tab. 5.1]
     rnd = rand 100
     how = ['Mycket ','Ganska ','Väldigt ','Otroligt ','Lite ','','','','','','',''].sample
     return "#{how}instinktiva"               if rnd < 6
@@ -360,7 +358,7 @@ class Bem
       @no_skills << 'Räkna svåra tal'
       @no_skills << 'Mångdimensionalogi'     if rand(100) < 5
     end
-    return "vetenskapliga genier" if rnd < 87
+    return "vetenskapliga genier (#{@scenario.vetenskapsman})" if rnd < 87
     return "otroliga genier"                 if rnd < 90
     if rnd < 95
       @no_skills << @scenario.magityp(true)  if rand(100) < 70
@@ -422,14 +420,14 @@ class Bem
   
   # Tabell 20.6 Attribut
   def get_attribute
-    #  Verktygsförsedda [Tab. 17.2]
-    #  Soldater [Tab. 19]
     max = 116
     if rand(max) < 1
       no_skill = "#{@scenario.mutationsperiod} #{@scenario.mutation}"
       @no_skills << no_skill
       return "Kan #{no_skill}" 
     end
+    return "Verktygsförsedda (#{@scenario.verktyg(false)})" if rand(max) < 1
+    return "Är ofta #{@scenario.soldater}" if rand(max) < 1
     return "Kan regerenrera"           if rand(max) < 1
     return "Kan regerenrera #{@scenario.kroppsdel}"           if rand(max) < 1
     return "Består devlis av #{@scenario.material_hard}"      if rand(max) < 1

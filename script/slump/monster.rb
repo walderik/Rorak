@@ -4,20 +4,8 @@ class Monster < Person
   def Monster.overnat_varelse(options = Hash.new)
     options ||= Hash.new
     scenario = options[:scenario]
-    # 10 Osalig ande [Tab. 5.2]
-    # 12 Zombie [Tab. 5.2]
-    # 18 Besatt sak [Tab. 17]
-    # Besatt verktyg [Tab. 17.2]
-    # 24 Gengångare [Tab. 5.2] (+20 SkP)
     # 32 Varelse från annan dimension [Tab. 20]
-    # 67 Besatt kroppsdel [Tab. 21.1] som är på en människa [Tab. 5.2] (+10 SkP)
-    # 69 Odöd ond soldat [Tab. 19] (+ [Tab. 11.3] SkP)
-    #  72 Spökrymdraket [Tab. 13]
-    #  73 Kriminellt spöke [Tab. 11] (+ 15 SkP)
-    #  74 Forskare som gjort experiment på sig själv [Tab. 5.1]
-    #  77 Ond ande (+ [Tab. 11.3] SkP)
-    #  78 Levande sak [Tab. 17]
-    rnd = rand(114)    # Ändra när du lägger till fler
+    rnd = rand(126)    # Ändra när du lägger till fler
     return Monster.new(options.merge({:is_ond => (rand(100) < 90), :typ => 'vampyr', :ar_rymdskurk => true}) )                  if rnd < 1
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'katt från Saturnus'}) )                             if rnd < 2
     return Monster.new(options.merge({:is_ond => true, :typ => 'shoggoth', :ar_rymdskurk => false, :skp_bonus => 60}) )         if rnd < 3
@@ -171,6 +159,18 @@ class Monster < Person
     return Monster.new(options.merge({:typ => 'kelpie'}) )                                                                      if rnd < 111
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'leprechaun', :is_man => (rand(100) < 90)}) )        if rnd < 112
     return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => 'banshee', :is_man => (rand(100) < 5)}) )            if rnd < 113
+    return Monster.new(options.merge({:is_ond => (rand(100) < 70), :typ => "besatt sak (#{scenario.sak(false)})"}) )            if rnd < 114
+    return Monster.new(options.merge({:is_ond => (rand(100) < 70), :typ => "besatt verktyg (#{scenario.verktyg(false)})"}) )    if rnd < 115
+    return Monster.new(options.merge({:is_ond => (rand(100) < 70), :typ => "spökrymdraket (#{Rymdraket.new(scenario)})"}) )     if rnd < 116
+    return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => "forskare som gjort experiment på sig själv", :yrke => scenario.vetenskapsman}) ) if rnd < 117
+    return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "levande sak (#{scenario.sak(false)})"}) )           if rnd < 118
+    return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'osalig ande', :yrke => scenario.persontyp}) )       if rnd < 119
+    return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => 'zombie', :yrke => scenario.persontyp}) )            if rnd < 120
+    return Monster.new(options.merge({:is_ond => true, :typ => 'gengångare', :yrke => scenario.persontyp, :skp_bonus => 20}) )  if rnd < 121
+    return Monster.new(options.merge({:is_ond => true, :typ => "besatt kroppsdel (#{scenario.kroppsdel})", :yrke => scenario.persontyp, :skp_bonus => 10}) ) if rnd < 122
+    return Monster.new(options.merge({:is_ond => true, :typ => 'odöd soldat', :skp_bonus => Person.get_skp}) )                  if rnd < 123
+    return Monster.new(options.merge({:is_ond => true, :typ => 'kriminellt spöke', :yrke => scenario.skurktyp[:yrke], :skp_bonus => 15}) ) if rnd < 124
+    return Monster.new(options.merge({:is_ond => true, :typ => 'ond ande', :skp_bonus => Person.get_skp}) )                     if rnd < 125
     return Monster.new(options.merge({:is_ond => (rand(100) < 20), :typ => 'liten söt ullboll, något likt en hamster'}) )
     
   end
