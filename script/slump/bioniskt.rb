@@ -5,7 +5,7 @@ class Bioniskt < Tabell
     rnd = rand(100)
     return 'en bionisk energiprocessor'                                       if rnd < 2
     return 'en bionisk rymdraket'                                             if rnd < 5
-    return "en bionisk #{@scenario.random_ras(nil, false).name}"              if rnd < 10
+    return "en bionisk varelse av rasen #{@scenario.random_ras(nil, false).name}"              if rnd < 10
     return 'en bionisk hjärna'                                                if rnd < 16
     return 'ett bioniskt ben'                                                 if rnd < 20
     return 'en bionisk arm'                                                   if rnd < 24
@@ -31,7 +31,7 @@ class Bioniskt < Tabell
     return 'magnetiska fotsulor'                                              if rnd < 88
     return "hud av #{@scenario.rymdraket.material_hard}"                      if rnd < 90
     return "blod utbytt mot #{@scenario.rymdraket.material_floating}"         if rnd < 92
-    return "en extra kroppsdel (#{@scenario.mutation.kroppsdel}) från en #{@scenario.random_ras(nil, false).name}" if rnd < 95
+    return "en extra kroppsdel (#{@scenario.mutation.kroppsdel}) från en varelse av rasen #{@scenario.random_ras(nil, false).name}" if rnd < 95
     return 'en självförstöringsmekanism som någon annan har knappen till'     if rnd < 97
     return "ett bioniskt hjälpmedel för #{@scenario.idrott.slumpa(false)}"
   end

@@ -2,7 +2,7 @@
 class Krig < Tabell
   MAX_BESKRIVNA_PARTER = 4 # Fler parter än så räknas bara upp
   
-  KRIGSTYPER = ['Krig','Krig','Krig','Krig','Inbördeskrig','Krig som egentligen är ett missförstånd','Hemligt krig','Krig som dom deltagande inte känner till']
+  KRIGSTYPER = ['Krig','Krig','Krig','Krig','Inbördeskrig','Krig som egentligen är ett missförstånd','Hemligt krig','Krig som de deltagande inte känner till']
   
   # Ett helt krig som en lista med färdiga meningar
   def slumpa
@@ -20,8 +20,8 @@ class Krig < Tabell
     end
     fler = antal - parter.length
     lines << "Dessutom deltar #{fler} #{fler == 1 ? 'part' : 'parter'} till" if fler > 0
-    lines << (sidor == 0 ? 'Alla slåss mot alla' : "Parterna slåss på #{sidor} sidor") if antal > 2
-    lines << (orsak =~ /\A(parterna|någon|en katastrof|en av parterna)/ ? "Orsaken är att #{orsak}" : "Orsaken är #{orsak}")
+    lines << (sidor == 0 ? 'Alla slåss mot alla' : (sidor == 1 ? 'Alla är på samma sida' : "Parterna slåss på #{sidor} sidor")) if antal > 2
+    lines << (orsak =~ /\A(parterna|någon|en katastrof|några av de stridande)/ ? "Orsaken är att #{orsak}" : "Orsaken är #{orsak}")
     return lines.map{|line| self.mening(line)}
   end
   
@@ -36,16 +36,16 @@ class Krig < Tabell
 #    71-72 PSI-kunniga människor [Tab. 26] med ursprung från [Tab. 27.1]
     if rand(100) < 5
       skurkar = Array.new(rand(100) < 60 ? rand(6)+1 : 1){ @scenario.rymdskurk.slumpa.name }
-      return "Rymdskurken #{skurkar.first}" if skurkar.length == 1
-      return "Rymdskurkarna #{skurkar.join(', ')}"
+      return "rymdskurken #{skurkar.first}" if skurkar.length == 1
+      return "rymdskurkarna #{skurkar.join(', ')}"
     end
-    return "En forskargrupp ledd av en #{@scenario.upptackt.vetenskapsman}" if rand(100) < 2
-    return "En gammal invasionsarmé som försöker igen: #{@scenario.invasion.invasionsstyrka.chomp(',')}" if rand(100) < 5
+    return "en forskargrupp ledd av en #{@scenario.upptackt.vetenskapsman}" if rand(100) < 2
+    return "en gammal invasionsarmé som försöker igen: #{@scenario.invasion.invasionsstyrka.chomp(',')}" if rand(100) < 5
     rnd = rand(100)
     if rnd < 13
       ras = @scenario.random_ras(nil, true)
       ras.attributes << "Anses vara rymdmonster"
-      return "Rymdmonsterrasen #{ras.name} på #{@scenario.plats.historie_niva}-nivå"
+      return "rymdmonsterrasen #{ras.name} på #{@scenario.plats.niva}"
     elsif rnd < 15
       ras = @scenario.ny_unik_ras
       ras.attributes << "Enstöringar"
@@ -53,37 +53,37 @@ class Krig < Tabell
       monster = Monster.new(:scenario => @scenario, :is_man => (rand(100) < 50), :is_ond => true, :typ => ras.name, :ar_rymdskurk => true, :skp_bonus => Monster.get_skp_bonus+25)
       monster.ras = ras
       @scenario.add_npc monster
-      return "Ett enskilt monster (#{monster.name}) som är en #{ras.name}"
+      return "ett enskilt monster (#{monster.name}) av rasen #{ras.name}"
     elsif rnd < 17 # Rymdmonster, 1 st [Tab. 20]
       monster = Monster.overnat_varelse(:scenario => @scenario, :ar_rymdskurk => true, :skp_bonus => 40)
       @scenario.add_npc monster
-      return "En #{monster.typ} som heter #{monster.name}"
+      return "#{Tabell.en(monster.typ_text)} som heter #{monster.name}"
     elsif rnd < 24
-      return "En arme av mutanter som #{@scenario.mutation.mutationsperiod} kan " + @scenario.mutation.slumpa
+      return "en armé av mutanter som #{@scenario.mutation.mutationsperiod} kan " + @scenario.mutation.slumpa
     elsif rnd < 45
-      return "Människor på #{@scenario.plats.historie_niva}-nivå"
+      return "människor på #{@scenario.plats.niva}"
     elsif rnd < 59
       monster = Monster.overnat_varelse(:scenario => @scenario)
-      monster.name = monster.name + ' (Exempel på befolkning)'
+      monster.attributes << 'Exempel på befolkning'
       @scenario.add_npc monster
-      return "Övernaturliga varelser (#{monster.typ})"
+      return "övernaturliga varelser (#{monster.typ_text})"
     elsif rnd < 72
-      return "Människor från #{@scenario.plats.land} som kan '#{@scenario.psi.slumpa}'-PSI"
+      return "människor från #{@scenario.plats.land} som kan PSI-kraften '#{@scenario.psi.slumpa}'"
     elsif rnd < 74
       bem = @scenario.random_ras(nil, false)
       psi = @scenario.psi.slumpa
-      bem.attributes << "'#{psi}'-PSI kunniga"
-      return "'#{psi}'-PSI kunnig ras (#{bem.name})"
+      bem.attributes << "Kan PSI-kraften '#{psi}'"
+      return "den PSI-kunniga rasen #{bem.name}, som kan '#{psi}'"
     elsif rnd < 80
-      return "Robotar (mest #{Person::ROBOTAR.sample}robotar), på #{@scenario.plats.historie_niva}-nivå"
+      return "robotar (mest #{Person::ROBOTAR.sample}robotar), på #{@scenario.plats.niva}"
     elsif rnd < 83
-      return "Förklädda androider som låtsas vara människor"
+      return "förklädda androider som låtsas vara människor"
     elsif rnd < 91
-      return "Magiker med #{@scenario.magi.slumpa(true)}"
+      return "magiker med #{@scenario.magi.slumpa(true)}"
     elsif rnd < 94
-      return HimlaKropp.random(@scenario, nil).sub(/\A./){|c| c.upcase}
+      return HimlaKropp.random(@scenario, nil)
     end
-    return "Maskiner som lyckas ta sig fram på #{@scenario.plats.historie_niva}-nivå"
+    return "maskiner som lyckas ta sig fram på #{@scenario.plats.niva}"
   end
   
   # Tabell 3.2.2 - Parter, typ. Texten 'De är ...'
@@ -216,13 +216,13 @@ class Krig < Tabell
     return 'parterna vill ha krig'                                                       if rnd < 40
     return "en tvist om resultatet i en tävling i #{@scenario.idrott.slumpa}"            if rnd < 45
     return "någon har hädat mot #{@scenario.overnaturligt.gudanamn}"                     if rnd < 54
-    return "en av parterna är #{self.nagra_ar}"
+    return "några av de stridande är #{self.nagra_ar}"
   end
   
   # Krigsorsaken som en bisats: 'eftersom ...'
   def krigsorsak_text
     orsak = self.krigsorsak
-    return orsak if orsak =~ /\A(parterna|någon|en katastrof|en av parterna)/
+    return orsak if orsak =~ /\A(parterna|någon|en katastrof|några av de stridande)/
     return "det finns #{orsak}" if orsak =~ /\A(ett brott|en släktfejd|en tvist)/
     return "det råder #{orsak}" if orsak == 'hungersnöd'
     return "de påverkas av #{orsak}"

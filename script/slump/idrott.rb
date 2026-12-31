@@ -15,26 +15,31 @@ class Idrott < Tabell
     sp   = self.cricket                                      if rnd < 4
     sp ||= self.fotboll                                      if rnd < 10                           
     sp ||= "kapplöpning med #{@scenario.djur.slumpa(false)}" if rnd < 15
-    sp ||= "skicklighet i #{@scenario.psi.slumpa}-psi"       if rnd < 18
+    sp ||= "tävlingar i PSI (#{@scenario.psi.slumpa})"      if rnd < 18
     sp ||= @scenario.djur.slumpa(true)+'-dressyr'            if rnd < 22
     sp ||= self.skidsport                                    if rnd < 27
     sp ||= 'raketkapplöpning'                                if rnd < 33 && rnd >= 30
     sp ||= "surfing på #{@scenario.stralar.slumpa}"          if rnd < 30
     sp ||= "dueller i #{@scenario.magi.slumpa(true)}"        if rnd < 36
     sp ||= IDROTTER.sample  
-    sp = 'teräng'+sp  if rand(100) < 5
+    sp = self.prefix('terräng', sp) if rand(100) < 5
     if rand(100) < 10
-      sp = 'proffs'+sp
+      sp = self.prefix('proffs', sp)
     elsif rand(100) < 5
-      sp = 'amatör'+sp
+      sp = self.prefix('amatör', sp)
     end
-    sp = 'mega'+sp    if rand(100) < 5
+    sp = self.prefix('mega', sp)  if rand(100) < 5
     sp = 'extrem '+sp if rand(100) < 5
     sp = 'improviserad '+sp if rand(100) < 3
     sp = 'mixed '+sp if rand(100) < 5
     sp = sp + " med bioniskt hjälpmedel (#{@scenario.bioniskt.slumpa})" if bioniskt && rand(100) < 4
     sp = sp + ' från ' + @scenario.plats.land_el_planet if rand(100) < 5
     return sp
+  end
+  
+  # Skriver ihop ett förled med en idrott. Idrotter med flera ord får bindestreck
+  def prefix(forled, idrott)
+    return forled + (idrott.include?(' ') ? '-' : '') + idrott
   end
   
   # Tabell 22.1 - Cricket typer
@@ -52,14 +57,14 @@ class Idrott < Tabell
   # Tabell 22.2 - Fotboll
   def fotboll
     rnd = rand 110
-    return "fotboll som det spelades på #{@scenario.plats.historie_niva} nivån" if rnd < 5
+    return "fotboll som det spelades på #{@scenario.plats.niva}" if rnd < 5
     return @scenario.djur.slumpa(false)+'-polo'                                 if rnd < 10
     return @scenario.random_ras(nil, false).name+'-fotboll'                     if rnd < 15
-    return @scenario.magi.slumpa(true)+'-fotboll'                               if rnd < 20
-    return @scenario.psi.slumpa+'-psi förstärkt fotboll'                        if rnd < 25
+    return "fotboll med #{@scenario.magi.slumpa(true)}"                               if rnd < 20
+    return "PSI-förstärkt fotboll (#{@scenario.psi.slumpa})"                        if rnd < 25
     return self.cricket                                                         if rnd < 30
     fb = BOLLSPORTER.sample
-    return 'cykel'+fb if rand(100) < 5
+    return self.prefix('cykel', fb) if rand(100) < 5
     return fb
   end
   
@@ -81,7 +86,7 @@ class Idrott < Tabell
       while txt.include?('vatten') do
         txt = self.skidsport
       end
-      return 'vatten'+txt
+      return self.prefix('vatten', txt)
     end
     return "raketskidor som drivs med #{@scenario.rymdraket.framdrivning}" if rnd < 72
     return 'skidbrottning'                                                 if rnd < 78
@@ -90,7 +95,7 @@ class Idrott < Tabell
     return 'snowboardslalom'                                               if rnd < 94
     return 'snödekorationer'                                               if rnd < 100
     return 'skidcross'                                                     if rnd < 105
-    return 'terängskidåkning'                                              if rnd < 110
+    return 'terrängskidåkning'                                              if rnd < 110
     return 'snöänglar'                                                     if rnd < 115
     return 'skiddykning'                                                   if rnd < 120
     if rnd < 125
@@ -98,7 +103,7 @@ class Idrott < Tabell
       while txt.include?('parallell') do
         txt = self.skidsport
       end
-      return 'parallell'+txt
+      return self.prefix('parallell', txt)
     end
     return 'skidkamp'                   if rnd < 130
     if rnd < 135
@@ -106,7 +111,7 @@ class Idrott < Tabell
       while txt.include?('stafett') do
         txt = self.skidsport
       end
-      return 'stafett'+txt
+      return self.prefix('stafett', txt)
     end
   end
 end

@@ -28,7 +28,7 @@ class HimlaKropp
   def get_type
     @planet ||= @scenario.random_planet              if rand(100) < 25
     return "#{@planet.planettyp} (#{@planet.name})"  if @planet.present?
-    return "en stjärna som strålar #{@scenario.stralar.slumpa}" if rand(100) < 5
+    return "en stjärna som sänder ut #{@scenario.stralar.slumpa}" if rand(100) < 5
     return "en månggenerationsrymdraket (#{@scenario.rymdraket.slumpa})" if rand(100) < 4
     options ||= Tabell.fyll(HIMLAKROPPAR, :antal => (rand(6)+2))
     options << 'en asteroid av ' + @scenario.rymdraket.material_hard

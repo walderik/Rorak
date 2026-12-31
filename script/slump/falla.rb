@@ -53,7 +53,7 @@ class Falla < Tabell
     return 'en saboterad rymddräkt'                                                         if rnd < 59
     return 'en förstörd styranordning'                                                      if rnd < 61
     return "en hallucinogen sak (#{@scenario.sak.slumpa(false)})"                           if rnd < 62
-    return "en förklädd #{@scenario.random_ras(nil, false).name}"                           if rnd < 64
+    return "en förklädd varelse av rasen #{@scenario.random_ras(nil, false).name}"                           if rnd < 64
     return "sövande #{@scenario.musik.slumpa}"                                              if rnd < 66
     return "fallande #{@scenario.djur.slumpa(false)}"                                       if rnd < 67
     return 'en giftig växt'                                                                 if rnd < 68
@@ -67,7 +67,7 @@ class Falla < Tabell
     return 'en saboterad tidtabell'                                                         if rnd < 79
     return 'hyperinflation'                                                                 if rnd < 80
     return 'en lurendrejare'                                                                if rnd < 81
-    return 'sol och vårdare'                                                                if rnd < 82
+    return 'en sol-och-vårare'                                                                if rnd < 82
     return 'exploderande uran'                                                              if rnd < 83
     return 'segt superlim'                                                                  if rnd < 84
     return 'ett impregnerat lakan'                                                          if rnd < 85

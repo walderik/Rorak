@@ -44,16 +44,16 @@ class Invasion < Tabell
     return "nationalister från #{@scenario.plats.land} i fina rymdraketer"                   if rnd < 64
     return 'Rymdilluminati'                                                                  if rnd < 66
     return "en #{@scenario.offer.ledare} med sitt personliga livgarde"                       if rnd < 68
-    return "skuggor ur det förflutna (#{@scenario.plats.historie_niva}-nivå)"                if rnd < 70
+    return "skuggor ur det förflutna (#{@scenario.plats.niva})"                if rnd < 70
     return 'onda kopior av gruppen'                                                          if rnd < 72
     return "lönnmördare utsända av den listiga brottslingen #{@scenario.skurk.slumpa.name}"  if rnd < 74
-    return "tidsresenärer från #{@scenario.plats.historie_niva}-nivå"                        if rnd < 76
+    return "tidsresenärer från en tid på #{@scenario.plats.niva}"                        if rnd < 76
     return 'anarkister i svarta rymdraketer'                                                 if rnd < 78
     return "sinneslösa marknadsförare som säljer #{@scenario.sak.slumpa(false)}"             if rnd < 80
     return "en #{Bem.livsaskadning(@scenario)} korstågsarmé av typen #{@scenario.krig.parttyp}, utrustad med #{@scenario.krig.krigsmateriel}," if rnd < 82
-    return "#{rand(10)+1} övernaturliga varelser (#{@scenario.overnaturligt.monstertyp}) i en helt otrolig rymdraket" if rnd < 84
-    return "#{rand(6)+1} olika övernaturliga varelser från magidimensionen, bland annat #{@scenario.overnaturligt.monstertyp}," if rnd < 86
-    return "#{rand(20)+1} övernaturliga varelser (#{@scenario.overnaturligt.monstertyp}) som kräver sin rätt att existera" if rnd < 88
+    return "#{rand(10)+2} övernaturliga varelser (#{@scenario.overnaturligt.monstertyp}) i en helt otrolig rymdraket" if rnd < 84
+    return "#{rand(6)+2} olika övernaturliga varelser från magidimensionen, bland annat #{@scenario.overnaturligt.monstertyp}," if rnd < 86
+    return "#{rand(20)+2} övernaturliga varelser (#{@scenario.overnaturligt.monstertyp}) som kräver sin rätt att existera" if rnd < 88
     return "#{Bem.livsaskadning(@scenario, false)} jätteinsekter (#{@scenario.djur.insekt(false)}) i många exakt lika rymdraketer" if rnd < 90
     return "en PSI-kunnig ras som kan #{@scenario.psi.flera(rand(2)+1)}"                     if rnd < 92
     return "en armé från #{@scenario.plats.mystiskt_land}, utrustad med #{@scenario.krig.krigsmateriel}," if rnd < 94

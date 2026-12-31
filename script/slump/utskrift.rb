@@ -1,6 +1,68 @@
-# Skriver ut ett scenario som text
+# Skriver ut ett scenario som ren text. All layout finns här, så att personer, planeter och raser ser likadana ut
+#
+# Utskrift.namn('Bagls')                    # Namnet med ett streck under
+# Utskrift.falt('Storlek', 'Stora')         #   Storlek:       Stora
+# Utskrift.lista('Ofärdigheter', ['Flyga']) #   Ofärdigheter:  - Flyga
+# Alla tre returnerar en lista med rader, där långa texter är radbrutna och indragna till sin kolumn
 class Utskrift
-  RADBREDD = 78
+  RADBREDD   = 78
+  INDRAG     = 2  # Så långt in börjar uppgifterna under ett namn
+  FALTBREDD  = 16 # Plats för det längsta fältnamnet med kolon, 'Kommunikation:', och två mellanslag
+  
+  def Utskrift.namn(namn)
+    return [namn, '-' * namn.length]
+  end
+  
+  # Ett fält med sitt värde. Tomma värden ger inga rader
+  def Utskrift.falt(namn, varde, bredd = RADBREDD)
+    return [] if varde.blank?
+    return Utskrift.kolumn(namn, Utskrift.stycke(varde, bredd - INDRAG - FALTBREDD))
+  end
+  
+  # Ett fält med flera värden, ett på varje rad
+  def Utskrift.lista(namn, varden, bredd = RADBREDD)
+    return [] if varden.blank?
+    rader = Array.new
+    varden.each do |varde|
+      Utskrift.stycke(varde, bredd - INDRAG - FALTBREDD - 2).each_with_index do |rad, i|
+        rader << (i == 0 ? '- ' : '  ') + rad
+      end
+    end
+    return Utskrift.kolumn(namn, rader)
+  end
+  
+  # Sätt fältnamnet framför första raden och dra in resten lika långt
+  def Utskrift.kolumn(namn, rader)
+    ut = Array.new
+    rader.each_with_index do |rad, i|
+      ut << ' ' * INDRAG + (i == 0 ? "#{namn}:" : '').ljust(FALTBREDD) + rad
+    end
+    return ut
+  end
+  
+  def Utskrift.dra_in(rader, antal)
+    return rader.map{|rad| rad.blank? ? '' : ' ' * antal + rad}
+  end
+  
+  # Texten med stor bokstav först, bruten till rader
+  def Utskrift.stycke(text, bredd = RADBREDD)
+    return Utskrift.radbryt(text.to_s.strip.sub(/\A./){|c| c.upcase}, bredd)
+  end
+  
+  # Bryt en lång text till en lista med rader som går att läsa
+  def Utskrift.radbryt(text, bredd = RADBREDD)
+    rader = ['']
+    text.split(' ').each do |ord|
+      if rader.last.empty?
+        rader[-1] = ord
+      elsif rader.last.length + 1 + ord.length <= bredd
+        rader[-1] += ' ' + ord
+      else
+        rader << ord
+      end
+    end
+    return rader
+  end
   
   def initialize(scenario)
     @scenario = scenario
@@ -9,17 +71,32 @@ class Utskrift
   # Skriv ut ett helt scenario
   def skriv_scenario
     huvud = @scenario.scenarioide
-    bi    = @scenario.bihandelse
-    huvudtext = @scenario.handelse(huvud).join(' ')
-    bitext    = @scenario.handelse(bi).join(' ')
+    texter = [@scenario.handelse(huvud).join(' ')]
+    sidohandelser = @scenario.bihandelser
+    texter.concat sidohandelser.map{|typ| @scenario.handelse(typ).join(' ')}
     
     puts
-    self.rubrik("Scenario: #{@scenario.handelsenamn(huvud)}", '=')
-    puts self.radbryt(huvudtext)
+    self.rubrik("Scenario: #{@scenario.handelsenamn(huvud)}")
+    puts Utskrift.radbryt('Det här är huvuduppgiften, det som spelet går ut på att lösa.')
     puts
-    self.rubrik("Dessutom: #{@scenario.handelsenamn(bi)}")
-    puts self.radbryt(bitext)
-    self.skriv_register(huvudtext + ' ' + bitext)
+    puts Utskrift.radbryt(texter.first)
+    self.skriv_sidohandelser(sidohandelser, texter.drop(1))
+    self.skriv_register(texter.join(' '))
+  end
+  
+  # Det som händer vid sidan av. Skriver ingenting om det inte finns några sidohändelser
+  def skriv_sidohandelser(typer, texter)
+    return if typer.blank?
+    puts
+    puts
+    self.rubrik('Dessutom')
+    puts Utskrift.radbryt(typer.length == 1 ? 'En sidohändelse. Den behöver inte lösas, men kan påverka resten av spelet.' :
+                                              'Sidohändelser. De behöver inte lösas, men kan påverka resten av spelet.')
+    typer.each_with_index do |typ, i|
+      puts
+      puts Utskrift.namn(@scenario.handelsenamn(typ))
+      puts Utskrift.radbryt(texter[i])
+    end
   end
   
   # Skriv ut alla personer, planeter och raser. De som nämns i texten kommer först
@@ -37,15 +114,16 @@ class Utskrift
     [[namnda, "#{namn} i händelserna"], [ovriga, (namnda.present? ? "Fler #{namn.downcase} i bakgrunden" : namn)]].each do |saker, titel|
       next if saker.blank?
       puts
+      puts
       self.rubrik(titel)
       if forklaring
-        puts self.radbryt(forklaring)
+        puts Utskrift.radbryt(forklaring)
         puts
         forklaring = nil
       end
-      saker.each do |sak|
+      saker.each_with_index do |sak, i|
+        puts if i > 0
         puts sak.to_s
-        puts
       end
     end
   end
@@ -55,13 +133,11 @@ class Utskrift
     return text =~ /(\A|[^[:alnum:]])#{Regexp.escape(namn)}(s?)([^[:alnum:]]|\z)/ ? true : false
   end
   
-  def rubrik(text, tecken = '-')
+  # Rubrik för en ny del av utskriften
+  def rubrik(text)
+    puts '=' * RADBREDD
     puts text
-    puts tecken * text.length
-  end
-  
-  # Bryt långa stycken till rader som går att läsa
-  def radbryt(text)
-    return text.gsub(/ +/, ' ').gsub(/(.{1,#{RADBREDD}})(\s+|\z)/, "\\1\n").strip
+    puts '=' * RADBREDD
+    puts
   end
 end

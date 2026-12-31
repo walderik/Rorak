@@ -1,6 +1,6 @@
 # Tabell 10 - Annan händelse
 class AnnanHandelse < Tabell
-  FEELINGS       = %w(kärlek hat sorg förälskelse maktbegär dominans ilska glädje beskyddande upphetsning rädsla skräck trötthet empati vrede oro likgiltig)
+  FEELINGS       = %w(kärlek hat sorg förälskelse maktbegär dominans ilska glädje beskyddarinstinkt upphetsning rädsla skräck trötthet empati vrede oro likgiltighet)
   
   # Tabell 10.4 - Tidshopp
   TIDSHOPP = ['Sherlock Holmes London','Odysséns tid','Napoleons Frankrike','Iliaden (Trojas fall)','Platons Grekland','Djingis Khans Mongoliet','Faraonernas Egypten',
@@ -106,7 +106,7 @@ class AnnanHandelse < Tabell
     return 'hjärnorna hos gruppen börjar mögla, så att alla förlorar en Färdighetspoäng varje halvtimme' if rnd < 84
     return 'gruppen får ett dåligt rykte'                                           if rnd < 85
     return "den gamla skurken #{@scenario.skurk.slumpa.name} kommer tillbaka till livet och vill hämnas på hjältarna" if rnd < 91
-    return "gruppen hittar livets mening (#{self.livets_mening}) och beger sig av #{self.situation} skäl mot #{@scenario.plats.land_el_planet}"
+    return "gruppen hittar livets mening (#{self.livets_mening}) och beger sig mot #{@scenario.plats.land_el_planet}. Drivkraften är #{self.situation}"
   end
   
   # Tabell 10.1 - Situationer
@@ -165,7 +165,7 @@ class AnnanHandelse < Tabell
   # Tabell 10.4 - Tidshopp. Vart man hamnar
   def tidshopp
     rnd = rand(100)
-    return "en tid på #{@scenario.plats.historie_niva}-nivå" if rnd < 12
+    return "en tid på #{@scenario.plats.niva}" if rnd < 12
     return "år #{(rand(20)+1)*100 + rand(100)+1 - 100}"      if rnd < 16
     return "år #{(rand(100)+1)*100 + rand(100)+1 + 2000}"    if rnd < 20
     return TIDSHOPP.sample
@@ -177,8 +177,8 @@ class AnnanHandelse < Tabell
     return nil                                                           if rnd < 50
     return "skurken #{@scenario.skurk.slumpa.name} från nutiden"         if rnd < 75
     return "rymdskurken #{@scenario.rymdskurk.slumpa.name} från nutiden" if rnd < 90
-    return "en #{@scenario.random_ras(nil, false).name}"                 if rnd < 97
-    return "en tidsfarare från #{@scenario.plats.historie_niva}-nivå"
+    return "en varelse av rasen #{@scenario.random_ras(nil, false).name}"                 if rnd < 97
+    return "en tidsfarare från en tid på #{@scenario.plats.niva}"
   end
   
   # Tabell 10.5 - Livets mening. Var man kan hitta den

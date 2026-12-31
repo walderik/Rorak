@@ -14,15 +14,14 @@ class Monster < Person
     return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => 'mumie', :ar_rymdskurk => true, :skp_bonus => 15}) ) if rnd < 6
     if rnd < 9
       bonus = 0
-      gud = scenario.overnaturligt.ond_gud.capitalize
+      gud = scenario.overnaturligt.ond_gud
       matchdata = gud.match(/\+(\d+) (skp)/i)
       if rand(100) < 50
         bonus = (matchdata[1].to_i/50).to_i  if matchdata.present? && matchdata[1].present?
         return Person.new(options.merge({:is_ond => (rand(100) < 50), :typ => "avkomma av #{gud}", :ar_rymdskurk => true, :skp_bonus => 20+bonus}) )
       else
         bonus = matchdata[1].to_i if matchdata.present? && matchdata[1].present?
-        matchdata = gud.match(/^((\w|-)+)/)
-        name = matchdata[1] if matchdata.present? && matchdata[1].present?
+        name = gud.split(/,| \(/).first
         return Person.new(options.merge({:is_ond => true, :typ => gud, :ar_rymdskurk => true, :skp_bonus => bonus, :name => name}) )
       end
     end
@@ -31,7 +30,7 @@ class Monster < Person
     return Monster.new(options.merge({:is_ond => true, :typ => 'demon', :ar_rymdskurk => true, :skp_bonus => 40}) )                        if rnd < 12
     return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => 'liten djävul', :ar_rymdskurk => false, :skp_bonus => (rand(11)+rand(11)+rand(11)+rand(11))}) ) if rnd < 13
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => "flygande köttätande #{scenario.djur.slumpa(true)}"}) )         if rnd < 14
-    return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => "rovdjurs #{scenario.djur.slumpa(true)}"}) )                    if rnd < 15
+    return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => "rovdjurs-#{scenario.djur.slumpa(true)}"}) )                    if rnd < 15
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'djupvarelse (Cthulhu)',:skp_bonus => Monster.get_skp_bonus}) ) if rnd < 16
     return Monster.new(options.merge({:is_ond => true, :typ => 'häxa', :ar_rymdskurk => true, :is_man => (rand(100) < 10)}) )              if rnd < 17
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'svart katt'}) )                                                if rnd < 18
@@ -68,29 +67,29 @@ class Monster < Person
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'blobb'}) )                                                 if rnd < 46
     return Monster.new(options.merge({:is_ond => (rand(100) < 40), :typ => 'rymdlämmel'}) )                                            if rnd < 47
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'havsman'}) )                                               if rnd < 48
-    return Monster.new(options.merge({:is_ond => true, :typ => 'succubi/Incubi', :skp_bonus => Monster.get_skp_bonus}) )               if rnd < 49
+    return Monster.new(options.merge({:is_ond => true, :typ => 'succubus/incubus', :skp_bonus => Monster.get_skp_bonus}) )               if rnd < 49
     return Monster.new(options.merge({:is_ond => true, :typ => 'gug (Cthulhu)', :skp_bonus => 30}) )                                   if rnd < 50
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'pyssling'}) )                                              if rnd < 51
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'jättemask'}) )                                             if rnd < 52
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'amazon'}) )                                                if rnd < 53
     return Monster.new(options.merge({:is_ond => (rand(100) < 30), :typ => 'amorin'}) )                                                if rnd < 54
-    return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "spöke från #{scenario.plats.historie_niva}-tid"}) )        if rnd < 55
+    return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "spöke från en tid på #{scenario.plats.niva}"}) )        if rnd < 55
     return Monster.new(options.merge({:is_ond => (rand(100) < 30), :typ => "lieman"}) )                                                if rnd < 56
     return Monster.new(options.merge({:is_ond => (rand(100) < 90), :typ => "cyklop"}) )                                                if rnd < 57
     return Monster.new(options.merge({:is_ond => (rand(100) < 90), :typ => "skelett"}) )                                               if rnd < 58
     return Monster.new(options.merge({:is_ond => true, :typ => "naga", :skp_bonus => Monster.get_skp_bonus}) )                         if rnd < 59
     return Monster.new(options.merge({:is_ond => (rand(100) < 30), :typ => "spöke"}) )                                                 if rnd < 60
-    return Monster.new(options.merge({:is_ond => true, :typ => "Chupacabra"}) )                                                        if rnd < 61
+    return Monster.new(options.merge({:is_ond => true, :typ => "chupacabra"}) )                                                        if rnd < 61
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'satyr'}) )                                                 if rnd < 62
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'marshmallowgubbe', :skp_bonus => 10}) )                    if rnd < 63
-    return Monster.new(options.merge({:is_ond => true, :typ => "gengångar himlakropp (#{HimlaKropp.random(scenario)})", :ar_rymdskurk => true}) ) if rnd < 64
+    return Monster.new(options.merge({:is_ond => true, :typ => "gengångarhimlakropp (#{HimlaKropp.random(scenario)})", :ar_rymdskurk => true}) ) if rnd < 64
     if rnd < 67
       options.merge({:stubb => true})
       varelse = Monster.overnat_varelse(options)
       while varelse.typ.downcase.include?('utomjordisk')
         varelse = Monster.overnat_varelse(options)
       end
-      return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "utomjordisk #{varelse.typ}", :skp_bonus => varelse.skp, :stubb => false}) )
+      return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => Tabell.med_adjektiv('utomjordisk', varelse.typ_text), :skp_bonus => varelse.skp, :stubb => false}) )
     end
     if rnd < 70
       options.merge({:stubb => true})
@@ -98,7 +97,7 @@ class Monster < Person
       while varelse.typ.downcase.include?('från ett annat universum')
         varelse = Monster.overnat_varelse(options)
       end
-      return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "#{varelse.typ} från ett annat universum", :skp_bonus => varelse.skp, :stubb => false}) )
+      return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "#{varelse.typ_text} från ett annat universum", :skp_bonus => varelse.skp, :stubb => false}) )
     end
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "spök-#{scenario.djur.slumpa(true)}"}) )                   if rnd < 71
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'kaosvarelse', :ar_rymdskurk => true}) )                   if rnd < 72
@@ -112,26 +111,26 @@ class Monster < Person
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'formväxlare'}) )                                          if rnd < 80
     return Monster.new(options.merge({:is_ond => (rand(100) < 10), :typ => 'kerub', :is_man => true}) )                               if rnd < 81
     if rnd < 82
-      hist = scenario.plats.historie_niva
+      hist = scenario.plats.niva
       if rand(100) < 95
-        traveller = Person.new(:scenario => scenario, :attributes => ["Tidsresenär från #{hist}-period"],:stubb => true)
+        traveller = Person.new(:scenario => scenario, :attributes => ["Tidsresenär från en tid på #{hist}"],:stubb => true)
       else
-        traveller = Monster.overnat_varelse(:scenario => scenario, :attributes => ["Tidsresenär från #{hist}-period"],:stubb => true)
+        traveller = Monster.overnat_varelse(:scenario => scenario, :attributes => ["Tidsresenär från en tid på #{hist}"],:stubb => true)
       end
-#      traveller = scenario.ny_person(:scenario => scenario, :attributes => ["Tidsresenär från #{hist}-period"])
-      return Monster.new(options.merge({:is_ond => (rand(100) < 30), :typ => "förbannad tidsresande #{traveller.typ} från #{hist}-period."}) ) 
+#      traveller = scenario.ny_person(:scenario => scenario, :attributes => ["Tidsresenär från en tid på #{hist}"])
+      return Monster.new(options.merge({:is_ond => (rand(100) < 30), :typ => "förbannad tidsresande #{traveller.typ_text} från en tid på #{hist}"}) ) 
     end
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'vätte', :skp_bonus => 20}) )                                 if rnd < 83
     return Monster.new(options.merge({:is_ond => true, :typ => 'vildvittra', :is_man => false, :skp_bonus => 15}) )                      if rnd < 84
-    return Monster.new(options.merge({:is_ond => (rand(100) < 40), :typ => 'Levande fågelskrämma'}) )                                    if rnd < 85
-    return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "Gengångar-#{scenario.random_ras.name}"}) )                   if rnd < 86
+    return Monster.new(options.merge({:is_ond => (rand(100) < 40), :typ => 'levande fågelskrämma'}) )                                    if rnd < 85
+    return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "gengångar-#{scenario.random_ras.name}"}) )                   if rnd < 86
     return Monster.new(options.merge({:is_ond => (rand(100) < 40), :typ => 'golem', :is_man => (rand(100) < 90)}) )                      if rnd < 87
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'homunculus'}) )                                              if rnd < 88
-    return Monster.new(options.merge({:typ => 'smöman', :is_man => (rand(100) < 90)}) )                                                  if rnd < 89
+    return Monster.new(options.merge({:typ => 'snöman', :is_man => (rand(100) < 90)}) )                                                  if rnd < 89
     return Monster.new(options.merge({:typ => 'yeti'}) )                                                                                 if rnd < 90
     return Monster.new(options.merge({:typ => 'bigfoot'}) )                                                                              if rnd < 91
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'reservdelsmänniska'}) )                                      if rnd < 92
-    return Monster.new(options.merge({:typ => 'Tillverkat monster (som Frankensteins monster)'}) )                                       if rnd < 93
+    return Monster.new(options.merge({:typ => 'tillverkat monster (som Frankensteins monster)'}) )                                       if rnd < 93
     return Monster.new(options.merge({:is_ond => true, :typ => 'besatt robot', :is_man => false, :skp_bonus => Monster.get_skp_bonus}) ) if rnd < 94
     return Monster.new(options.merge({:is_ond => true, :typ => 'antimänniska', :skp_bonus => 30}) )                                      if rnd < 95
     return Monster.new(options.merge({:is_ond => true, :typ => 'näcken', :skp_bonus => 120}) )                                           if rnd < 96
@@ -139,18 +138,18 @@ class Monster < Person
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'havsmonster'}) )                                             if rnd < 98
     return Monster.new(options.merge({:is_ond => true, :typ => 'chimera', :skp_bonus => rand(30)}) )                                     if rnd < 99
     return Monster.new(options.merge({:is_ond => true, :typ => 'landmanet'}) )                                                           if rnd < 100
-    return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => "en flock jätte-#{scenario.djur.insekt(false)} som fått kollektiv intelligense"}) ) if rnd < 101
+    return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => "en flock jätte-#{scenario.djur.insekt(false)} som fått kollektiv intelligens"}) ) if rnd < 101
     if rnd < 102
       options.merge({:stubb => true})
       varelse = Monster.overnat_varelse(options)
       while varelse.typ.downcase.include?('radioaktiv och lysande')
         varelse = Monster.overnat_varelse(options)
       end
-      return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "radioaktiv och lysande #{varelse.typ}", :skp_bonus => varelse.skp, :stubb => false}) )
+      return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => Tabell.med_adjektiv('radioaktiv och lysande', varelse.typ_text), :skp_bonus => varelse.skp, :stubb => false}) )
     end
     return Monster.new(options.merge({:is_ond => true, :typ => 'myrling', :skp_bonus => 20}) )                                                  if rnd < 103
     return Monster.new(options.merge({:is_ond => (rand(100) < 15), :typ => "#{scenario.random_ras.name} med negativ energi"}) )                 if rnd < 104
-    return Monster.new(options.merge({:is_ond => (rand(100) < 85), :typ => 'Imp', :skp_bonus => rand(30), :ar_rymdskurk => (rand(100) < 30) })) if rnd < 105
+    return Monster.new(options.merge({:is_ond => (rand(100) < 85), :typ => 'imp', :skp_bonus => rand(30), :ar_rymdskurk => (rand(100) < 30) })) if rnd < 105
     return Monster.new(options.merge({:is_ond => (rand(100) < 95), :typ => 'träsktroll', :skp_bonus => 25}) )                                   if rnd < 106
     return Monster.new(options.merge({:is_ond => true, :typ => "lindorm", :ar_rymdskurk => true}) )                                             if rnd < 107
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'hippogriff', :ar_rymdskurk => false}) )                             if rnd < 108

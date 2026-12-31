@@ -24,12 +24,12 @@ class Brott < Tabell
     return 'intellekttjuvar tar över folks hjärnor', true                                  if rnd < 15
     return 'tankekontroll', true                                                           if rnd < 17
     return 'mattjuvar', true                                                               if rnd < 20
-    return "skuggvarelser från en annan dimension på #{@scenario.plats.historie_niva}-nivå äter upp allt uran", false if rnd < 22
+    return "skuggvarelser från en annan dimension på #{@scenario.plats.niva} äter upp allt uran", false if rnd < 22
     return "allt möjligt, till exempel #{@scenario.sak.slumpa(false)}, stjäls och ersätts med hologramkopior", true if rnd < 25
     return 'gruppens viktigaste utrustning stjäls', true                                   if rnd < 28
-    return "en tidsresenär från #{@scenario.plats.historie_niva}-nivå gör olagliga tidsförändringar", true if rnd < 31
+    return "en tidsresenär från en tid på #{@scenario.plats.niva} gör olagliga tidsförändringar", true if rnd < 31
     return 'någon förbjuder lagar', true                                                   if rnd < 33
-    return "en tjuvaktig befolkning på #{@scenario.plats.historie_niva}-nivå stjäl av varandra", true if rnd < 35
+    return "den tjuvaktiga befolkningen på planeten #{@scenario.random_planet.name} stjäl av varandra", true if rnd < 35
     return "kleptomaniska #{@scenario.djur.slumpa(false)} härjar", true                    if rnd < 38
     return "#{@scenario.random_ras(nil, false).name} stjäl regalier", false                if rnd < 40
     return "#{@scenario.random_ras(nil, false).name} stjäl hemliga planer", false          if rnd < 43
@@ -65,17 +65,17 @@ class Brott < Tabell
   def annat_mal
     rnd = rand(100)
     return 'hela universum'                                          if rnd < 5
-    return 'en hel galax'                                            if rnd < 10
-    return 'ett helt solsystem'                                      if rnd < 15
+    return "hela galaxen runt planeten #{@scenario.random_planet.name}"                                            if rnd < 10
+    return "hela solsystemet runt planeten #{@scenario.random_planet.name}"                                      if rnd < 15
     return "den närbelägna planeten #{@scenario.random_planet.name}" if rnd < 20
     if rnd < 25
       ras = @scenario.random_ras(nil, false)
       ras.attributes << 'Utrotningshotade'
       return "den utrotningshotade rasen #{ras.name}"
     end
-    return "ett kulturellt centrum på #{@scenario.plats.historie_niva}-nivå" if rnd < 30
-    return "ett universitet på #{@scenario.plats.historie_niva}-nivå"        if rnd < 35
-    return "en #{Bem.livsaskadning(@scenario)} stad på #{@scenario.plats.historie_niva}-nivå" if rnd < 40
+    return "ett kulturellt centrum på #{@scenario.plats.niva} #{@scenario.plats.var}" if rnd < 30
+    return "ett universitet på #{@scenario.plats.niva} #{@scenario.plats.var}"        if rnd < 35
+    return "staden #{RandomName.stad} (#{Bem.livsaskadning(@scenario)}, på #{@scenario.plats.niva})" if rnd < 40
     return HimlaKropp.random(@scenario)                                      if rnd < 45
     return "en liten stad i mellersta #{@scenario.plats.land}"               if rnd < 50
     return @scenario.plats.slumpa
