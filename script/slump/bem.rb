@@ -9,6 +9,76 @@ class Bem
   
   ALIENS_COLORS = %w(gröna gröna blå grå grå rosa röda blodröda halvgenomskinliga guldfärgade silverfärgade skinande vibrerande regnbågsfärgade)
   
+  BESKRIVNINGAR = ['BEM','Bug Eyed Monsters','Aliens','Rymdvarelser','Utomjordingar','Utomjordingar','Varelser från yttre rymden','Humanoider','Humanoid-liknande']
+  STORA_PREFIX = %w(Diplicus Giganticus Härskar Mega Superior Super Kejsar Döds Mörker Dark Biggus Riesenisk Regeln Vorgesetzter Dödsmörker Imperator Todesfinsternis Tod Dunkelheit
+                    Ténèbres Swartze Règles Mort Grand Gros)
+  MASKINSTORLEKAR = ['','','','','','Supergigantiska ','Gigantiska ','Stora ','Små ','Mikroskopiska ']
+  MASKINER = ['%{robot}robotar','maskiner','mördarmaskiner','utrotningsmaskiner','dödsautomater','elektronhjärnor','bärsärkarmaskiner','avrättningsmaskiner']
+  MASKINSTRALAR = ['Jordbävnings','Döds','Värme','Kyl','Pest','Maser','X','Lasso','Livsenergi','Radioktivitets','Svaghets','Förvirrings','Galenskaps','Förstorings','Förminskning',
+                   'Laser','Explosions','Aggresivitetsskapande']
+  MOLNSTORLEKAR = ['','','Supergigantiska ','Gigantiska ','Stora ','Små ','Galaxomspännande ']
+  SKOGSPREFIX = %w(Sjumila Mörka Djupa Dark Gröna Grönare Schumila Grün Vert Greener Healthy Bladdernut Wretched Stormiga Stormy Whimsical Impulsiva Skräckens Horror Fuktiga Moist)
+  SKOGSNAMN = %w(Woodland Wood Skog Djungel Thicket Timberland Wilds Timmermark Vildmark Mark Grove Woods Libres Royale Wald Brume Brillante Dschungel Wildnis stürmisch Manjana)
+  PLANETTACKARE = ['växtlighet','skog','tänkande jordlager','mossa','lavar','myselium','nätverk av kanaler','nätverk av skogsdungar','korallrev','slem','regnskog']
+  HUMANOIDSTORLEKAR = %w(Små Små Stora Långa Smala Tunga Pyttesmå Tjocka)
+  HUMANOIDNAMN = %w(blippblipp kling blipp bip bing blong blopp glipp poing ping bling poing biong pling plirr blirr bzzt zapp papp plopp plipp blipp)
+  SLEMEGENSKAPER = ['hotfulla','kramande','telepatiska','aggresiva','%{farg}','kletiga','kriminella','gängbildande','svärmande','hyperintelligenta','missbrukande','svällande','slippriga']
+  SLEMDJUR = %w(amöbor amöbor iglar sniglar urslem slemsvampar sjögurkor blobbar globbar)
+  SLEMNAMN = ['blob','glob','blub','glub','blobobob','globobob','glolobob','puff','bluff','flupp','pluff','gloff','lobb','blobb','glubbibubb']
+  SNALLA_EGENSKAPER = ['snälla','välmenande','fantastiska','normbrytande','omtänksamma','frestande','givmilda','omtänksamma','hjälpsamma','roliga','spexiga','flitiga och produktiva']
+  FABRIKSEGENSKAPER = ['',' med raketer',' som flyter',' som drivs av kol',' som slukar uran',' som bara vill väl',' som drivs av %{vatska}']
+  ENERGIER = %w(energi energi ljus ljusfälts elektricitet magnetism radioaktivitets röntgen värme köld elektromagnetism gravitations känsloenergi)
+  VAXTER = ['träd','växter','svampar','blommor','köttätande växter','lianer','orkideer','ekar','gigantiska träd','giftig murgröna']
+  KOLLEKTIVPREFIX = %w(Kollektivet kollektiva Gemensamma Assimilationen Konfederationen Gemenskapen Gruppen Mängden Alla Stora Bara Förenade United Join Annex Consort
+                       Harmoniska Harmony Allierade Fredliga Kombinerade Vereinigt Zusammen Uni Unionen Unis Enkla Basic Pacifique Friedlich)
+  ASSIMILERADE = ['Helt','De flesta individer är','Alla produktiva individer är ','Fullständigt','Några är','Alla kvinnor är','Alla män är','Alla vetenskapsmän','Alla barn',
+                  'Alla militärer','Alla forskare']
+  INTELLIGENSGRADER = ['Mycket ','Ganska ','Väldigt ','Otroligt ','Lite ','','','','','','','']
+  TALSATT = ['','','','','','','','','fnittrande ','pipigt ','mullrande ','snabbt ','långsamt ','skorrande ','stelt ','surrande ','hest ','viskande ','skrikande ','tutande ']
+  KOMMUNIKATIONSSATT = ['lukter','ljussignaler','gester','hopprörelser','antydningar','feromoner','skrivtecken','drickande','mutationer','beröringar','kroppsspråk','gåvor','elektriska stötar',
+                        'danssteg','beröringar','matematiska uttryck','logiska konstruktioner','minspel','eget teckenspråk','radiovågor','radioaktivitet','lerkastning','strider',
+                        'doftmarkeringar','poesi','ristade symboler','hudfärg','vislingar']
+  LIKNANDE_VARELSER = ['Dimensionsskiftare','Elektricitetsvarelser','Skapare','Kollektiv intelligens','Rymdhålsantikroppar','Kattliknande varelser','Drakliknande varelser',
+                       'Grodliknande varelser','Hundliknande varelser','Människolika','Växtvarelser','Musselliknande, ev med ben','Nästan humanoida','Dinosaurievarelse',
+                       'Balongliknande varelser']
+  UTSONDRINGSSATT = %w(Dreglar Slemmar Spottar Utsöndrar Svettandes Gråter Dricker Kräks)
+  GENIOMRADEN = ['politik','%{musik}','handel','logistik','retorik','kurragömma','sprängämnes','terror','vapen']
+  FODA = ['rost','radioaktivitet','insekter','växter','kött','olja','arsenik','%{material}', 'böcker','kläder','rått kött','allt möjligt','levande föda',
+          'gräs','maskar','ostron','saker med stark lukt','gammalt kött','solstrålar','fett','%{vatska}','ost','ljud','skräck']
+  PARASITPLATSER = ['%{djur}','träd','människor','andra av sin sort','%{djur2}','stora havsdjur','stora däggdjur',
+                    'rymdhål','vattenvarelser','natten','drömmar']
+  STRESSREAKTIONER = ['Svimmar','Flyr','Kräks','Anfaller vilt','Skriker','Gömmer sig','Anfaller blint','Springer iväg']
+  GILLAR_OCH_OGILLAR = ['mörker','skönhet','järnvägar','rymden','barn','skog','stress','att gräva','jakt','strid','äventyr','pengar','fred','%{djur}','%{material}',
+                        '%{idrott}','%{land}','planera','stå i kö','rättvisa','bada bastu']
+  EGENSKAPER = ['Metallvarelser','Tentaketförsedda','Vårtiga','Bubblande','Vingförsedda','Huvudlösa','Ormboliknande','Platta','Gröna','%{farg}','Rakbladsförsedda',
+                'Mycket tänder','Klor','Håriga','Pratglada','Ulliga','Ögon på skaft','Hovar','Smala lemmar','Skelettansiken','Skrynkliga','Prickiga','Syrautsöndrande',
+                'Gummiliknande','Vitmenade','Illaluktande','Gillar handel','Gillar gömma saker för bättre tider','Pung på magen','Gasuppbyggda','Hundratals ben',
+                'Upprättstående','Juridiska genier','Affärsmässiga','Saknar känslor','Amorfa','Smidiga','Graciösa','Kameleonter','Forförändrare','Hjulförsedda','Fyrkantiga',
+                'Trädliknande','Vill bli Galactiv Overlords','Kubiska','Har sugkoppar','Benrangel','Saknar skellet','Har exoskellet','Zeppelinarliknande','Kräks ofta',
+                'Hypnotiserande','Halvgenomskinliga','Har propeller','Ormlika','Fjälliga','Snabbrörliga','Betar','Giftiga','Radioaktiva','Fruktansvärt starka','Nomader',
+                'Väldigt svaga','Orkar inte gå själva','Sexgalna','Kalla','Har kroppstemperatur under fryspunkten','Har kroppstemperatur över 100 grader','Eldsprutande',
+                'Lättare äm luft','Radarsinne','Röntgenblick','Svampartade','Piprökande','Stenliknande','Roterande','Superhörsel','Hungriga','Matfixerade','Har raketer',
+                'Konstintresserade','Spinner nät','Vansinniga','Blodsugare','Spelgalna','Filosofiskt lagda','Depressivt lagda','Mångfacetterade ögon','Humorlösa','Lättantända',
+                'Byråkrater','Självlysande','Antenner','Snabbförökande','Kan bli flytande','Skör kropp','Elektriska','Glasliknande kropp','Mjuk kropp','Kannibaler',
+                'Skägg','Långt hår','Vill göra allt med långa ceremonier','Förstår inte konceptet "egendom"','Anser ära väldigt viktigt','Ser ära i bra stölder','Lekfulla',
+                'Ser ära i att lura andra','Kan öppna maskål','Kan förlänga sina lemmar','Har snabel','Flockvarelser','Ärver minnet från sina föräldrar',
+                'Har ett kollektivt minne','Alla honor har dött ut','Alla hanar har dött ut','Kan inte längre få barn','Saknar begreppet "jag"','Kan leva i vacuum',
+                'Totala individualister','Kan jungfrufödas','Slemmiga','Behöver inte vaccineras','Orsakar allergi hos de flesta','Flintskalliga','Tycker inte om att vara stilla',
+                'Kan lyssna på radiovågor','Vill vara vänner','Nattaktiva','Pung på ryggen','Är så bra på matte att de inte behöver räknestickor','Lever i århundraden',
+                'Blir bara ett par år gamla','Tycker inte om att säga ja till saker','Äventyrliga','Dreglar när de äter','Pasifister','Teologer','Revirägande',
+                'Behöver dykardräkt i normal atmosfär','Kan aldrig byta åsikt','Behöver vara fuktiga','Drar gärna ordvitsar','Blir lätt distraherade','psykopater','scisofrena',
+                'Behöver ingen sömn','Tål nästan alla gifter','Asätare','Jagar med fällor','Krigiska','Svårt att lite på andra','Uppfinningsrika','Har stora ögon',
+                'Har simhud mellan fingrar och tår','Har stora, slaka öron','Öronen är spetsiga','Består mest av fett','Dör om deras partner dör','Kapitalister','Vallar skog',
+                'Speciellt minne: Oviktigt glöms direkt och viktigt glöms aldrig','Snåla','Generösa']
+  FORTPLANTNINGSSATT = ['','','','','','','','','','Äggläggande, ','Äggläggande, ','Befruktar andras ägg, ','Med sporer, ','Med pollen, ']
+  FORE_DODEN = ['','','','','','','','','Skriker sorgset och ', 'Springer runt brinnande och ','Dör långsamt och sedan ','Gör en kraftfull attack mot närmaste fiende och ',
+                'Utsöndrar en massa %{vatska} och sedan ','Skickar ut ett varningsrop och ']
+  NO_SKILLS = ['Bränna','Dela sig','Pansar','Explodera','Flyga','Radiovågor','Regenerera','Rymdtidsvävshoppa','Krossa','Röntgensyn','Kärnreaktion','Svälla','Tända eld',
+               'Krympa','Mala','Titta långt','Titta nära','Målsöka','Värme','Kyla','Osynlighet','Äta fiender','Slemma','Bli vätska','Ostoppbar','Telepati','Studsa',
+               'Ignorera gravitationen','Skjuta projektiler']
+  OVANLIGA_NO_SKILLS = ['Osårbar','Ge energi','Regenerera','Gudsemulering','Räkna svåra tal','Mångdimensionalogi','Visa rörliga bilder','Katalysera','Förtunnna sig',
+                        'Månggenerationsminne','Spå framtiden','Klona sig','Bygga kopior av sig själv','Skapa liv','Byta kropp']
+  
   def initialize(scenario, is_befolkning, set_fortplantning=false)
     @scenario = scenario
     @is_befolkning = is_befolkning
@@ -25,7 +95,7 @@ class Bem
       @env           = self.get_livsmiljo     if rand(100) < 60 || !is_befolkning
       self.set_estetik
       @description   = self.special_attribute(is_befolkning)
-      @description ||= ['BEM','Bug Eyed Monsters','Aliens','Rymdvarelser','Utomjordingar','Utomjordingar','Varelser från yttre rymden','Humanoider','Humanoid-liknande'].sample
+      @description ||= BESKRIVNINGAR.sample
     end
     @fortplantning   = self.get_fortplantning if set_fortplantning
     @dod             = self.death
@@ -57,7 +127,7 @@ class Bem
     else
       out << 'Trivs bäst:    Under jordliknande förhållanden'
     end
-    out << 'Är vanligen:  ' + ((rand(100) < 30) ? @scenario.livsaskadning(false, false).capitalize : @scenario.livsaskadning(false, true).capitalize) # Konstig kod för minska antalet 'Onda'
+    out << 'Är vanligen:  ' + ((rand(100) < 30) ? Bem.livsaskadning(@scenario, false, false).capitalize : Bem.livsaskadning(@scenario, false, true).capitalize) # Konstig kod för minska antalet 'Onda'
     out << 'Fortplantning: ' + @fortplantning
     out << 'Dödssätt:      ' + @dod
     if @attributes.present?
@@ -91,14 +161,13 @@ class Bem
     # Andra kan vara 'blobbar','hyperintelligent ljus'
     rnd += 5 unless is_befolkning
 #    return nil, nil if rnd < 33
-    storprefixes = %w(Diplicus Giganticus Härskar Mega Superior Super Kejsar Döds Mörker Dark Biggus Riesenisk Regeln Vorgesetzter Dödsmörker Imperator Todesfinsternis Tod Dunkelheit 
-                      Ténèbres Swartze Règles Mort Grand Gros)
+    storprefixes = STORA_PREFIX.dup
     color = ALIENS_COLORS.sample
     horror_how = HORRORS.sample
     animal_how = ANIMAL_INTELLIGENS.sample
     animal_how = ['Mycket ','Ganska ','Väldigt '].sample + animal_how if rand(100) < 30
     if rnd < 2
-      djur = @scenario.urtidsdjur(false)
+      djur = @scenario.djur.urtidsdjur(false)
       storprefixes << RandomName.last
       name_suggestions = [djur, "#{djur}ius"].concat(storprefixes.collect{|p| "#{p} #{djur}"})
       name_suggestions.concat storprefixes.collect{|p| "#{djur} #{p}"}
@@ -110,20 +179,19 @@ class Bem
       @no_skills << 'Pansar'                 if rand(100) < 20
       return "Jättelika planetätande #{djur}", name_suggestions
     elsif rnd < 4
-      size = ['','','','','','Supergigantiska ','Gigantiska ','Stora ','Små ','Mikroskopiska '].sample
-      what = ["#{Person::ROBOTAR.sample}robotar",'maskiner','mördarmaskiner','utrotningsmaskiner','dödsautomater','elektronhjärnor','bärsärkarmaskiner','avrättningsmaskiner'].sample
+      size = MASKINSTORLEKAR.sample
+      what = Tabell.fyll(MASKINER, :robot => Person::ROBOTAR.sample).sample
       name_suggestions = storprefixes.collect{|p| "#{p} #{horror_how} #{what}"}
       @int = self.intelligens
       @no_skills << 'Äta fiender'            if rand(100) < 30
       @no_skills << 'Osårbar'                if rand(100) < 50
       @no_skills << 'Målsöka'                if rand(100) < 40
       @no_skills << 'Pansar'                 if rand(100) < 40
-      ray = ['Jordbävnings','Döds','Värme','Kyl','Pest','Maser','X','Lasso','Livsenergi','Radioktivitets','Svaghets','Förvirrings','Galenskaps','Förstorings','Förminskning',
-              'Laser','Explosions','Aggresivitetsskapande'].sample
+      ray = MASKINSTRALAR.sample
       @no_skills << "Skjuta #{ray}-strålar"
       return "#{size}#{horror_how} #{what} som önskar utplåna allt levande".capitalize, name_suggestions
     elsif rnd < 5
-      size = ['','','Supergigantiska ','Gigantiska ','Stora ','Små ','Galaxomspännande '].sample
+      size = MOLNSTORLEKAR.sample
       what = "interstellära "+['svarta',ALIENS_COLORS.sample].sample + [" dammoln",' gasmoln',' moln av partiklar'].sample
       name_suggestions = nil
       @int = self.intelligens
@@ -135,8 +203,8 @@ class Bem
       @no_skills << 'Explodera'              if rand(100) < 30
       return "#{size}#{what}".capitalize, name_suggestions
     elsif rnd < 7
-      storprefixes.concat %w(Sjumila Mörka Djupa Dark Gröna Grönare Schumila Grün Vert Greener Healthy Bladdernut Wretched Stormiga Stormy Whimsical Impulsiva Skräckens Horror Fuktiga Moist)
-      skogar = %w(Woodland Wood Skog Djungel Thicket Timberland Wilds Timmermark Vildmark Mark Grove Woods Libres Royale Wald Brume Brillante Dschungel Wildnis stürmisch Manjana)
+      storprefixes.concat SKOGSPREFIX
+      skogar = SKOGSNAMN
       name_suggestions = Array.new
       storprefixes.each do |p|
         name_suggestions.concat skogar.collect{ |s| "#{p} #{s}"}
@@ -146,34 +214,34 @@ class Bem
       @no_skills << 'Äta fiender'            if rand(100) < 50
       @no_skills << 'Månggenerationsminne'   if rand(100) < 10
       @no_skills << 'Skjuta projektiler'     if rand(100) < 20
-      what = ['växtlighet','skog','tänkande jordlager','mossa','lavar','myselium','nätverk av kanaler','nätverk av skogsdungar','korallrev','slem','regnskog'].sample
+      what = PLANETTACKARE.sample
       return 'Kollektiv planettäckande '+what, name_suggestions
     elsif rnd < 11
       @int = self.intelligens
       @kommunikation = self.get_kommunikation if rand(100) < 10
       self.set_estetik
-      how  = %w(Små Små Stora Långa Smala Tunga Pyttesmå Tjocka).sample
+      how  = HUMANOIDSTORLEKAR.sample
       @siz = ['','','','Ganska ','Väldigt ','Mycket '].sample + how
       @no_skills << 'Osynlighet'             if rand(100) < 30
       @no_skills << 'Telepati'               if rand(100) < 50
-      @no_skills << @scenario.psi_egenskap+'-PSI'
-      return "#{how} #{color} #{%w(män män humanioder humanioder kvinnor).sample}", %w(blippblipp kling blipp bip bing blong blopp glipp poing ping bling poing biong pling plirr blirr bzzt zapp papp plopp plipp blipp)
+      @no_skills << @scenario.psi.slumpa+'-PSI'
+      return "#{how} #{color} #{%w(män män humanioder humanioder kvinnor).sample}", HUMANOIDNAMN
     elsif rnd < 14
       how = %w(Jättelika Enorma Gigantiska Stora Människostora).sample
-      atr = ['hotfulla','kramande','telepatiska','aggresiva',color,'kletiga','kriminella','gängbildande','svärmande','hyperintelligenta','missbrukande','svällande','slippriga'].sample
+      atr = Tabell.fyll(SLEMEGENSKAPER, :farg => color).sample
       atr = 'mycket ' + atr if rand(100) < 30
       @int = self.intelligens
       @siz = ['','','','Ganska ','Väldigt ','Mycket '].sample + how
       @kommunikation = self.get_kommunikation if rand(100) < 35
-      slem = %w(amöbor amöbor iglar sniglar urslem slemsvampar sjögurkor blobbar globbar).sample
+      slem = SLEMDJUR.sample
       @no_skills << 'Regenerera'             if rand(100) < 50
       @no_skills << 'Slemma' 
       @no_skills << 'Äta fiender'            if rand(100) < 30
       @no_skills << 'Skjuta projektiler'     if rand(100) < 30
-      return "#{how} #{atr} #{slem}", ['blob','glob','blub','glub','blobobob','globobob','glolobob','puff','bluff','flupp','pluff','gloff','lobb','blobb','glubbibubb']
+      return "#{how} #{atr} #{slem}", SLEMNAMN
     elsif rnd < 16
-      horrors = HORRORS + ['snälla','välmenande','fantastiska','normbrytande','omtänksamma','frestande','givmilda','omtänksamma','hjälpsamma','roliga','spexiga','flitiga och produktiva']
-      atr = ['',' med raketer',' som flyter',' som drivs av kol',' som slukar uran',' som bara vill väl'," som drivs av #{@scenario.material_floating}"].sample
+      horrors = HORRORS + SNALLA_EGENSKAPER
+      atr = Tabell.fyll(FABRIKSEGENSKAPER, :vatska => @scenario.rymdraket.material_floating).sample
       @int = self.intelligens
       self.set_estetik
       @siz = ['Stora','Jättestora','Fotbollsplansstora','Stor som en stad','Stora som hus'].sample
@@ -193,7 +261,7 @@ class Bem
       @no_skills << 'Skjuta projektiler'     if rand(100) < 90
       @no_skills << 'Mångdimensionalogi'     if rand(100) < 20
       @no_skills << 'Pansar'                 if rand(100) < 20
-      return "Levande rymdraketer (till exempel #{Rymdraket.new(@scenario)})", nil
+      return "Levande rymdraketer (till exempel #{@scenario.rymdraket.slumpa})", nil
     elsif rnd < 21
       @int = self.intelligens
       self.set_estetik
@@ -207,7 +275,7 @@ class Bem
       return "Genetisk fabrik som bygger massor av #{@scenario.random_ras(self.name).name}", storprefixes if is_befolkning
       return "Genetisk fabrik som svävar runt i rymden och bygger massor av #{@scenario.random_ras(self.name).name}", storprefixes
     elsif rnd < 25
-      energi = %w(energi energi ljus ljusfälts elektricitet magnetism radioaktivitets röntgen värme köld elektromagnetism gravitations känsloenergi).sample
+      energi = ENERGIER.sample
       @int = self.intelligens
       @kommunikation = self.get_kommunikation if rand(100) < 15
       self.set_estetik
@@ -221,16 +289,16 @@ class Bem
       @no_skills << 'Regenerera'             if rand(100) < 30
       @int = self.intelligens(animal_how)
       riktning = %w(runt genom framåt hit hit uppåt).sample
-      return "#{animal_how} #{@scenario.djur(false)} som färdats #{riktning} tiden från en '#{@scenario.historie_niva}'-nivå", nil
+      return "#{animal_how} #{@scenario.djur.slumpa(false)} som färdats #{riktning} tiden från en '#{@scenario.plats.historie_niva}'-nivå", nil
     elsif rnd < 29
       @int = self.intelligens(animal_how)
       liknande = ['','','','-liknande'].sample
-      return "#{animal_how} #{@scenario.djur(false)}#{liknande}", nil
+      return "#{animal_how} #{@scenario.djur.slumpa(false)}#{liknande}", nil
     elsif rnd < 30
       @int = self.intelligens(animal_how)
       liknande = ['','','','-liknande'].sample
       @no_skills << 'Studsa'                 if rand(100) < 20
-      return "#{animal_how} #{@scenario.mamalian(true)}#{liknande}-människor", nil
+      return "#{animal_how} #{@scenario.djur.mamalian(true)}#{liknande}-människor", nil
     elsif rnd < 32
       riktning = %w(runt genom framåt hit hit uppåt).sample
       monster = Monster.overnat_varelse(:scenario => @scenario, :stubb => true)
@@ -238,22 +306,21 @@ class Bem
       @no_skills << 'Resa i tiden'           if rand(100) < 30
       @no_skills << 'Äta fiender'
       @no_skills << 'Osårbar'                if rand(100) < 90
-      @no_skills << @scenario.magityp(true)  if rand(100) < 70
-      return "Övernaturlig varelser (#{monster.typ}) som färdats #{riktning} tiden från en '#{@scenario.historie_niva}'-nivå"
+      @no_skills << @scenario.magi.slumpa(true)  if rand(100) < 70
+      return "Övernaturlig varelser (#{monster.typ}) som färdats #{riktning} tiden från en '#{@scenario.plats.historie_niva}'-nivå"
     elsif rnd < 33
-      thing = ['träd','växter','svampar','blommor','köttätande växter','lianer','orkideer','ekar','gigantiska träd','giftig murgröna'].sample
+      thing = VAXTER.sample
       @int = self.intelligens(animal_how)
       @kommunikation = self.get_kommunikation if rand(100) < 20
       self.set_estetik
       @no_skills << 'Telepati'
       @no_skills << 'Regenerera'             if rand(100) < 50
       @no_skills << 'Månggenerationsminne'   if rand(100) < 70
-      @no_skills << @scenario.magityp(true)  if rand(100) < 40
+      @no_skills << @scenario.magi.slumpa(true)  if rand(100) < 40
       return "#{animal_how} #{thing}", nil
     elsif rnd < 34
       # Här måse vi sätta namnet direkt.
-      prefixes = %w(Kollektivet kollektiva Gemensamma Assimilationen Konfederationen Gemenskapen Gruppen Mängden Alla Stora Bara Förenade United Join Annex Consort
-                    Harmoniska Harmony Allierade Fredliga Kombinerade Vereinigt Zusammen Uni Unionen Unis Enkla Basic Pacifique Friedlich)+storprefixes
+      prefixes = KOLLEKTIVPREFIX+storprefixes
       self.name = RandomName.bem(prefixes)
       ut = "Kollektiv av assimilerade raser. Däribland "
       raser = Array.new
@@ -261,8 +328,7 @@ class Bem
       (rand(4)+1).times do 
         ras = @scenario.random_ras(self.name, is_befolkning)
         ras = @scenario.ny_ras(is_befolkning, false) if raser.include? ras
-        asim = ['Helt','De flesta individer är','Alla produktiva individer är ','Fullständigt','Några är','Alla kvinnor är','Alla män är','Alla vetenskapsmän','Alla barn',
-                'Alla militärer','Alla forskare'].sample
+        asim = ASSIMILERADE.sample
         ras.attributes << "#{asim} assimilerade av #{self.name}"
         raser << ras
       end
@@ -279,7 +345,7 @@ class Bem
   
   
   def set_estetik
-    estetik = @scenario.estetik
+    estetik = Bem.estetik(@scenario)
     @attributes << estetik if estetik.downcase != 'normala'
   end
   
@@ -335,7 +401,7 @@ class Bem
   # Tabell 20.2 - Intelligens
   def intelligens(animal_how = nil)
     rnd = rand 100
-    how = ['Mycket ','Ganska ','Väldigt ','Otroligt ','Lite ','','','','','','',''].sample
+    how = INTELLIGENSGRADER.sample
     return "#{how}instinktiva"               if rnd < 6
     return "#{how}dumma"                     if rnd < 16
     if rnd < 25
@@ -358,10 +424,10 @@ class Bem
       @no_skills << 'Räkna svåra tal'
       @no_skills << 'Mångdimensionalogi'     if rand(100) < 5
     end
-    return "vetenskapliga genier (#{@scenario.vetenskapsman})" if rnd < 87
+    return "vetenskapliga genier (#{@scenario.upptackt.vetenskapsman})" if rnd < 87
     return "otroliga genier"                 if rnd < 90
     if rnd < 95
-      @no_skills << @scenario.magityp(true)  if rand(100) < 70
+      @no_skills << @scenario.magi.slumpa(true)  if rand(100) < 70
       @no_skills << 'Gudsemulering'          if rand(100) < 20
       @no_skills << 'Spå framtiden'          if rand(100) < 70
       return "övernaturliga genier"
@@ -372,28 +438,26 @@ class Bem
   # Tabell 20.4 - Kommunikation
   def get_kommunikation
     rnd = rand 60
-    how = ['','','','','','','','','fnittrande ','pipigt ','mullrande ','snabbt ','långsamt ','skorrande ','stelt ','surrande ','hest ','viskande ','skrikande ','tutande '].sample
-    return "Talar #{how}som i " + @scenario.land              if rnd < 3
-    return "Talar #{how}en urgammal variant av det man talar i " + @scenario.land if rnd < 5
-    return "Talar #{how}språket i " + @scenario.land          if rnd < 10
+    how = TALSATT.sample
+    return "Talar #{how}som i " + @scenario.plats.land              if rnd < 3
+    return "Talar #{how}en urgammal variant av det man talar i " + @scenario.plats.land if rnd < 5
+    return "Talar #{how}språket i " + @scenario.plats.land          if rnd < 10
     return "Kommunicerar inte på något begripligt sätt"       if rnd < 18
     if rnd < 23
-      via = "en #{how}blandning av språken på #{@scenario.land} och #{@scenario.land_el_planet}"
+      via = "en #{how}blandning av språken på #{@scenario.plats.land} och #{@scenario.plats.land_el_planet}"
     elsif rnd < 25
-      via = 'teckenspråk från ' + @scenario.land_el_planet
+      via = 'teckenspråk från ' + @scenario.plats.land_el_planet
     elsif rnd < 26
-      via = "#{['utbyte av','viftande med','förflyttning av'].sample} #{@scenario.material_hard}"
+      via = "#{['utbyte av','viftande med','förflyttning av'].sample} #{@scenario.rymdraket.material_hard}"
     end
-    via ||= ['lukter','ljussignaler','gester','hopprörelser','antydningar','feromoner','skrivtecken','drickande','mutationer','beröringar','kroppsspråk','gåvor','elektriska stötar',
-             'danssteg','beröringar','matematiska uttryck','logiska konstruktioner','minspel','eget teckenspråk','radiovågor','radioaktivitet','lerkastning','strider',
-             'doftmarkeringar','poesi','ristade symboler','hudfärg','vislingar'].sample
+    via ||= KOMMUNIKATIONSSATT.sample
     
     via = 'mycket exakta ' + via                       if rand(100) < 10
     via = 'rytmiska ' + via                            if rand(100) < 10
-    via << ' på vers'                                  if rand(100) < 10
-    via << ' utan ' + ['verb','substanstiv','pluralformer','första person','räkneord','räkneord högre än två'].sample if rand(100) < 10
+    via += ' på vers'                                  if rand(100) < 10
+    via += ' utan ' + ['verb','substanstiv','pluralformer','första person','räkneord','räkneord högre än två'].sample if rand(100) < 10
     if via.include?('mutationer')
-      @attributes << "Använder #{@scenario.mutation} för kommunikation"
+      @attributes << "Använder #{@scenario.mutation.slumpa} för kommunikation"
     end
     return "Kommunicerar via " + via
   end
@@ -403,14 +467,12 @@ class Bem
   def special_attribute(is_befolkning)
     rnd = rand(90)+10
     return nil if rnd < 58
-    return "#{%w(Avkomma Barn Utalstringar Yngel).sample} av #{@scenario.ond_gud}" if rnd < 61
+    return "#{%w(Avkomma Barn Utalstringar Yngel).sample} av #{@scenario.overnaturligt.ond_gud}" if rnd < 61
     return "En himlakroppsvarelse - #{HimlaKropp.random(@scenario)}"               if !is_befolkning && rnd < 63
     return ALIENS_COLORS.sample + ' intelligenta nyanser'                          if rnd < 64
-    description   = 'Varelser som liknar ' + @scenario.djur(false).capitalize      if rnd < 71
-    description ||= "Varelser av #{@scenario.material_hard}"                       if rnd < 73
-    description ||= ['Dimensionsskiftare','Elektricitetsvarelser','Skapare','Kollektiv intelligens','Rymdhålsantikroppar','Kattliknande varelser','Drakliknande varelser',
-                     'Grodliknande varelser','Hundliknande varelser','Människolika','Växtvarelser','Musselliknande, ev med ben','Nästan humanoida','Dinosaurievarelse',
-                     'Balongliknande varelser'].sample
+    description   = 'Varelser som liknar ' + @scenario.djur.slumpa(false).capitalize      if rnd < 71
+    description ||= "Varelser av #{@scenario.rymdraket.material_hard}"                       if rnd < 73
+    description ||= LIKNANDE_VARELSER.sample
             
     description = 'Kiselbaserade ' + description                                   if rand(100) < 5
     description = 'Mångdimensionella ' + description                               if rand(100) < 5
@@ -422,31 +484,31 @@ class Bem
   def get_attribute
     max = 116
     if rand(max) < 1
-      no_skill = "#{@scenario.mutationsperiod} #{@scenario.mutation}"
+      no_skill = "#{@scenario.mutation.mutationsperiod} #{@scenario.mutation.slumpa}"
       @no_skills << no_skill
       return "Kan #{no_skill}" 
     end
-    return "Verktygsförsedda (#{@scenario.verktyg(false)})" if rand(max) < 1
-    return "Är ofta #{@scenario.soldater}" if rand(max) < 1
+    return "Verktygsförsedda (#{@scenario.sak.verktyg(false)})" if rand(max) < 1
+    return "Är ofta #{@scenario.soldater.slumpa}" if rand(max) < 1
     return "Kan regerenrera"           if rand(max) < 1
-    return "Kan regerenrera #{@scenario.kroppsdel}"           if rand(max) < 1
-    return "Består devlis av #{@scenario.material_hard}"      if rand(max) < 1
-    return "#{%w(Bra Mästare Älskar Gillar Ogillar).sample} på #{@scenario.musik}" if rand(max) < 1
-    return "Kan #{@scenario.magityp(true)}"                   if rand(max) < 1
+    return "Kan regerenrera #{@scenario.mutation.kroppsdel}"           if rand(max) < 1
+    return "Består devlis av #{@scenario.rymdraket.material_hard}"      if rand(max) < 1
+    return "#{%w(Bra Mästare Älskar Gillar Ogillar).sample} på #{@scenario.musik.slumpa}" if rand(max) < 1
+    return "Kan #{@scenario.magi.slumpa(true)}"                   if rand(max) < 1
     return "Har #{rand(6)+rand(6)+2} armar"                   if rand(max) < 1 && self.attributes.none?{ |str| str.include?(' armar')}
     return "Har #{rand(6)+rand(6)+rand(6)} ben"               if rand(max) < 1 && self.attributes.none?{ |str| str.include?(' ben')}
     return "Har #{rand(6)} huvuden"                           if rand(max) < 1 && self.attributes.none?{ |str| str.include?(' huvud')}
     return "Har #{rand(6)+rand(6)+rand(100)} ögon"            if rand(max) < 1 && self.attributes.none?{ |str| str.include?(' ögon')}
     return "Har #{rand(3)+rand(3)+1} svansar"                 if rand(max) < 1 && self.attributes.none?{ |str| str.include?(' svansar')}
     return "#{Person::SAMLA.sample}samlare"                   if rand(max) < 1
-    return "#{%w(Dreglar Slemmar Spottar Utsöndrar Svettandes Gråter Dricker Kräks).sample} #{@scenario.material_floating}" if rand(max) < 4
-    return "Vätskeupbyggda av #{@scenario.material_floating}" if rand(max) < 1
-    return "Kan spruta #{@scenario.material_floating}"        if rand(max) < 1
-    return ['politik',@scenario.musik,'handel','logistik','retorik','kurragömma','sprängämnes','terror','vapen'].sample.capitalize + '-genier' if rand(max) < 1
+    return "#{UTSONDRINGSSATT.sample} #{@scenario.rymdraket.material_floating}" if rand(max) < 4
+    return "Vätskeupbyggda av #{@scenario.rymdraket.material_floating}" if rand(max) < 1
+    return "Kan spruta #{@scenario.rymdraket.material_floating}"        if rand(max) < 1
+    return Tabell.fyll(GENIOMRADEN, :musik => @scenario.musik.slumpa).sample.capitalize + '-genier' if rand(max) < 1
 
     if rand(max) < 1
-      askadning = @scenario.livsaskadning(false)
-      return askadning.capitalize + ' religiösa fanatiker som dyrkar ' + @scenario.ond_gud if askadning.include? 'ond'
+      askadning = Bem.livsaskadning(@scenario, false)
+      return askadning.capitalize + ' religiösa fanatiker som dyrkar ' + @scenario.overnaturligt.ond_gud if askadning.include? 'ond'
       return askadning.capitalize + ' religiösa fanatiker'
     end
     if rand(max) < 1
@@ -462,14 +524,13 @@ class Bem
     if rand(max) < 1 
       psis = Array.new
       (rand(4)+1).times do
-        psis << @scenario.psi_egenskap
+        psis << @scenario.psi.slumpa
       end
       return 'Kan '+psis.join('-PSI och ')+'-PSI'
     end
     if rand(max) < 1
-      mat   = @scenario.ray if rand(100) < 5
-      mat ||= ['rost','radioaktivitet','insekter','växter','kött','olja','arsenik',@scenario.material_hard, 'böcker','kläder','rått kött','allt möjligt','levande föda',
-               'gräs','maskar','ostron','saker med stark lukt','gammalt kött','solstrålar','fett',@scenario.material_floating,'ost','ljud','skräck'].sample 
+      mat   = @scenario.stralar.slumpa if rand(100) < 5
+      mat ||= Tabell.fyll(FODA, :material => @scenario.rymdraket.material_hard, :vatska => @scenario.rymdraket.material_floating).sample 
       return ['Äter ','Äter ','Lever på ','Älskar äta ','Blir illamående av ','Frossar på '].sample + mat
     end
     if rand(max) < 1 && self.attributes.none?{ |attr| attr.include?('parasit')}
@@ -478,47 +539,28 @@ class Bem
         ras.attributes  << "Har #{self.name} som parasiter"
         return "Är parasiter till (lever av) #{ras.name}"
       else
-        return 'Lever som parasit på ' + [@scenario.djur(false),'träd','människor','andra av sin sort',@scenario.djur(false),'stora havsdjur','stora däggdjur',
-                'rymdhål','vattenvarelser','natten','drömmar'].sample
+        return 'Lever som parasit på ' + Tabell.fyll(PARASITPLATSER, :djur => @scenario.djur.slumpa(false), :djur2 => @scenario.djur.slumpa(false)).sample
       end
     end
-    return ['Svimmar','Flyr','Kräks','Anfaller vilt','Skriker','Gömmer sig','Anfaller blint','Springer iväg'].sample + ' vid stress eller fara' if rand(max) < 1
+    return STRESSREAKTIONER.sample + ' vid stress eller fara' if rand(max) < 1
     
     if rand(max) < 2
       return ['Älskar','Hatar','Tycker om','Ogillar'].sample + ' ' + 
-             ['mörker','skönhet','järnvägar','rymden','barn','skog','stress','att gräva','jakt','strid','äventyr','pengar','fred',@scenario.djur(false),@scenario.material_hard,
-             @scenario.idrott,@scenario.land,'planera','stå i kö','rättvisa','bada bastu'].sample
+             Tabell.fyll(GILLAR_OCH_OGILLAR,
+            :djur => @scenario.djur.slumpa(false), :material => @scenario.rymdraket.material_hard, :idrott => @scenario.idrott.slumpa,
+            :land => @scenario.plats.land).sample
     end
     
-    return "Strålar " + @scenario.ray if rand(max) < 1
+    return "Strålar " + @scenario.stralar.slumpa if rand(max) < 1
     
-    return ['Metallvarelser','Tentaketförsedda','Vårtiga','Bubblande','Vingförsedda','Huvudlösa','Ormboliknande','Platta','Gröna',ALIENS_COLORS.sample,'Rakbladsförsedda',
-            'Mycket tänder','Klor','Håriga','Pratglada','Ulliga','Ögon på skaft','Hovar','Smala lemmar','Skelettansiken','Skrynkliga','Prickiga','Syrautsöndrande',
-            'Gummiliknande','Vitmenade','Illaluktande','Gillar handel','Gillar gömma saker för bättre tider','Pung på magen','Gasuppbyggda','Hundratals ben',
-            'Upprättstående','Juridiska genier','Affärsmässiga','Saknar känslor','Amorfa','Smidiga','Graciösa','Kameleonter','Forförändrare','Hjulförsedda','Fyrkantiga',
-            'Trädliknande','Vill bli Galactiv Overlords','Kubiska','Har sugkoppar','Benrangel','Saknar skellet','Har exoskellet','Zeppelinarliknande','Kräks ofta',
-            'Hypnotiserande','Halvgenomskinliga','Har propeller','Ormlika','Fjälliga','Snabbrörliga','Betar','Giftiga','Radioaktiva','Fruktansvärt starka','Nomader',
-            'Väldigt svaga','Orkar inte gå själva','Sexgalna','Kalla','Har kroppstemperatur under fryspunkten','Har kroppstemperatur över 100 grader','Eldsprutande',
-            'Lättare äm luft','Radarsinne','Röntgenblick','Svampartade','Piprökande','Stenliknande','Roterande','Superhörsel','Hungriga','Matfixerade','Har raketer',
-            'Konstintresserade','Spinner nät','Vansinniga','Blodsugare','Spelgalna','Filosofiskt lagda','Depressivt lagda','Mångfacetterade ögon','Humorlösa','Lättantända',
-            'Byråkrater','Självlysande','Antenner','Snabbförökande','Kan bli flytande','Skör kropp','Elektriska','Glasliknande kropp','Mjuk kropp','Kannibaler',
-            'Skägg','Långt hår','Vill göra allt med långa ceremonier','Förstår inte konceptet "egendom"','Anser ära väldigt viktigt','Ser ära i bra stölder','Lekfulla',
-            'Ser ära i att lura andra','Kan öppna maskål','Kan förlänga sina lemmar','Har snabel','Flockvarelser','Ärver minnet från sina föräldrar',
-            'Har ett kollektivt minne','Alla honor har dött ut','Alla hanar har dött ut','Kan inte längre få barn','Saknar begreppet "jag"','Kan leva i vacuum',
-            'Totala individualister','Kan jungfrufödas','Slemmiga','Behöver inte vaccineras','Orsakar allergi hos de flesta','Flintskalliga','Tycker inte om att vara stilla',
-            'Kan lyssna på radiovågor','Vill vara vänner','Nattaktiva','Pung på ryggen','Är så bra på matte att de inte behöver räknestickor','Lever i århundraden',
-            'Blir bara ett par år gamla','Tycker inte om att säga ja till saker','Äventyrliga','Dreglar när de äter','Pasifister','Teologer','Revirägande',
-            'Behöver dykardräkt i normal atmosfär','Kan aldrig byta åsikt','Behöver vara fuktiga','Drar gärna ordvitsar','Blir lätt distraherade','psykopater','scisofrena',
-            'Behöver ingen sömn','Tål nästan alla gifter','Asätare','Jagar med fällor','Krigiska','Svårt att lite på andra','Uppfinningsrika','Har stora ögon',
-            'Har simhud mellan fingrar och tår','Har stora, slaka öron','Öronen är spetsiga','Består mest av fett','Dör om deras partner dör','Kapitalister','Vallar skog',
-            'Speciellt minne: Oviktigt glöms direkt och viktigt glöms aldrig','Snåla','Generösa'].sample
+    return Tabell.fyll(EGENSKAPER, :farg => ALIENS_COLORS.sample).sample
   end
   
   # Tabell 20.7 - Livsmiljö
   def livsmiljo
     rnd = rand 100
     return 'I vatten'                         if rnd < 5
-    return 'I ' + @scenario.material_floating if rnd < 10
+    return 'I ' + @scenario.rymdraket.material_floating if rnd < 10
     return 'Under stort tryck'                if rnd < 13
     return 'Under hög gravitation'            if rnd < 18
     return 'Vid jordliknande förhållanden'    if rnd < 28
@@ -543,7 +585,7 @@ class Bem
     return 'Överallt'                         if rnd < 89
     return 'I grottor'                        if rnd < 94
     return 'I absolut mörker'                 if rnd < 97
-    return "I magisk omgivning (#{@scenario.magityp(true)})"
+    return "I magisk omgivning (#{@scenario.magi.slumpa(true)})"
   end
   
   def get_livsmiljo
@@ -554,7 +596,7 @@ class Bem
   # Tabell 20.9 - Fortplantning
   def get_fortplantning
     max = 77
-    agg = ['','','','','','','','','','Äggläggande, ','Äggläggande, ','Befruktar andras ägg, ','Med sporer, ','Med pollen, '].sample
+    agg = FORTPLANTNINGSSATT.sample
     return "#{agg}Har två olika kön"                  if rand(max) < 33
     return "#{agg}Har #{rand(6)+1} kön"               if rand(max) < 10
     return "#{agg}Har #{rand(40)+3} kön"              if rand(max) < 3
@@ -586,12 +628,11 @@ class Bem
   # Tabell 20.10 - Dödshändelse
   def death
     rnd = rand 106
-    extra =['','','','','','','','','Skriker sorgset och ', 'Springer runt brinnande och ','Dör långsamt och sedan ','Gör en kraftfull attack mot närmaste fiende och ',
-            "Utsöndrar en massa #{@scenario.material_floating} och sedan ",'Skickar ut ett varningsrop och '].sample
+    extra =Tabell.fyll(FORE_DODEN, :vatska => @scenario.rymdraket.material_floating).sample
     return extra+'Exploderar'                        if rnd < 6
-    return extra+"Exploderar till flygande fragment av #{@scenario.material_hard}" if rnd < 10
+    return extra+"Exploderar till flygande fragment av #{@scenario.rymdraket.material_hard}" if rnd < 10
     return extra+'Imploderar'                        if rnd < 16
-    return extra+"Smälter till #{@scenario.material_floating}" if rnd < 24
+    return extra+"Smälter till #{@scenario.rymdraket.material_floating}" if rnd < 24
     return extra+"Förgasas"                          if rnd < 29
     return extra+"Förstenas"                         if rnd < 32
     return extra+"Faller i bitar"                    if rnd < 35
@@ -606,7 +647,7 @@ class Bem
       planet.attributes << "Sista vilan för alla #{self.name}"
       return extra+"Förflyttas för en sista vila på #{planet.name}"
     end
-    return extra+"Liket teleporteras till #{@scenario.plats}" if rnd < 77
+    return extra+"Liket teleporteras till #{@scenario.plats.slumpa}" if rnd < 77
     return extra+"Faller ihop (vanlig död)"
   end
   
@@ -640,8 +681,64 @@ class Bem
     how_many_times +=1 if rand(100) < 3
     @no_skills.uniq!
     while @no_skills.length < how_many_times
-      no_skill = @scenario.no_skill
+      no_skill = Bem.no_skill(@scenario)
       @no_skills << no_skill unless @no_skills.include? no_skill
     end
+  end
+  
+  # Tabell 20.3 - Estetik
+  def Bem.estetik(scenario)
+    rnd = rand 100
+    #  01-12 Äckliga
+    #  13-27 Normala
+    #  28-39 Vackra
+    #  40-51 Överjordiskt sköna
+    #  52-63 Osynliga
+    #  64-75 Skräckinjagande
+    #  76-87 Gulliga
+    #  88-00 Maskinella
+    return 'Riktigt Fula'                 if rnd < 6
+    return 'Äckliga'                      if rnd < 12
+    return 'Normala'                      if rnd < 29
+    return 'Anses vara vackra'            if rnd < 40
+    return "Är #{%w(himmelskt övermänskligt otroligt sinligt smakfullt överjordiskt).sample} sköna" if rnd < 53
+    return "Är mästare i kamoflage"       if rnd < 55
+    return 'Är osynliga i vanligt ljus'   if rnd < 57
+    return 'Syns inte i skuggor'          if rnd < 59
+    return 'Svåra att se'                 if rnd < 63
+    return Bem::HORRORS.sample.capitalize if rnd < 75
+    return 'Gulliga'                      if rnd < 86
+    return 'Är Söta'                      if rnd < 89
+    return 'Maskinella'                   if rnd < 95
+    return "Maskinlika"
+  end
+  
+  # Tabell 20.8 - Livsåskådning
+  def Bem.livsaskadning(scenario, singular = true, ond_ok = true)
+    rnd = rand 100
+    return singular ? 'ond' : 'onda' if rnd < 45 && ond_ok
+    return singular ? 'god' : 'goda' if (rnd < 70 && ond_ok) || rnd < 10
+    return singular ? "känslosam (#{scenario.annan_handelse.kanslor})" : "känslosamma (#{scenario.annan_handelse.kanslor})" if (rnd < 85 && ond_ok) || rnd < 60
+    return singular ? 'neutral' : 'neutrala'  if (rnd < 96 && ond_ok) || rnd < 85
+    return singular ? 'irrelevant' : 'irrelevanta'
+  end
+  
+  # Nya slumpsaker
+  def Bem.no_skill(scenario)
+    if rand(100) < 60
+      return NO_SKILLS.sample
+    end
+    return "Stråla " + scenario.stralar.slumpa     if rand(100) < 10
+    return scenario.magi.slumpa(true)       if rand(100) < 10
+    return scenario.psi.slumpa+'-PSI' if rand(100) < 10
+    return scenario.mutation.mutera              if rand(100) < 10
+    return 'Transmutera saker till ' + scenario.rymdraket.material_hard    if rand(100) < 2
+    return 'Transmutera sig till ' + scenario.rymdraket.material_hard      if rand(100) < 4
+    return 'Förvandla vätska till ' + scenario.rymdraket.material_floating if rand(100) < 4
+    return 'Spruta ' + scenario.rymdraket.material_floating                if rand(100) < 4
+    if rand(100) < 80
+      return OVANLIGA_NO_SKILLS.sample
+    end
+    return ['Komma på lösning av scenario','Resa i tiden'].sample
   end
 end

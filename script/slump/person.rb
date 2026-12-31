@@ -49,6 +49,33 @@ class Person
              bil båt motorcykel flygplans samlar
              rymdhjälte svärd uniform kniv kuriosa fisk kaffe konst staty silversked ädelstens klock fickur verktygs tändsticksasks tenn mässing smyckes möbel porslinsräv robot 
              BEM kylskåpsmagnets handduks cyklar slem amorin souvenir ordspråks gåt)
+  
+  FLER_ROBOTAR = ['åker runt och säger pip-','liten svart låda-','skadedjurs bekämpande ','hejja på-','göra gladare-','slå larm','grönsakshackar-']
+  SLAKTINGAR = ['okänd släkting','avlägsen släkting','barnbarn','kusin','tremänning','syssling','pyssling','barnbarnsbarn','tidig släkting','sen släkting','klon','barn','klon-barn']
+  MANLIGA_SLAKTINGAR = %w(man pappa far styvfar son bror morbror farbror farfar morfar)
+  KVINNLIGA_SLAKTINGAR = %w(fru mamma mor dotter styvmor syster moster tant faster farmor mormor)
+  SLAKTEGENSKAPER = %w(elak snäll älskad givmild generös snål tjuvaktig lättglömd elak snäll nära skämtsam lömsk)
+  RELATIONER = ['God vän med','Bästa vän med ','Fiende till','Dödsfiende till','Skolkamrat till','Kusin med','Hatar','Förälskad i','Syssling till']
+  SLA_SATT = %w(rasande lugnt iskallt överraskande kreativt brutalt sadistiskt)
+  ONDA_EGENSKAPER = ['Galen','Schizofren','Hungrig','Paranoid','Giftassugen','Matematiker','Var tidigare %{brottsling}','Är %{brottsling2}','Sexfixerad','Fanatisk %{samlar}samlare',
+                     'Maktgalen','Död','Fult ansikte','Äckligt skratt','Plötsliga raserianfall','Tenderar att straffa alla som säger emot på ett %{satt} sätt','Känd %{samlar2}samlare',
+                     'Talar på ett %{satt} sätt', 'Gillar att leka katt och råtta med fiender','Tycker om att plåga oskyldiga','Dolda tentakler','Sinne för dramatik','Tränar jaktfalkar',
+                     'Estetikmotiverad','Talför (ormstunga)','Äckliga fysiska vanor','Stammar när arg','Taskig barndom','Hobbypatolog','Älskar tåg','Tycker om att glänsa','Äter rått kött','Ekonom',
+                     'Skrytsam','Genomför sina planer på ett %{satt} sätt','Sprängämnesexpert','Älskar explosioner','Röker cigarrer','Har lapp för ögat','Har en guldtand','Pratar gnälligt',
+                     'Enormt egocentrisk','Pyroman','Dödade sin mamma','Har käpp','Hatar mutanter','Hatar robotar','Hatar androider','Bor på toppen av ett berg','Bor i en grotta','Girig','Epileptiker',
+                     'Bor under havet','Är rik','Bär monokel','Har lång vaxad mustasch','Håller ofta långa tal om sina onda planer','Förmåga att överleva katastrofer','Har förmågan att kontrollera hjärnor',
+                     'Hatar människor','Hatar androider','Vän med en korp','Excentrisk klädsmak','Olja i håret','Blemmor i hyn','Ärr i pannan','Har sur mage','Gör kräkljud','Snyter sig ofta',
+                     'Använder ofta sollampa','Äger ett fantastiskt palats','Otroligt rik','Går klädd i gamla slitna kläder','Cyniker','Äslakr fällor','Älskar sätta folk på prov','Sadist','Masochist',
+                     'Dödar underhuggare som misslyckas','Ensam','Envis','Klädsnobb','Hälsofanatiker','Tuggar tuggumi','Har hopväxta ögonbryn','Kedjeröker','Har agarofobi','Har en fobi mot %{fobi}',
+                     'Ädel','Älskar låta folk vänta','Älskar gåtor','Gör practical jokes mot fiender','Ansikte som liknar en dödskalle','Lögnare','Manipulatör','Nervärderar andra',
+                     'Fascinerad av smärta','Flottigt hår','Vassa armbågar','Bär prydnadssvärd','Lismande','Bjuder på godis vid gott humör','Hatar potatis','Alkoholiserad','Röker Opium',
+                     'Har en stark säkerhetstjänst','Har kalla händer','Fascist','Luktar sur mjölk','Skatteindrivare','Njuter av andras olycka','Snål',
+                     'Stjäl gärna från barn','Sjunger och sjunger falskt','Älskar parader','Har kalla händer','Har lysande ögon','Har hederskodex','Vill rädda världen','Groteskt fet']
+  HENCHMAN_EGENSKAPER = ['lojal','hjälpsam','inställsam','imkompetent','sadistisk','småleende','ointelligent','girig','lismande','skjutglad','tystlåten','gnisslande skratt','fnittrar lätt',
+                         'hatiskt','ganska snäll','sadomasochist','masochist','oskicklig','luktar illa','mutbar','oförmögen att följa order','oduglig','stabil','överskattar sin förmåga',
+                         'illojal','solidatirk','trofast','kamratlig','spelad vänlig','tillgiven','schysst','trogen','trofast','rehårig','plikttrogen','yrkeskriminell','Har en fobi mot %{fobi}',
+                         'sadist','plågoande','plågare','pennalist','elaking','grym','pinoande','fjäskande','krypande','sliskig','oljig','hal','honungslen','insmickrande','krypande',
+                         'krälande','svär mycket','smickrande','svansande','servil']
       
   
   attr_accessor :name, :relation, :magi, :skp, :typ, :ras, :alignment, :ond_religion, :attributes, :sidekicks, :boplatser, :skills, :yrke, :tillhall
@@ -88,14 +115,14 @@ class Person
       
       # Dyrkar man en ond gud får man lite bonus-ondska
       if @options[:is_ond] && (rand(100) < 5)
-        @ond_religion = 'Dyrkar fanatiskt ' + @scenario.ond_gud 
+        @ond_religion = 'Dyrkar fanatiskt ' + @scenario.overnaturligt.ond_gud 
         matchdata = @ond_religion.match(/\+(\d+) (skp)/i)
         div = @options[:ar_rymdskurk] ? 40 : 100
         @skp += (matchdata[1].to_i/div).to_i if matchdata.present? && matchdata[1].present?
         @attributes << @ond_religion
       end
       
-      @alignment = @options[:is_ond] ? 'ond' : @scenario.livsaskadning(true,false)
+      @alignment = @options[:is_ond] ? 'ond' : Bem.livsaskadning(@scenario, true,false)
       if @alignment == 'ond'
         @skp = -@skp if @skp < 0         # kolla att onda har skurkpoäng
       elsif @alignment ==  'neutral'
@@ -104,9 +131,9 @@ class Person
         @skp = (@skp/3).to_i if @skp < 0 # För alla tveksamt goda
       end
       
-      @magi = @scenario.magityp(false) if @options[:ar_magiker] || (@options[:is_ond] && (rand(100)<5))
+      @magi = @scenario.magi.slumpa(false) if @options[:ar_magiker] || (@options[:is_ond] && (rand(100)<5))
       @attributes << 'Kan ' + @magi if @magi.present?
-      @attributes << "Kan använda '#{@scenario.psi_egenskap}'-PSI" if rand(100) < 4 || (@options[:ar_rymdskurk] && (rand(100)<25) && !@typ.include?('robot'))
+      @attributes << "Kan använda '#{@scenario.psi.slumpa}'-PSI" if rand(100) < 4 || (@options[:ar_rymdskurk] && (rand(100)<25) && !@typ.include?('robot'))
       if @skp > 0 || @options[:is_ond] || (rand(100)<10 && ['känslosam','neutral','irrelevant'].include?(@alignment))
         @attributes << self.ond_egenskap
       end
@@ -127,10 +154,10 @@ class Person
     @boplatser << @options[:boplats] if  @options[:boplats].present?
     while rand(100) < 25 && @boplatser.length < 3
       somewhere = nil
-      somewhere   = @scenario.mytisk_plats     if rand(100)<2
-      somewhere ||= @scenario.plats            if rand(100)<50
-      somewhere ||= RandomName.stad            if rand(100)<15
-      somewhere ||= @scenario.land_el_planet # Anropa bara den här metoden en gång för den kan skapa en ny planet i ett anrop
+      somewhere   = @scenario.plats.mytisk_plats if rand(100)<2
+      somewhere ||= @scenario.plats.slumpa       if rand(100)<50
+      somewhere ||= RandomName.stad              if rand(100)<15
+      somewhere ||= @scenario.plats.land_el_planet # Anropa bara den här metoden en gång för den kan skapa en ny planet i ett anrop
       @boplatser << somewhere
     end
     # Skapa sidekicks. Först bara onda till en Rymdskurk
@@ -212,12 +239,12 @@ class Person
       typ << (' - ' + @ras.name)
       return typ
     elsif typ == 'Robot'
-      robots = Person::ROBOTAR + ['åker runt och säger pip-','liten svart låda-','skadedjurs bekämpande ','hejja på-','göra gladare-','slå larm','grönsakshackar-']
+      robots = Person::ROBOTAR + FLER_ROBOTAR
       robot_typ = robots.sample.capitalize + 'robot'
       typ << (' - ' + robot_typ)
       @yrke = robot_typ
     elsif typ == 'Människa' || typ == 'Android'
-      @yrke = (rand(100) < 20) ? @scenario.vetenskapsman.sub(/\A./){|c| c.upcase} : Person::YRKEN.sample
+      @yrke = (rand(100) < 20) ? @scenario.upptackt.vetenskapsman.sub(/\A./){|c| c.upcase} : Person::YRKEN.sample
     end
     return typ
   end
@@ -239,17 +266,17 @@ class Person
   
   def slakting
     # Lägg till en bunt förändringar av SKP
-    relative = ['okänd släkting','avlägsen släkting','barnbarn','kusin','tremänning','syssling','pyssling','barnbarnsbarn','tidig släkting','sen släkting','klon','barn','klon-barn']
+    relative = SLAKTINGAR.dup
     if @options[:is_man]
-      relative.concat %w(man pappa far styvfar son bror morbror farbror farfar morfar)
+      relative.concat MANLIGA_SLAKTINGAR
     else
-      relative.concat %w(fru mamma mor dotter styvmor syster moster tant faster farmor mormor)
+      relative.concat KVINNLIGA_SLAKTINGAR
     end
     title = relative.sample
     if rand(100) < 10
       title = "#{@alignment} #{title}" 
     elsif rand(100) < 10
-      title ="#{%w(elak snäll älskad givmild generös snål tjuvaktig lättglömd elak snäll nära skämtsam lömsk).sample} #{title}"
+      title ="#{SLAKTEGENSKAPER.sample} #{title}"
     end
     if rand(100) < 10
       prefix = ['falsk', 'ingift', 'adopterad', 'bonus', 'förlorad eller trodd var död']
@@ -265,22 +292,22 @@ class Person
 #    46 Hatar... [Tab. 1.2]
 
     rnd = rand(120)
-    return "Spelar #{@scenario.musik}"                    if rnd < 1
-    return "Till hälften #{@scenario.djur(true)}"         if rnd < 2
+    return "Spelar #{@scenario.musik.slumpa}"            if rnd < 1
+    return "Till hälften #{@scenario.djur.slumpa(true)}" if rnd < 2
     if rnd < 3
       if @options[:ar_magiker]
         return "Galen magiker"
       else
         @options[:ar_magiker] = true
-        return "Galen magiker med '" + @scenario.magityp(false) +"'"
+        return "Galen magiker med '" + @scenario.magi.slumpa(false) +"'"
       end
     end
-    return "#{@scenario.land}-patriot"                   if rnd < 4
-    return "I hemlighet från #{@scenario.mytisk_plats}"  if rnd < 5
-    return "Gjord av #{@scenario.material_hard}"         if rnd < 6
-    return "Har en #{@scenario.djur(true)} som husdjur"  if rnd < 7
-    return "Förknippas med #{@scenario.material_hard}"   if rnd < 8
-    return "Hatar #{@scenario.djur(false)}"              if rnd < 9
+    return "#{@scenario.plats.land}-patriot"                     if rnd < 4
+    return "I hemlighet från #{@scenario.plats.mytisk_plats}"    if rnd < 5
+    return "Gjord av #{@scenario.rymdraket.material_hard}"       if rnd < 6
+    return "Har en #{@scenario.djur.slumpa(true)} som husdjur"   if rnd < 7
+    return "Förknippas med #{@scenario.rymdraket.material_hard}" if rnd < 8
+    return "Hatar #{@scenario.djur.slumpa(false)}"               if rnd < 9
     if rnd < 10
       min_ras = @ras.name if @ras.present?
       return "Hatar BeM av rasen #{@scenario.random_ras(min_ras, false).name}"
@@ -290,84 +317,69 @@ class Person
       planet.attributes << "Ägs av #{self.name}"
       return "Äger planeten #{planet.name}" 
     end
-    return "Vill förgöra #{@scenario.land}"              if rnd < 12
-    return "Plågade #{@scenario.djur(false)} som barn"   if rnd < 13
+    return "Vill förgöra #{@scenario.plats.land}"             if rnd < 12
+    return "Plågade #{@scenario.djur.slumpa(false)} som barn" if rnd < 13
     if rnd < 14
       planet = @scenario.random_planet
       planet.attributes << "Styrs i hemlighet av #{self.name}"
       return "Styr i hemlighet planeten #{planet.name}" 
     end
-    return "Kan använda '#{@scenario.psi_egenskap}'-PSI" if rnd < 15
-    return "Bryter på en dialekt från #{@scenario.land}" if rnd < 16
-    return "Har tidigare härjat i #{RandomName.stad}"    if rnd < 17
-    return "Fanatisk utövare a #{@scenario.idrott}"      if rnd < 18
+    return "Kan använda '#{@scenario.psi.slumpa}'-PSI"         if rnd < 15
+    return "Bryter på en dialekt från #{@scenario.plats.land}" if rnd < 16
+    return "Har tidigare härjat i #{RandomName.stad}"          if rnd < 17
+    return "Fanatisk utövare a #{@scenario.idrott.slumpa}"     if rnd < 18
     if rnd < 20
-      relation = ['God vän med','Bästa vän med ','Fiende till','Dödsfiende till','Skolkamrat till','Kusin med','Hatar','Förälskad i','Syssling till'].sample
+      relation = RELATIONER.sample
       person = @scenario.random_person(nil, self.name)
       person.attributes << "#{relation} #{self.name}"
       return "#{relation} #{person.name}"
     end
-    return "Kan #{@scenario.mutationsperiod} #{@scenario.mutation}"   if rnd < 22
+    return "Kan #{@scenario.mutation.mutationsperiod} #{@scenario.mutation.slumpa}" if rnd < 22
     if rnd < 24
       slakt_type = self.slakting
-      mut = "Kan #{@scenario.mutationsperiod} #{@scenario.mutation}"
+      mut = "Kan #{@scenario.mutation.mutationsperiod} #{@scenario.mutation.slumpa}"
       slakt = "#{slakt_type} till #{self.name}"
       pers = @scenario.random_person(nil, self.name, {:scenario => @scenario, :is_ond => ((rand(100)<50)?true:nil), :typ => @typ, :attributes => [mut,slakt]})
       return "Har en #{slakt_type} (#{pers.name}) som #{mut}"
     end
-    return "Har #{@scenario.kroppsdel} av #{@scenario.material_hard}" if rnd < 25
-    return "Har ruttet #{@scenario.kroppsdel.capitalize}"             if rnd < 26
+    return "Har #{@scenario.mutation.kroppsdel} av #{@scenario.rymdraket.material_hard}" if rnd < 25
+    return "Har ruttet #{@scenario.mutation.kroppsdel.capitalize}"                       if rnd < 26
     
-    return "General över #{@scenario.soldater}"                       if rnd < 27
-    return "Äger en hemlig trupp (#{rand(100)+1} st) som används vid personlig fara: #{@scenario.soldater}" if rnd < 28
-    return "Har #{@scenario.bionisk_sak}"                             if rnd < 29
-    return "Galen och fanatisk #{@scenario.vetenskapsman}"            if rnd < 30
-    return "Hatar #{@scenario.sak(false)}"                            if rnd < 31
-    return "Samlar på allt som liknar #{@scenario.sak(false)}"        if rnd < 32
-    return "Verktygsmördare (använder #{@scenario.verktyg(false)})"   if rnd < 33
-    return "Amatörforskare (#{@scenario.vetenskapsman})"              if rnd < 34
-    return "Har också en annan brottskarriär (#{@scenario.skurktyp[:yrke]})" if rnd < 35
+    return "General över #{@scenario.soldater.slumpa}"                             if rnd < 27
+    return "Äger en hemlig trupp (#{rand(100)+1} st) som används vid personlig fara: #{@scenario.soldater.slumpa}" if rnd < 28
+    return "Har #{@scenario.bioniskt.slumpa}"                                      if rnd < 29
+    return "Galen och fanatisk #{@scenario.upptackt.vetenskapsman}"                if rnd < 30
+    return "Hatar #{@scenario.sak.slumpa(false)}"                                  if rnd < 31
+    return "Samlar på allt som liknar #{@scenario.sak.slumpa(false)}"              if rnd < 32
+    return "Verktygsmördare (använder #{@scenario.sak.verktyg(false)})"            if rnd < 33
+    return "Amatörforskare (#{@scenario.upptackt.vetenskapsman})"                  if rnd < 34
+    return "Har också en annan brottskarriär (#{@scenario.skurk.skurktyp[:yrke]})" if rnd < 35
     if rnd < 36
-      skurk = @scenario.ny_skurk(:attributes => ["Skurkaktig medhjälpare till #{self.name}"])
+      skurk = @scenario.skurk.slumpa(:attributes => ["Skurkaktig medhjälpare till #{self.name}"])
       return "Har en skurkaktig medhjälpare (#{skurk.name})"
     end
     if rnd < 37
-      skurk = @scenario.ny_skurk(:attributes => ["Släkt med #{self.name}"])
+      skurk = @scenario.skurk.slumpa(:attributes => ["Släkt med #{self.name}"])
       return "Har en skurkaktig släkting (#{skurk.name})"
     end
-    return "Har mördat en släkting (#{self.slakting})"                if rnd < 38
-    return "Har mördat en #{@scenario.persontyp}"                     if rnd < 39
-    return "Har en slav (#{@scenario.persontyp})"                     if rnd < 40
-    return "Hatar alla som är #{@scenario.parttyp}"                   if rnd < 41
-    return "Förvarar ett kidnappningsoffer i sin källare: #{@scenario.offer_tabell}" if rnd < 42
-    return "Döljer en hemlighet: #{@scenario.upptackt_text}"          if rnd < 43
-    return "Planerar en katastrof: #{@scenario.katastroftyp}"         if rnd < 44
+    return "Har mördat en släkting (#{self.slakting})"                                     if rnd < 38
+    return "Har mördat en #{@scenario.upptackt.persontyp}"                                 if rnd < 39
+    return "Har en slav (#{@scenario.upptackt.persontyp})"                                 if rnd < 40
+    return "Hatar alla som är #{@scenario.krig.parttyp}"                                   if rnd < 41
+    return "Förvarar ett kidnappningsoffer i sin källare: #{@scenario.offer.offer_tabell}" if rnd < 42
+    return "Döljer en hemlighet: #{@scenario.upptackt.text}"                               if rnd < 43
+    return "Planerar en katastrof: #{@scenario.naturkatastrof.katastroftyp}"               if rnd < 44
     
-    sla_satt = %w(rasande lugnt iskallt överraskande kreativt brutalt sadistiskt).sample
-    val = ['Galen','Schizofren','Hungrig','Paranoid','Giftassugen','Matematiker',"Var tidigare #{BROTTSLINGSTYPER.sample}","Är #{BROTTSLINGSTYPER.sample}",'Sexfixerad',"Fanatisk #{SAMLA.sample}samlare",
-           'Maktgalen','Död','Fult ansikte','Äckligt skratt','Plötsliga raserianfall',"Tenderar att straffa alla som säger emot på ett #{sla_satt} sätt","Känd #{SAMLA.sample}samlare",
-           "Talar på ett #{sla_satt} sätt", 'Gillar att leka katt och råtta med fiender','Tycker om att plåga oskyldiga','Dolda tentakler','Sinne för dramatik','Tränar jaktfalkar',
-           'Estetikmotiverad','Talför (ormstunga)','Äckliga fysiska vanor','Stammar när arg','Taskig barndom','Hobbypatolog','Älskar tåg','Tycker om att glänsa','Äter rått kött','Ekonom',
-           'Skrytsam',"Genomför sina planer på ett #{sla_satt} sätt",'Sprängämnesexpert','Älskar explosioner','Röker cigarrer','Har lapp för ögat','Har en guldtand','Pratar gnälligt',
-           'Enormt egocentrisk','Pyroman','Dödade sin mamma','Har käpp','Hatar mutanter','Hatar robotar','Hatar androider','Bor på toppen av ett berg','Bor i en grotta','Girig','Epileptiker',
-           'Bor under havet','Är rik','Bär monokel','Har lång vaxad mustasch','Håller ofta långa tal om sina onda planer','Förmåga att överleva katastrofer','Har förmågan att kontrollera hjärnor',
-           'Hatar människor','Hatar androider','Vän med en korp','Excentrisk klädsmak','Olja i håret','Blemmor i hyn','Ärr i pannan','Har sur mage','Gör kräkljud','Snyter sig ofta',
-           'Använder ofta sollampa','Äger ett fantastiskt palats','Otroligt rik','Går klädd i gamla slitna kläder','Cyniker','Äslakr fällor','Älskar sätta folk på prov','Sadist','Masochist',
-           'Dödar underhuggare som misslyckas','Ensam','Envis','Klädsnobb','Hälsofanatiker','Tuggar tuggumi','Har hopväxta ögonbryn','Kedjeröker','Har agarofobi',"Har en fobi mot #{FOBITYPER.sample}",
-           'Ädel','Älskar låta folk vänta','Älskar gåtor','Gör practical jokes mot fiender','Ansikte som liknar en dödskalle','Lögnare','Manipulatör','Nervärderar andra',
-           'Fascinerad av smärta','Flottigt hår','Vassa armbågar','Bär prydnadssvärd','Lismande','Bjuder på godis vid gott humör','Hatar potatis','Alkoholiserad','Röker Opium',
-           'Har en stark säkerhetstjänst','Har kalla händer','Fascist','Luktar sur mjölk','Skatteindrivare','Njuter av andras olycka','Snål',
-           'Stjäl gärna från barn','Sjunger och sjunger falskt','Älskar parader','Har kalla händer','Har lysande ögon','Har hederskodex','Vill rädda världen','Groteskt fet']
+    sla_satt = SLA_SATT.sample
+    val = Tabell.fyll(ONDA_EGENSKAPER,
+            :brottsling => BROTTSLINGSTYPER.sample, :brottsling2 => BROTTSLINGSTYPER.sample, :samlar => SAMLA.sample,
+            :satt => sla_satt, :samlar2 => SAMLA.sample, :fobi => FOBITYPER.sample)
 
     return val.sample
   end
   
   def sidekick(ond)
-    henchman_egenskaper = ['lojal','hjälpsam','inställsam','imkompetent','sadistisk','småleende','ointelligent','girig','lismande','skjutglad','tystlåten','gnisslande skratt','fnittrar lätt',
-                           'hatiskt','ganska snäll','sadomasochist','masochist','oskicklig','luktar illa','mutbar','oförmögen att följa order','oduglig','stabil','överskattar sin förmåga',
-                           'illojal','solidatirk','trofast','kamratlig','spelad vänlig','tillgiven','schysst','trogen','trofast','rehårig','plikttrogen','yrkeskriminell',"Har en fobi mot #{FOBITYPER.sample}",
-                           'sadist','plågoande','plågare','pennalist','elaking','grym','pinoande','fjäskande','krypande','sliskig','oljig','hal','honungslen','insmickrande','krypande',
-                           'krälande','svär mycket','smickrande','svansande','servil']
+    henchman_egenskaper = Tabell.fyll(HENCHMAN_EGENSKAPER, :fobi => FOBITYPER.sample)
     henchman_egenskaper.concat BROTTSLINGSTYPER
     options = {:scenario => @scenario, :is_ond => ((rand(100)<95)?true:nil), :typ => ((rand(100)<60) ? @typ : nil), :ar_rymdskurk => false, :attributes => [henchman_egenskaper.sample.capitalize]}
     if rand(100) < 95

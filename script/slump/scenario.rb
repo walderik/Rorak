@@ -1,35 +1,107 @@
 # ruby script/runner 'script/slump/slump.rb'
 
 class Scenario
-  require 'script/slump/diverse'
-  require 'script/slump/saker'
-  require 'script/slump/roller'
-  require 'script/slump/orsaker'
-  require 'script/slump/handelser'
-  require 'script/slump/helascenariot'
+  require 'script/slump/tabell'
+  require 'script/slump/offer'
+  require 'script/slump/invasion'
+  require 'script/slump/krig'
+  require 'script/slump/naturkatastrof'
+  require 'script/slump/upptackt'
+  require 'script/slump/brott'
+  require 'script/slump/falla'
+  require 'script/slump/olycka'
+  require 'script/slump/overnaturligt'
+  require 'script/slump/annan_handelse'
+  require 'script/slump/skurk'
+  require 'script/slump/rymdskurk'
+  require 'script/slump/rymdraket'
+  require 'script/slump/magi'
+  require 'script/slump/bioniskt'
+  require 'script/slump/djur'
+  require 'script/slump/sak'
+  require 'script/slump/musik'
+  require 'script/slump/soldater'
+  require 'script/slump/mutation'
+  require 'script/slump/idrott'
+  require 'script/slump/psi'
+  require 'script/slump/plats'
+  require 'script/slump/stralar'
   
+  require 'script/slump/utskrift'
   require 'script/slump/random_name'
   require 'script/slump/bem'
   require 'script/slump/planet'
-  require 'script/slump/rymdraket'
-  require 'script/slump/krig'
   require 'script/slump/himlakropp'
   require 'script/slump/person'
   require 'script/slump/monster'
   
-  include Diverse
-  include Saker
-  include Roller
-  include Orsaker
-  include Handelser
-  include HelaScenariot
-
+  # Var tabellerna i boken finns
+  #  0  Scenario       här nedanför, och utskriften i utskrift.rb
+  #  1  Offer          offer.rb           1.1 Släkting i person.rb, 1.3 Ledare
+  #  2  Invasion       invasion.rb
+  #  3  Krig           krig.rb            3.1 Antal parter, 3.2.1 Raser och folk, 3.2.2 Parttyp, 3.2.3 Krigsmateriel, 3.3 Orsak, 3.4 Antal sidor
+  #  4  Naturkatastrof naturkatastrof.rb  4.1 Katastroftyp, 4.1.1 Universums slut, 4.1.2 Massoffer, 4.2 Eländesanledning
+  #  5  Upptäckter     upptackt.rb        5.1 Vetenskapsman, 5.2 Persontyp, 5.3 Reaktion
+  #  6  Brott          brott.rb           6.1 Annat mål
+  #  7  Fälla          falla.rb           7.1 Klassisk fälla
+  #  8  Olycka         olycka.rb          8.1 Funktionsprincip, 8.2 Skala, 8.3 Drabbat område, 8.4 Orsak, 8.5 Drabbad
+  #  9  Övernaturligt  overnaturligt.rb   9.1 Varelser i monster.rb, 9.2 Ond gud
+  #  10 Annan händelse annan_handelse.rb  10.1 Situation, 10.2 Känslor, 10.3 Påstående, 10.4 Tidshopp, 10.5 Livets mening
+  #  11 Skurk          skurk.rb           11.1 Skurktyp, 11.2 Tillhåll, 11.3 Styrka i person.rb
+  #  12 Rymdskurk      rymdskurk.rb       12.1 Yrke, 12.2 Högkvarter, 12.3 Styrka i person.rb
+  #  13 Rymdraket      rymdraket.rb       13.1 Framdrivning, 13.2 Ålder, 13.3 Attribut, 13.3.1 Hårt material, 13.3.2 Vätska, 20.1 Storlek
+  #  14 Magi           magi.rb
+  #  15 Bioniska saker bioniskt.rb
+  #  16 Djur           djur.rb            16.1 Däggdjur, 16.2 Urtidsdjur, 16.3 Insekter
+  #  17 Sak            sak.rb             17.1 Möbel, 17.2 Verktyg
+  #  18 Musik          musik.rb
+  #  19 Soldater       soldater.rb        19.1 Flottor
+  #  20 BeM            bem.rb             20.3 Estetik, 20.8 Livsåskådning
+  #  21 Mutation       mutation.rb        21.1 Kroppsdelar, 21.2 Hållbarhet
+  #  22 Idrott         idrott.rb          22.1 Cricket, 22.2 Fotboll, 22.3 Skidsporter
+  #  23 Planet         planet.rb
+  #  24 Himlakropp     himlakropp.rb
+  #  25 Ond egenskap   person.rb
+  #  26 PSI            psi.rb
+  #  27 Plats          plats.rb           27.1 Land, 27.2 Historienivå, 27.3 Mystiskt land, 27.4 Land eller planet
+  #  28 Strålar        stralar.rb
+  
+  attr_reader :planets, :npcer, :raser
+  attr_reader :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :falla, :olycka,
+              :overnaturligt, :annan_handelse, :skurk, :rymdskurk, :rymdraket, :magi, :bioniskt, :djur,
+              :sak, :musik, :soldater, :mutation, :idrott, :psi, :plats, :stralar
+  
   def initialize(seed = nil)
     # Spara och skriv ut fröet som faktiskt används, så att samma scenario kan tas fram igen med Scenario.new(frö)
     @seed = seed || rand(1_000_000_000)
     srand(@seed)
     puts "Frö: #{@seed}"
     self.nollstall
+    
+    @offer          = Offer.new(self)
+    @invasion       = Invasion.new(self)
+    @krig           = Krig.new(self)
+    @naturkatastrof = Naturkatastrof.new(self)
+    @upptackt       = Upptackt.new(self)
+    @brott          = Brott.new(self)
+    @falla          = Falla.new(self)
+    @olycka         = Olycka.new(self)
+    @overnaturligt  = Overnaturligt.new(self)
+    @annan_handelse = AnnanHandelse.new(self)
+    @skurk          = Skurk.new(self)
+    @rymdskurk      = Rymdskurk.new(self)
+    @rymdraket      = Rymdraket.new(self)
+    @magi           = Magi.new(self)
+    @bioniskt       = Bioniskt.new(self)
+    @djur           = Djur.new(self)
+    @sak            = Sak.new(self)
+    @musik          = Musik.new(self)
+    @soldater       = Soldater.new(self)
+    @mutation       = Mutation.new(self)
+    @idrott         = Idrott.new(self)
+    @psi            = Psi.new(self)
+    @plats          = Plats.new(self)
+    @stralar        = Stralar.new(self)
   end
   
   # Töm registren över planeter, personer och raser
@@ -43,7 +115,67 @@ class Scenario
   # Hämta ett scenarioförslag
   def go
     self.nollstall
-    self.skriv_scenario
+    Utskrift.new(self).skriv_scenario
+  end
+  
+  # Tabell 0.1 - Scenarioidé
+  # Boken har 15 både på Kidnappning och Invasion. Här hör 15 till Kidnappning.
+  def scenarioide
+    rnd = rand(100)
+    return :kidnappning    if rnd < 15
+    return :invasion       if rnd < 30
+    return :krig           if rnd < 45
+    return :naturkatastrof if rnd < 55
+    return :upptackt       if rnd < 60
+    return :brott          if rnd < 75
+    return :falla          if rnd < 80
+    return :olycka         if rnd < 85
+    return :overnaturligt  if rnd < 95
+    return :annan_handelse
+  end
+  
+  # Tabell 0.2 - Bihändelse
+  def bihandelse
+    rnd = rand(100)
+    return :kidnappning    if rnd < 10
+    return :invasion       if rnd < 15
+    return :krig           if rnd < 20
+    return :naturkatastrof if rnd < 30
+    return :upptackt       if rnd < 45
+    return :brott          if rnd < 55
+    return :falla          if rnd < 70
+    return :olycka         if rnd < 80
+    return :overnaturligt  if rnd < 90
+    return :annan_handelse
+  end
+  
+  # Namnet på en händelse, för rubriker
+  def handelsenamn(handelse)
+    return {:kidnappning => 'Kidnappning', :invasion => 'Invasion', :krig => 'Krig', :naturkatastrof => 'Naturkatastrof',
+            :upptackt => 'Upptäckt', :brott => 'Brott', :falla => 'Fälla', :olycka => 'Olycka',
+            :overnaturligt => 'Övernaturligt', :annan_handelse => 'Annan händelse'}[handelse]
+  end
+  
+  # Slå fram en hel händelse som en lista med färdiga meningar
+  def handelse(typ)
+    return self.offer.kidnappning if typ == :kidnappning
+    return self.send(typ).slumpa
+  end
+  
+  # En händelse som en kort text, för de rader i andra tabeller som hänvisar till tabell 0.1 eller 0.2
+  def handelse_text(handelse)
+    case handelse
+    when :kidnappning    then "kidnappning av #{self.offer.slumpa}"
+    when :invasion       then "invasion av #{self.invasion.invasionsstyrka.chomp(',')}"
+    when :krig           then "krig mellan två parter, eftersom #{self.krig.krigsorsak_text}"
+    when :naturkatastrof then self.naturkatastrof.katastroftyp.chomp('.')
+    when :upptackt       then self.upptackt.text
+    when :brott          then "ett brott: #{self.brott.text}"
+    when :falla          then "en fälla: #{self.falla.text}"
+    when :olycka         then "en #{self.olycka.olycksskala}"
+    when :overnaturligt  then self.overnaturligt.text
+    else                      self.annan_handelse.text
+    end
   end
   
   # Prova enstaka tabeller. Det här är vad go gjorde innan tabell 0.1 och 0.2 fanns
@@ -51,29 +183,29 @@ class Scenario
     self.nollstall
     
 #    10.times do
-#      puts self.katastroftyp
+#      puts self.naturkatastrof.katastroftyp
 #      puts
 #    end
-#    puts self.ras
+#    puts self.krig.ras
 #    puts
 #    puts '....'
 #    puts
     2.times do
-      puts self.plats
-      puts self.musik
-#      puts self.ond_gud
-#      puts self.skidsport
-#      puts self.plats
-#      puts self.djur(true)
-#      puts self.djur(false)
+      puts self.plats.slumpa
+      puts self.musik.slumpa
+#      puts self.overnaturligt.ond_gud
+#      puts self.idrott.skidsport
+#      puts self.plats.slumpa
+#      puts self.djur.slumpa(true)
+#      puts self.djur.slumpa(false)
     end
 #    puts
 #    self.ny_person
 #    self.ny_person
 #    self.ny_person
     self.ny_person
-    self.ny_skurk
-    self.ny_rymdskurk
+    self.skurk.slumpa
+    self.rymdskurk.slumpa
     self.ny_person(:ar_magiker => true)
 #    self.ny_planet
 #    self.ny_planet
@@ -84,39 +216,9 @@ class Scenario
 #    self.ny_ras
 #    self.ny_ras
 
-    self.skriv_register
+    Utskrift.new(self).skriv_register
   end
   
-  # Returnerar vad som är offer och om det är en eller flera
-  def offer
-    rnd = rand(100)
-    if rnd < 25
-      # Person
-      # is_man, is_ond, har_relation, ar_magiker, ar_rymdskurk
-      person =  self.ny_person({:is_man => (rand(10)<3), :is_ond => (rand(10)<2), :har_relation => true, 
-                                    :typ => 'Samma som personen i gruppen', :skp_bonus => -Person.get_skp})
-      return person.name, true
-    elsif rnd < 50
-      # diverse
-      stad = RandomName.stad
-      return "#{stad} med alla husen", true if rand(100) < 50
-      return "Alla som bor i #{stad}", false
-    elsif rnd < 80
-      # Sak
-      planet = self.random_planet
-      planet.civilisation ||= self.historie_niva
-      planet.attributes << 'Befolkningen saknas'
-      return 'Befolkningen på planeten ' + planet.name + ' som har ' + planet.civilisation, false
-    else
-      # Sak
-      planet = self.ny_planet
-      planet_selections = ['Planeten','Allt av värde på planeten','Allt vatten på planten','Alla fordon på','Alla föräldrar',"Allt av #{self.material_hard}"]
-      selection = planet_selections.sample
-      planet.attributes << selection + ' är borta'
-      return "#{selection} #{planet.name}", true
-    end
-  end
-
 # is_man, is_ond, har_relation, ar_magiker, ar_rymdskurk
   def ny_person(options=Hash.new)
     options ||= Hash.new
@@ -150,6 +252,11 @@ class Scenario
     @npcer[person.name] = person
   end
 
+  # Skapar en person med en roll och returnerar namn och roll som text
+  def roll(roll)
+    return "#{self.ny_person(:yrke => roll).name} (#{roll})"
+  end
+  
   def random_person(boplats=nil, forbidden_name=nil, options=Hash.new)
     if @npcer.length > 2 && rand(100) < 90
       sample = @npcer.to_a.sample

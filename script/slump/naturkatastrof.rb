@@ -1,0 +1,188 @@
+# Tabell 4 - Naturkatastrof
+class Naturkatastrof < Tabell
+  REGN = ['antimateriameteorer', 'mindre berg', 'meteorer av %{material}', 'pestspridande bakterier', '%{djur}', 'rött slem som fräter','blod',
+          'svarta hål', '%{vatska}', 'vatten och så mycket blixtar så att vattnet delas upp i syre och väte', 'odöda andar','brinnande meteorer',
+          'purpurstenar som orsakar sjukdom']
+  SJUKDOMAR = ['pest', 'farsot','lungsjuka','böldpest','sjukdom som smittar vilt','blodsjukdom','våldsam klåda']
+  DOMEDAGSSATT = ['Tiden börjar gå baklänges','Gib Gnab (Big Bang baklänges)','Allt blir damm','Realiteten börjar svikta och allt försvinner','Allt fördubblas gång på gång','Allt exploderar',
+                  'Varje planet blir en rymdtidsbubbla i sig','Träd stora som universum börjar växa över allt','Elektromagnetismen försvagas och molekyler löses upp','Värmen försvinner',
+                  'Det osannolika blir sannolikt och det sannolika blir osannolikt. Murphys lag kvadreras','Mörkret sprider sig','Ett annat universum kolliderar med vårt',
+                  'Tiden tar slut','Universum halveras bit för bit']
+  FANATIKERTYPER = %w(frihetsälskande stirrande dum extrem känslokall mördande rik fattig galen psykopatisk ologisk skrikande lönnmördande fradgetuggande barnhatande barnälskande viskande)
+  SPRIDNINGSSATT = ['nästan omärkligt långsamt från ursprungsplatsen','i plötsliga hopp utåt från ursprungsplatsen','snabbt på %{dagar} dagar',
+                    'med plötsligt uppdykande här och där', 'med kraftigt accelererande spridande från ursprungsplatsen', 'med %{djur}',
+                    'som en modefluga','bakåt genom tiden','med poesi','med %{musik}','med %{musik2} spelad av magiker med %{magi}']
+  
+  # Tabell 4 - Naturkatastrof
+  #  Slå först på [Tab. 4.1] för typ av katastrof (den hänvisar oftast till
+  #  en plats också). Sedan skall du slå på [Tab. 4.2] för orsaken till
+  #  katastrofen.
+  def slumpa
+    return [self.mening(self.katastroftyp), self.mening("Anledningen: #{self.elandesanledning}")]
+  end
+  
+  # Tabell 4.1 - Katastroftyp
+  def katastroftyp
+# -------    Tabell 27 är @scenario.plats.slumpa
+    #  25-27 Universum kolliderar med ett annat universum [Tab. 4.1.1]
+    #  58-60 Slå 1D3+1 ggr till på Tabellen, men platsen är densamma
+    #  79-81 Regn av purpurstenar som orsakar sjukdom sänds ut av Rymdhärskare (GO?), [Tab. 27] och [Tab. 1.3]
+    rnd = rand(39)
+    # Ta 3% i varje steg
+    return "Harmoniska svängningar i realiteten får universum att börja spricka och gå under. #{self.universums_slut}" if rnd < 3
+    if rnd < 7 # Special för om något händer med en planet så vi bara plockar fram en planet i koden.
+      rnd = rand(8)
+      planet = @scenario.random_planet
+      if rnd < 3
+        planet2 = @scenario.random_planet(planet.name)
+        planet2.attributes << 'Planeten är på väg att kollidera med ' + planet.name
+        planet.attributes << 'Planeten är på väg att kollidera med ' + planet2.name
+        return planet.name + ' är på väg att kollidera med ' + planet2.name + '.'
+      end
+      planet.attributes << 'Planeten är på väg att gå under i en katastrof.'
+      return "Supernova i närheten av planeten #{planet.name}."                       if rnd < 4
+      return "Planeten #{planet.name} börjar explodera."                              if rnd < 5
+      return "Atmosfären försvinner från Planeten #{planet.name}."                    if rnd < 6
+      return "Gifta utsläpp gör planeten #{planet.name} dödlig."                      if rnd < 7
+      return "Kontinentalplattorna löper amok på planeten #{planet.name}."
+    end
+    return "Befolkningen i #{@scenario.plats.land} börjar hallucinera." if rnd < 8
+    return "Alla på #{@scenario.plats.slumpa} börjar förvandlas till folk från #{@scenario.plats.land}." if rnd < 9
+    return "Entropidödan startar på #{@scenario.plats.slumpa}."         if rnd < 10
+    return "Storm i rymdtidsväven öppnar hål mellan #{@scenario.plats.slumpa} och #{@scenario.plats.slumpa}." if rnd < 11
+    regns = Tabell.fyll(REGN,
+            :material => @scenario.rymdraket.material_hard, :djur => @scenario.djur.slumpa(false),
+            :vatska => @scenario.rymdraket.material_floating)
+    return "Regn av #{regns.sample} drabbar #{@scenario.plats.land_el_planet}."                      if rnd < 14
+    return "Verkligheten börjar suddas ut vid #{@scenario.plats.slumpa}."                            if rnd < 15
+    return "Intelligensen börjar försvinna vid #{@scenario.plats.slumpa}."                           if rnd < 16
+    return "Kraftiga jordbävningar drabbar #{@scenario.plats.slumpa}."                               if rnd < 17
+    return "#{%w(Guld Silver Mat Bränsle Vatten).sample} börjar förvandlas till #{@scenario.rymdraket.material_hard} vid #{@scenario.plats.slumpa}." if rnd < 18
+    return "Universum halveras, processen startar vid #{@scenario.plats.slumpa}."                    if rnd < 19
+    return "Invasion av #{@scenario.djur.slumpa(false)} vid #{@scenario.plats.slumpa}."              if rnd < 20
+    return "Gravitationen börjar #{%w(öka öka minska fluktera).sample} i #{@scenario.plats.slumpa}." if rnd < 21
+    return "Översvämning drabbar #{@scenario.plats.land_el_planet}."                                 if rnd < 22
+    if rnd < 23
+      pest = SJUKDOMAR.sample
+      return pest.capitalize + " bryter ut vid #{@scenario.plats.slumpa}."
+    end
+    return "Det är matbrist i #{@scenario.plats.land_el_planet}."                     if rnd < 24
+    return "#{HimlaKropp.random(@scenario).sub(/\A./){|c| c.upcase}} sliter sig loss ur sin bana och seglar mot #{@scenario.plats.slumpa}." if rnd < 25
+    return "Befolkningen i #{@scenario.plats.land_el_planet} börjar att få PSI-kraften '#{@scenario.psi.slumpa}' som de inte kan kontrollera" if rnd < 26
+    return "Många och vilda vulkanutbrott drabbar #{@scenario.plats.land_el_planet}." if rnd < 27
+    return "Jordskred och markförskjutningar drabbar #{@scenario.plats.slumpa}."      if rnd < 28
+    return "En jätteinsektinvasion drabbar #{@scenario.plats.slumpa} med #{@scenario.djur.insekt(false)}." if rnd < 29
+    return "Jättelika #{@scenario.djur.mamalian(false)} anfaller och invaderar #{@scenario.plats.slumpa}." if rnd < 30
+    return "Alla i #{@scenario.plats.land} drabbas av ett gasmoln som får dem att #{@scenario.mutation.slumpa}" if rnd < 31
+    return "Alla i #{@scenario.plats.slumpa} drabbas av ett regn av #{regns.sample} som får dem att #{@scenario.mutation.mutationsperiod} kunna #{@scenario.mutation.slumpa}" if rnd < 32
+    return "Reklamen uppfinns vid #{@scenario.plats.slumpa} av en falsk företagsledare, som egentligen är skurken #{@scenario.skurk.slumpa.name}." if rnd < 33
+    return "Porrtidningen uppfinns av skurken #{@scenario.skurk.slumpa.name} vid #{@scenario.plats.slumpa}." if rnd < 34
+    return "Vetenskapsmannen #{@scenario.upptackt.ny_vetenskapsman(:is_ond => true, :skp_bonus => 25).name} tröttnar på livet och sabbar allt. #{self.universums_slut}" if rnd < 35
+    return "En fruktansvärd farsot drabbar #{self.massoffer}."                        if rnd < 36
+    return "Den babyloniska språkförbistringen drabbar #{self.massoffer}."            if rnd < 37
+    return "En massiv våg av otur drabbar #{self.massoffer}."                         if rnd < 38
+    return "Den onda guden #{@scenario.overnaturligt.gudanamn} vill börja om från begynnelsen. #{self.universums_slut}"
+  end
+  
+  # Tabell 4.1.1 - Universums slut
+  #  Slå först på [Tab. 4.1.1.1] för domedagsmetod. Sedan på [Tab.
+  #  4.1.1.2], för hur domedagen sprider sig. Sist slår du på [Tab. 27],
+  #  för att se var Universums slut börjar visa sig.
+  def universums_slut
+    return self.domedagsmetod.capitalize + '. Det sprider sig ' + self.spridning + ', ut från ' + @scenario.plats.slumpa + '.' if rand(100) < 50
+    return self.domedagsmetod.capitalize + '. Det sprider sig ' + self.spridning + ' och startar från ' + @scenario.plats.slumpa + '.'
+  end
+  
+  # Tabell 4.1.1.1 - Domedagssätt
+  def domedagsmetod
+    rnd = rand(101)
+    if rnd < 6
+      bem = @scenario.ny_ras(false)
+      return "Flerdimensionella #{bem.name.capitalize} fyller upp allt tomrum"
+    end
+    return "Allt äts upp av #{@scenario.djur.slumpa(false)} från ett annat universum" if rnd < 10
+    return "Flerdimensionella #{@scenario.djur.slumpa(false)} fyller upp allt tomrum" if rnd < 13
+    texts = DOMEDAGSSATT
+    return texts.sample
+  end
+  
+  # Tabell 4.1.1.2 - Spridning
+  # Texten 'Det sprids  ...'
+  def spridning
+    return "med den ovetande och oskyldiga resenären #{@scenario.upptackt.ny_persontyp(:is_ond => false).name}" if rand(100) < 10
+    return "medvetet av den nyfikna forskaren #{@scenario.upptackt.ny_vetenskapsman.name}" if rand(100) < 5
+    if rand(100) < 5
+      fanatism = FANATIKERTYPER
+      fanatiker ||= @scenario.ny_person(:attributes => ["#{fanatism.sample} fanatiker"]) if rand(100) < 60
+      fanatiker ||= @scenario.ny_person(:attributes => ["#{fanatism.sample} och #{fanatism.sample} fanatiker"])
+      if fanatiker.alignment == 'ond'
+        fanatiker.ond_religion = 'Dyrkar fanatiskt ' + @scenario.overnaturligt.ond_gud
+        fanatiker.skp += 10
+      end
+      return 'Med religiösa fanatikern ' + fanatiker.name
+    end
+    if rand(100) < 5
+      hist = @scenario.plats.historie_niva
+      traveller = @scenario.ny_person(:attributes => ["Tidsresenär ifrån #{hist.capitalize}-period"])
+      return "med tidsresenären #{traveller.name} (från #{hist.capitalize}-period)"
+    end
+    texts = Tabell.fyll(SPRIDNINGSSATT,
+            :dagar => (rand(7)+rand(8)+1), :djur => @scenario.djur.slumpa(false), :musik => @scenario.musik.slumpa,
+            :musik2 => @scenario.musik.slumpa, :magi => @scenario.magi.slumpa(true))
+    return texts.sample
+  end
+  
+  # Tabell 4.1.2 - Massoffer
+  def massoffer
+    rnd = rand(100)
+    return 'människorna'                                                    if rnd < 5
+    return 'ekologin'                                                       if rnd < 10
+    return @scenario.djur.slumpa(false)                                     if rnd < 15
+    return 'maskiner'                                                       if rnd < 20
+    return 'rymdraketer'                                                    if rnd < 25
+    return "rasen #{@scenario.random_ras(nil, false).name}"                 if rnd < 30
+    return "alla #{%w(kvinnor män).sample}"                                 if rnd < 35
+    return @scenario.brott.annat_mal                                        if rnd < 42
+    return "en civilisation på #{@scenario.plats.historie_niva}-nivå"       if rnd < 46
+    return "alla i #{@scenario.plats.land}"                                 if rnd < 51
+    return 'alla barn'                                                      if rnd < 55
+    return "övernaturliga varelser (#{@scenario.overnaturligt.monstertyp})" if rnd < 60
+    return "en hel grupp ur befolkningen (#{@scenario.upptackt.persontyp}) vid #{@scenario.plats.slumpa}" if rnd < 65
+    return "alla vid #{@scenario.plats.slumpa}"
+  end
+  
+  # Tabell 4.2 - Eländesanledning
+  # enkel ser till att en kombination av orsaker inte innehåller fler kombinationer
+  def elandesanledning(enkel = false)
+    rnd = rand(enkel ? 95 : 100)
+    return "skurken #{@scenario.skurk.slumpa(:skp_bonus => 5).name} vill hämnas på #{self.massoffer}" if rnd < 4
+    return "skurken #{@scenario.skurk.slumpa(:skp_bonus => 5).name} utövar utpressning mot #{@scenario.plats.slumpa}" if rnd < 8
+    return "en galen #{@scenario.upptackt.vetenskapsman} experimenterar"                   if rnd < 14
+    return "en PSI-kunnig #{@scenario.upptackt.persontyp} tappar kontrollen över '#{@scenario.psi.slumpa}'" if rnd < 18
+    return "det är inledningen på en invasion av #{@scenario.invasion.invasionsstyrka.chomp(',')}" if rnd < 23
+    return "det är ett straff från #{@scenario.overnaturligt.gudanamn}"                    if rnd < 27
+    return 'ett magnetiskt fel i planetkärnan'                                             if rnd < 30
+    return "den onda och maktgalna magikern #{@scenario.ny_person(:is_ond => true, :ar_magiker => true, :onda_egenskaper => rand(2)+1, :skp_bonus => 5, :yrke => 'maktgalen magiker').name} ligger bakom" if rnd < 34
+    return 'kosmiska störningar i rymdtidsväven'                                           if rnd < 37
+    return "den galna och sjuka ledaren #{@scenario.offer.ny_ledare(:is_ond => true, :onda_egenskaper => rand(3)+1).name} ligger bakom" if rnd < 44
+    return "mystiska störningsvibrationer från #{@scenario.plats.mytisk_plats}"            if rnd < 46
+    return "den galna och sjuka ledaren #{@scenario.offer.ny_ledare(:is_ond => true, :onda_egenskaper => rand(3)+1).name} förklarar krig" if rnd < 49
+    return 'naturen är förgiftad'                                                          if rnd < 52
+    return "någon vill dölja ett brott: #{@scenario.brott.text}"                           if rnd < 57
+    return "en galen och bitter #{@scenario.upptackt.vetenskapsman} vill hämnas på #{self.massoffer}" if rnd < 61
+    return "en upptäckt avslöjades för tidigt: #{@scenario.upptackt.text}"                 if rnd < 65
+    return 'det är en kedjereaktion på en annan katastrof'                                 if rnd < 70
+    return "en strålsändare skickar ut #{@scenario.stralar.slumpa}"                        if rnd < 73
+    return 'ett uppladdat rymdmoln'                                                        if rnd < 75
+    return "folket i #{@scenario.plats.mystiskt_land} känner sig hotade och slår tillbaka" if rnd < 78
+    return 'störningsvibrationer från ett krig'                                            if rnd < 80
+    return "#{@scenario.stralar.slumpa} från en supernova"                                 if rnd < 82
+    return "rymdskurken #{@scenario.rymdskurk.slumpa.name} utvidgar sitt territorium"      if rnd < 84
+    return "ett arkaiskt katastrofvapen används av misstag av en #{@scenario.upptackt.persontyp}" if rnd < 86
+    return "en genomond mytologisk varelse (#{@scenario.overnaturligt.monstertyp}) vill hämnas på #{self.massoffer}" if rnd < 88
+    return "någon vill dölja en kidnappning av #{@scenario.offer.slumpa}"                  if rnd < 90
+    return 'ingen vet varför'                                                              if rnd < 95
+    # 38-41 1D3+1 orsaker
+    return Array.new(rand(3)+2){ self.elandesanledning(true) }.uniq.join(' och dessutom ')
+  end
+end
