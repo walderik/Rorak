@@ -194,7 +194,7 @@ class Bem
       @no_skills << 'Skjuta projektiler'     if rand(100) < 90
       @no_skills << 'Mångdimensionalogi'     if rand(100) < 20
       @no_skills << 'Pansar'                 if rand(100) < 20
-      return "Levande rymdraket [Tab 13]", nil
+      return "Levande rymdraket", nil
     elsif rnd < 21
       @int = self.intelligens
       self.set_estetik
@@ -360,7 +360,7 @@ class Bem
       @no_skills << 'Räkna svåra tal'
       @no_skills << 'Mångdimensionalogi'     if rand(100) < 5
     end
-    return "vetenskapliga genier [Tab. 5.1]" if rnd < 87
+    return "vetenskapliga genier" if rnd < 87
     return "otroliga genier"                 if rnd < 90
     if rnd < 95
       @no_skills << @scenario.magityp(true)  if rand(100) < 70
@@ -597,8 +597,8 @@ class Bem
     return extra+"Förgasas"                          if rnd < 29
     return extra+"Förstenas"                         if rnd < 32
     return extra+"Faller i bitar"                    if rnd < 35
-    return extra+"Blir en våt fläck"                 if rnd < 44
-    return extra+"Blir frätande syrapöl"             if rnd < 40
+    return extra+"Blir en våt fläck"                 if rnd < 38
+    return extra+"Blir frätande syrapöl"             if rnd < 44
     return extra+"#{%w(Exploderar Sprängs Delas Kvantsplittas Fördelas).sample} till #{rand(6)+1} #{%w(mindre mindre argare större).sample} #{self.name}" if rnd < 48
     return extra+"Luften åker ur dom som en ballong" if rnd < 56
     return extra+"Fattar eld"                        if rnd < 64

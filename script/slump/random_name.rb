@@ -72,7 +72,7 @@ class RandomName
   end
   
   def RandomName.girl(ledare = false)
-    names  = GIRLS
+    names  = GIRLS.dup # Kopiera, annars växer listan för varje anrop
     50.times{ names << RandomName.random_string.capitalize }
     
     name_prefix ||= %w(Dr. Doktor Ms Miss Dame Fru Grevinna Prof. Professor Major Kapten General Minister Captain Doctor Protector Drottning Kejsarinna Ordförande Sekreterare Prinsessan Furstinnan) 
@@ -87,14 +87,14 @@ class RandomName
   end
   
   def RandomName.boy(ledare = false)
-    names  = BOYS
+    names  = BOYS.dup # Kopiera, annars växer listan för varje anrop
     50.times{ names << RandomName.random_string.capitalize }
     
     name_prefix ||= %w(Dr. Doktor Mr Sir Herr Greve Prof. Professor Major Kapten General Minister Captain Doctor Protector Kung Kejsar Ordförande Sekreterar Prins Furst) 
     
     name   = names.sample + '-' + names.sample if rand(100) < 7
     name ||= names.sample
-    name << (' ' + ('A'..'Z').to_a.sample) if rand(100) < 10
+    name += ' ' + ('A'..'Z').to_a.sample if rand(100) < 10
     
     name = name_prefix.sample + ' ' + name if rand(100) < 10 || ledare
     return name
@@ -176,17 +176,17 @@ class RandomName
     extra = rand(4)-2
     if extra > 0
       extra.times do
-        name << ' ' + names1.sample
+        name += ' ' + names1.sample
       end
     end
-    name << ' ' + ( rand(9) + 1 ).to_s if rand(100) < 75
+    name += ' ' + ( rand(9) + 1 ).to_s if rand(100) < 75
     if rand(100) < 11
       name = 'Nya ' + name
     elsif rand(100) < 5
       name = 'Gamla ' + name
     end
     if name.split.size < 2
-      name << ' ' + names1.sample
+      name += ' ' + names1.sample
     end
     return name
   end

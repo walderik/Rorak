@@ -253,6 +253,7 @@ class Planet
       other = ['Skratt är förbjudet','Sorg är förbjudet','Man bor i stora svampar','Här bränns böcker','Befolkningen har en konstig dialekt','Trummor är inne',
                'Bra författare hyllas högst','Litteratur är väldigt viktigt',
                'Alla förväntas föra dagbok','Det pågår ett viktigt val här','Det är tillåtet att låna pengar från framtida generationer','All planering sker på minst 100 år sikt']
+      texts.concat other
     end
     
     res = texts.sample

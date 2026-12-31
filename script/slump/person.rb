@@ -37,6 +37,12 @@ class Person
                'att kvävas','skägg','skolan','maskar','bli iaktagen','getingar','bli levande begravd','siffran 4:a','mörka, djupa vatten','teaterbesök','operationer','bli fet',
                'färgen gult','djur','robotar','androider']
                
+  # Mest från tabell 5.1 och 5.2
+  YRKEN = %w(skomakare hemmafru kontorist assistent fiskare lantbrukare luffare karavanledare ekonom cirkusdirektör skogshuggare psykolog privatdetektiv journalist barnvakt
+             möbelsnickare rymdraketspilot flygvärdinna filmmagnat matros sångare kock scout gruvarbetare jägare kartograf stråltekniker försäljare läkare begravningsentreprenör
+             ambulansförare parlamentariker ambassadör domedagsprofet bibliotekarie lärare guvernant rymdforskare geolog kemist biolog historiker kriminolog raketingenjör astronom
+             fysiker matematiker hypnotisör robotuppfinnare antropolog arkeolog teolog konsthistoriker undervattensingenjör filosof).map{|yrke| yrke.capitalize}
+  
   BROTTSLINGSTYPER = %w{ficktjuv tjuv rånare bankrånare mördare giftmördare styckmördare smugglare kidnappare förfalskare solåvårare}
   
   SAMLA = %w(dock skiv antikvitets bok frimärks fjärils insekts sko tennsoldats virus orkide staty bil mynt sedlar pengar militaria konst tennstops granat silver porslins dock medalj 
@@ -164,7 +170,7 @@ class Person
   
   # Tabell 11.3 - Skurkstyrka
   # Tabell 12.3 - Rymdskurk - styrka
-  def get_skp(ar_rymdskurk=false)
+  def Person.get_skp(ar_rymdskurk=false)
     rnd = rand(100)
     unless ar_rymdskurk
       return 4 if rnd < 10
@@ -177,7 +183,7 @@ class Person
       return 20 if rnd < 98
       return 25 
     end
-    return self.get_skp(false) if rnd < 10
+    return Person.get_skp(false) if rnd < 10
     return 18 if rnd < 40
     return 20 if rnd < 60
     return 25 if rnd < 80
@@ -185,6 +191,10 @@ class Person
     return 40 if rnd < 95
     return 70 if rnd < 98
     return 101 + rand(100)
+  end
+  
+  def get_skp(ar_rymdskurk=false)
+    return Person.get_skp(ar_rymdskurk)
   end
   
   def get_typ
@@ -200,7 +210,7 @@ class Person
       typ << (' - ' + robot_typ)
       @yrke = robot_typ
     elsif typ == 'Människa' || typ == 'Android'
-      @yrke = 'Skomakare'
+      @yrke = Person::YRKEN.sample
     end
     return typ
   end

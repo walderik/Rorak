@@ -23,11 +23,10 @@ class Scenario
   #  86-95 Övernaturligt   [Tab 9]
   #  96-00 Annat           [Tab 10]
   def initialize(seed = nil)
-    if seed.present?
-      srand(seed)
-    else
-      puts srand
-    end
+    # Spara och skriv ut fröet som faktiskt används, så att samma scenario kan tas fram igen med Scenario.new(frö)
+    @seed = seed || rand(1_000_000_000)
+    srand(@seed)
+    puts "Frö: #{@seed}"
 #    @planets = Hash.new
 #    @npcer = Hash.new
 #    @raser = Hash.new
@@ -104,7 +103,7 @@ class Scenario
   
   def kidnappning
     lines = Array.new
-    what = %w(bortrövad kidnappad kidnappad bortförd stulen 'kidnappad').sample
+    what = %w(bortrövad kidnappad kidnappad bortförd stulen).sample
     victim, singular = offer
     lines << [victim, 'har blivit', what]
     texts = lines.map{|text| text.join(' ') + '.'}

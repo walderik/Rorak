@@ -70,21 +70,21 @@ module Diverse
       return "Övernaturliga varelser (#{monster.typ})"
     elsif rnd < 72
       return "Människor från #{self.land} som kan '#{self.psi_egenskap}'-PSI"
-    elsif rnd < 74000
+    elsif rnd < 74
       bem = self.random_ras(nil, false)
       psi = self.psi_egenskap
-      bem.attributes << "#{psi}'-PSI kunniga"
-      return "#{psi}'-PSI kunnig ras (#{bem.name})"
-    elsif rnd < 74
-      return "Robotar(mest #{Person::ROBOTAR.sample}robotar), på #{self.historie_niva}-nivå"
+      bem.attributes << "'#{psi}'-PSI kunniga"
+      return "'#{psi}'-PSI kunnig ras (#{bem.name})"
+    elsif rnd < 80
+      return "Robotar (mest #{Person::ROBOTAR.sample}robotar), på #{self.historie_niva}-nivå"
     elsif rnd < 83
       return "Förklädda androider som låtsas vara människor"
     elsif rnd < 91
-      return "Magiker med #{self.magi}"
+      return "Magiker med #{self.magityp(true)}"
     elsif rnd < 94
-      return 'En ' + HimlaKropp.random(self, nil)
+      return HimlaKropp.random(self, nil).sub(/\A./){|c| c.upcase}
     end
-    return "Maskiner som lyckas ta sig till på #{self.historie_niva}-nivå"
+    return "Maskiner som lyckas ta sig fram på #{self.historie_niva}-nivå"
   end
   
   #  Tabell 4 - Naturkatastrof
@@ -145,7 +145,7 @@ module Diverse
       return pest.capitalize + " bryter ut vid #{self.plats}."
     end
     return "Det är matbrist i #{self.land_el_planet}."                                if rnd < 24
-    return "En #{HimlaKropp.random(self)} sliter sig loss ur sin bana och seglar mot #{self.plats}." if rnd < 25
+    return "#{HimlaKropp.random(self).sub(/\A./){|c| c.upcase}} sliter sig loss ur sin bana och seglar mot #{self.plats}." if rnd < 25
     return "Befolkningen i #{self.land_el_planet} börjar att få PSI-kraften '#{self.psi_egenskap}' som de inte kan kontrollera" if rnd < 26
     return "Många och vilda vulkanutbrott drabbar #{self.land_el_planet}."            if rnd < 27
     return "Jordskred och markförskjutningar drabbar #{self.plats}."                  if rnd < 28
@@ -312,10 +312,10 @@ module Diverse
     return "Magi som använder #{self.material_hard}"           if rand(100) < 4
     return "'Frammana #{self.djur(false)}'-magi"               if rand(100) < 4
     return "Generell mutageni-magi"                            if rand(100) < 1
-    typer = ['Nekromantik','Illusioni','Dimensionsförvrängning','Mutageni (muterar) [Tab. 21]','Blixtskjutning','Mörkermagi','Brinnande misiler-magi','Kaosmagi','Andedjur-magi',
+    typer = ['Nekromantik','Illusioni','Dimensionsförvrängning','Mutageni (muterar)','Blixtskjutning','Mörkermagi','Brinnande misiler-magi','Kaosmagi','Andedjur-magi',
              "Magi som kräver #{self.material_floating}","Formändrarmagi",'Elementarmagi','Luftmagi','Vattenmagi','Växtmagi','Spegelmagi','Vädermagi','Runmagi','Modergudinne-magi',
              'Eldmagi','Portalmagi','Naturmagi','Växtmagi','Förbannelser','Kabbalism','Helning','New Age-magi','God religiös magi','Kristallmagi','Demonologi']
-    typer.concat ['Naturkatastrofsmagi [Tab. 4.1]',"#{self.musik}-magi",'Bionisk magi [Tab. 15]']
+    typer.concat ['Naturkatastrofsmagi',"#{self.musik}-magi",'Bionisk magi']
     return typer.sample
   end
   
@@ -471,9 +471,9 @@ module Diverse
     return "Mutera fram egenskaperna #{self.psi_egenskap} och #{self.psi_egenskap}" if rnd < 77
     return "Mutera till sig #{self.magityp(true)}"       if rnd < 82
     return "Omforma #{self.kroppsdel} till vapen"        if rnd < 86
-    return "Omforma #{self.kroppsdel} till verktyg [Tab. 17.2]" if rnd < 89
+    return "Omforma #{self.kroppsdel} till verktyg" if rnd < 89
     return "Omforma hela kroppen till vad som helst"     if rnd < 91
-    return "Omforma kroppen till annan sak [Tab.17]"     if rnd < 94
+    return "Omforma kroppen till annan sak"     if rnd < 94
     return "Imitera annan människa"                      if rnd < 99
     return "Omforma hela kroppen och imitera en #{self.djur(true)}" if rnd < 103
     return "Omforma rösten och imitera en #{self.djur(true)}"       if rnd < 105
@@ -533,7 +533,7 @@ module Diverse
     return "en gång i månaden"                       if rnd < 20
     return "en gång om året"                         if rnd < 24
     return "vid fara"                                if rnd < 28
-    return "när skadad"                              if rnd < 28
+    return "när skadad"                              if rnd < 30
     return "när det är fullmåne"                     if rnd < 32
     return "när månen inte syns"                     if rnd < 34
     return "med en timmas vila efteråt"              if rnd < 38
@@ -626,7 +626,7 @@ module Diverse
       end
       return 'vatten'+txt
     end
-    return "raketskidor [Tab. 22.3] och [Tab. 13.1]" if rnd < 72 
+    return "raketskidor"                if rnd < 72
     return 'skidbrottning'              if rnd < 78
     return 'puckelpiståkning'           if rnd < 83
     return 'trickhoppning med skidor'   if rnd < 88
@@ -903,7 +903,7 @@ module Diverse
             'Gravitations','Maser','X','Lasso','Livsenergi',
             'Antigravitations','Radioktivitets','Orgon','Röntgen','Frys','Energi','Elektricitets','Kraft','Svaghets','Förvirrings','Galenskaps','Förstorings','Förminskning',
             'Tanke','Laser','Explosions','Traktor- (attraktions, knuff eller drag)','Uran','Svart ljus','Föryngrings','Föråldrings','Tids','Skyddsfälts','Reklam','Dröm',
-            'Osynlighets','Röntgen','Antistrål','Purpur','Mutations [Tab. 21]','Stress','Lugnande','Aggresivitetsskapande','Glädje']
+            'Osynlighets','Röntgen','Antistrål','Purpur','Mutations','Stress','Lugnande','Aggresivitetsskapande','Glädje']
     
     out ||= rays.sample
     out += '- och ' + rays.sample if rand(100) < 10
