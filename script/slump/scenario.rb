@@ -26,6 +26,7 @@ class Scenario
   require 'script/slump/psi'
   require 'script/slump/plats'
   require 'script/slump/stralar'
+  require 'script/slump/vaxt'
   require 'script/slump/vittne'
   require 'script/slump/ofardighet'
   
@@ -68,12 +69,13 @@ class Scenario
   #  27 Plats          plats.rb           27.1 Land, 27.2 Historienivå, 27.3 Mystiskt land, 27.4 Land eller planet, och var något ligger
   #  28 Strålar        stralar.rb
   #  -  Ofärdigheter   ofardighet.rb      För robotar och androider. BeM:ar har sina i bem.rb
+  #  -  Växter         vaxt.rb            Egen tabell
   #  -  Vittnen        vittne.rb          Egen tabell, används av 1 Kidnappning, 6 Brott och 9 Övernaturligt
   
   attr_reader :planets, :npcer, :raser
   attr_reader :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :falla, :olycka,
               :overnaturligt, :annan_handelse, :skurk, :rymdskurk, :rymdraket, :magi, :bioniskt, :djur,
-              :sak, :musik, :soldater, :mutation, :idrott, :psi, :plats, :stralar, :vittne, :ofardighet
+              :sak, :musik, :soldater, :mutation, :idrott, :psi, :plats, :stralar, :vittne, :ofardighet, :vaxt
   
   def initialize(seed = nil)
     # Spara och skriv ut fröet som faktiskt används, så att samma scenario kan tas fram igen med Scenario.new(frö)
@@ -106,6 +108,7 @@ class Scenario
     @psi            = Psi.new(self)
     @plats          = Plats.new(self)
     @stralar        = Stralar.new(self)
+    @vaxt           = Vaxt.new(self)
     @vittne         = Vittne.new(self)
     @ofardighet     = Ofardighet.new(self)
   end
@@ -237,6 +240,11 @@ class Scenario
 #    self.ny_ras
 
     Utskrift.new(self).skriv_register
+  end
+  
+  # Fyller i luckorna i en text, till exempel '%{djur}'. Luckorna finns i Tabell#detalj
+  def fyll_luckor(text)
+    return @ofardighet.fyll(text)
   end
   
 # is_man, is_ond, har_relation, ar_magiker, ar_rymdskurk

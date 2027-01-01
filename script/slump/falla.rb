@@ -12,7 +12,7 @@ class Falla < Tabell
   
   # Tabell 7 - Fälla. Bara själva fällan
   def text
-    rnd = rand(100)
+    rnd = rand(101)
     return "en hel dödsplanet (#{@scenario.random_planet.name})"                            if rnd < 2
     return 'en fallucka'                                                                    if rnd < 4
     return 'en singularitetsavskärning'                                                     if rnd < 5
@@ -26,7 +26,7 @@ class Falla < Tabell
     return 'en lönnmördande släkting'                                                       if rnd < 26
     return 'en självförstörande rymdraket'                                                  if rnd < 27
     return 'en mina'                                                                        if rnd < 28
-    return 'en förklädd mördarrobot'                                                        if rnd < 29
+    return "en förklädd #{Person::ROBOTAR.sample}robot"                                         if rnd < 29
     return "en förgiftad sak (#{@scenario.sak.slumpa(false)})"                              if rnd < 31
     return "en ovetande beväpnad oskyldig person: #{@scenario.roll(@scenario.upptackt.persontyp)}" if rnd < 32
     return "en ovetande beväpnad skurk: #{@scenario.skurk.slumpa.name}"                     if rnd < 33
@@ -56,7 +56,7 @@ class Falla < Tabell
     return "en förklädd varelse av rasen #{@scenario.random_ras(nil, false).name}"                           if rnd < 64
     return "sövande #{@scenario.musik.slumpa}"                                              if rnd < 66
     return "fallande #{@scenario.djur.slumpa(false)}"                                       if rnd < 67
-    return 'en giftig växt'                                                                 if rnd < 68
+    return Tabell.en(@scenario.vaxt.med_egenskap('giftig'))                               if rnd < 68
     return 'saboterade glasögon'                                                            if rnd < 69
     return 'värme'                                                                          if rnd < 71
     return 'kyla'                                                                           if rnd < 73
@@ -85,6 +85,7 @@ class Falla < Tabell
     return "skållhet vätska (#{@scenario.rymdraket.material_floating})"                     if rnd < 97
     return 'en mördarmeteor'                                                                if rnd < 98
     return 'hypnotiserande televisionsapparater'                                            if rnd < 99
+    return 'en förklädd mördarrobot'                                                        if rnd < 100
     return "livsfarliga dolda strålar (#{@scenario.stralar.slumpa}) från #{@scenario.sak.slumpa(false)}"
   end
   

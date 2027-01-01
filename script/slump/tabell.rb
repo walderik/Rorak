@@ -17,7 +17,8 @@ class Tabell
   end
   
   # Ord som heter 'ett', resten heter 'en'. Det är slutet på ordet som räknas
-  ETT_ORD = /(barn|djur|medium|spöke|troll|skelett|monster|rev|slem|kryp|verktyg|protektorat|skogsrå|(\A|[ -])bi)\z/i
+  ETT_ORD = /(barn|djur|medium|spöke|troll|skelett|monster|rev|slem|kryp|träd|verktyg|protektorat|skogsrå|(\A|[ -])bi)\z/i
+  
   OREGELBUNDNA_ADJEKTIV = {'liten' => 'litet', 'vit' => 'vitt', 'blå' => 'blått', 'god' => 'gott', 'röd' => 'rött', 'spröd' => 'sprött',
                            'gammal' => 'gammalt', 'försvunnen och dödförklarad' => 'försvunnet och dödförklarat'}
   
@@ -70,6 +71,44 @@ class Tabell
     text = text.gsub(/ (är|i|vid|mot|på|av|från|och|rasen|hos) (En|Ett|Människor|Robotar|Maskiner|Magiker|Övernaturliga|Rymdmonsterrasen|Rymdskurken|Rymdskurkarna|Förklädda) /){|ord| ord.downcase}
     text = text.strip.sub(/\A./){|c| c.upcase}
     return text =~ /[.!?]\z/ ? text : text + '.'
+  end
+  
+  # Fyller i luckorna i en enda text genom att slå på rätt tabeller, till exempel 'Lyfta %{djur}'.
+  # Slår bara på de tabeller som texten behöver
+  def fyll(text)
+    return text.gsub(/%\{(\w+)\}/){ self.detalj($1.to_sym) }
+  end
+  
+  # Slå på den tabell som hör till luckan
+  def detalj(lucka)
+    case lucka
+    when :daggdjur     then return @scenario.djur.mamalian(false)
+    when :djur         then return Tabell.en(@scenario.djur.slumpa)
+    when :flera_djur   then return @scenario.djur.slumpa(false)
+    when :fiskar       then return @scenario.djur.fisk(false)
+    when :gud          then return @scenario.overnaturligt.gudanamn
+    when :idrott       then return @scenario.idrott.slumpa(false)
+    when :insekter     then return @scenario.djur.insekt(false)
+    when :kansla       then return @scenario.annan_handelse.kanslor
+    when :kroppsdel    then return @scenario.mutation.kroppsdel
+    when :land         then return @scenario.plats.land
+    when :magi         then return @scenario.magi.slumpa(true)
+    when :material     then return @scenario.rymdraket.material_hard
+    when :mobel        then return @scenario.sak.mobel(false)
+    when :monster      then return Tabell.en(@scenario.overnaturligt.monstertyp.sub(/ \(.*/m, ''))
+    when :musik        then return @scenario.musik.slumpa
+    when :mytisk_plats then return @scenario.plats.mytisk_plats
+    when :nagon        then return Tabell.en(@scenario.upptackt.persontyp)
+    when :psi          then return "'#{@scenario.psi.slumpa}'"
+    when :robot        then return Person::ROBOTAR.sample
+    when :sak          then return @scenario.sak.verktyg(false)
+    when :soldater     then return @scenario.soldater.slumpa
+    when :stralar      then return @scenario.stralar.slumpa
+    when :tid          then return @scenario.annan_handelse.tidshopp
+    when :urtidsdjur   then return @scenario.djur.urtidsdjur(false)
+    when :vatska       then return @scenario.rymdraket.material_floating
+    when :vaxter       then return @scenario.vaxt.slumpa(false)
+    end
   end
   
   def to_s

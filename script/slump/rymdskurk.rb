@@ -15,7 +15,7 @@ class Rymdskurk < Tabell
     return {:yrke => 'gangster'}                                                            if rnd < 28
     return {:yrke => 'svart magimästare', :ar_magiker => true, :skp_bonus => 20}            if rnd < 36
     return {:yrke => 'ond omänniska'}                                                       if rnd < 42
-    return {:yrke => 'ond växt'}                                                            if rnd < 47
+    return {:yrke => "ond växt (#{@scenario.vaxt.slumpa})"}                                if rnd < 47
     return {:yrke => "ond insekt (#{@scenario.djur.insekt(true)})"}                         if rnd < 55
     return @scenario.skurk.skurktyp.tap{|typ| typ[:yrke] += ' som kommit upp sig'}          if rnd < 63
     return {:yrke => "ond gud (#{@scenario.overnaturligt.gudanamn})", :skp_bonus => 40}     if rnd < 71

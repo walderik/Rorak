@@ -5,6 +5,7 @@ class Idrott < Tabell
               'shopping','bågskytte','cykling','tennis','volleyboll','beachvolleyboll','basket','golf','badminton','surfing','meditation','tyngdlyftning','kurragömma','boxning',
               'gång','långlopp','styrkelöpning','stadsplanering','kanot','judo','karate','konstsim','femkamp','rodd','höjdhopping','kulstötning','dragkamp','rodel','spjutkastning',
               'löpning']
+  
   BOLLSPORTER = ['amerikansk fotboll','spaceball','australiensisk fotboll','rugby','polo','korpboll','planetboll','gatufotboll','cykelboll','kraftfotboll','medicinboll','byfotboll',
                  'anarkistboll','pärl','fotboll','fotboll','spökboll','hinderfotboll','femmannafotboll','raketboll','inomhusfotboll','strandfotboll','mongolisk fotboll']
   

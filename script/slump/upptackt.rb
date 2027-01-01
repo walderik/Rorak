@@ -1,5 +1,8 @@
 # Tabell 5 - Upptäckter, med forskarna och personerna som gör dem
 class Upptackt < Tabell
+  # Vanliga yrken som annars bara finns i längre varianter i tabell 5.2, till exempel 'ensam skogshuggare'
+  ENKLA_YRKEN = %w(skomakare fiskare kontorist assistent ekonom skogshuggare matros flygvärdinna guvernant försäljare möbelsnickare sångare stråltekniker)
+  
   # Tabell 5 - Upptäckter
   def slumpa
     return [self.mening(self.text), self.mening("Platsen är #{@scenario.plats.slumpa}"), self.mening("Omgivningens reaktion är #{self.reaktion}")]
@@ -150,7 +153,7 @@ class Upptackt < Tabell
   
   # Tabell 5.2 - Person. Bara typen av person, använd ny_persontyp för en hel person
   def persontyp
-    rnd = rand(100)
+    rnd = rand(112) # Boken har 100 rader, resten är nya
     return 'litet barn'                                                                   if rnd < 3
     return "djur (#{@scenario.djur.slumpa(true)})"                                        if rnd < 4
     return 'hemmafru'                                                                     if rnd < 7
@@ -231,7 +234,9 @@ class Upptackt < Tabell
     return 'lärare'                                                                       if rnd < 94
     return "guvernant från #{@scenario.plats.land}"                                       if rnd < 95
     return Person::ROBOTAR.sample + 'robot'                                               if rnd < 97
-    return 'förklädd android'
+    return 'förklädd android'                                                             if rnd < 100
+    return ENKLA_YRKEN.sample                                                             if rnd < 108
+    return self.vetenskapsman
   end
   
   # Skapar en person från tabell 5.2

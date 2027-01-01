@@ -5,14 +5,20 @@ class Rymdraket < Tabell
                     'galla','te','kaffe','metanol','flytande entropi','raketbränsle','rengöringsmedel','såpa','träsprit']
   
   OVANLIGA_MATERIAL = ['antimateria','papper','mörk materia','kondenserad eter','flogiston','transuran','de vises sten','antigravitationskristall','minneskristaller','manakristaller']
+  
   FINA_MATERIAL = ['nysilver','stål','amalgam','krom','mässing','sterlingsilver','bärnsten']
+  
   ORGANISKA_MATERIAL = ['organiska utsöndringar','muskler','tvål','läder','velour','bakelit','gjutjärn','ben']
+  
   HARDA_MATERIAL = ['sten','marmor','gråsten','sandsten','glas','trä','plåt','plast','bly','platina','koppar','keramiskt material','kisel','zink','rubin','grafit','safir',
                     'tungsten','diamant','kristall','arsenik','guld','silver','brons','fosfor','pigment','uran','plutonium','pyrit','aluminium','kol',
                     'nylon','tellurium','bly','elektrum','guld','osmium','iridium','flinta']
+  
   MATERIALEGENSKAPER = %w{komprimerad svampartad frätande kylande röd grön glänsande svart purpurfärgad glödande radioaktiv självlysande oljig kristallin levande spröd}
+  
   MATERIAL_ETT    = /(silver|stål|krom|läder|papper|järn|glas|trä|bly|guld|uran|ium|kol|material|nylon|elektrum|amalgam|flogiston|slem|gelatin|vatten|blod|brom|jod|te|kaffe|bränsle|medel|glycerin|klor)\z/
   MATERIAL_FLERA  = /(muskler|utsöndringar|kristaller|ben)\z/
+  
   VATSKEEGENSKAPER = ['kall','kokande','frätande','illaluktande','giftig','självlysande','oljig','attackerande']
   
   # Hela raketen som en fras som går att använda mitt i en mening

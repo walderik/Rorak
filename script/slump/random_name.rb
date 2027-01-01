@@ -68,7 +68,9 @@ class RandomName
               Werner Wernfried William Wojciech Woldemar Wolf Yngve Yoab Yusuf Yuvaan Zane Zanebono Zanipolo Zayn Zohan Zoran Åke Öjvind Örjan Östen)
   
   KVINNLIGA_TITLAR = %w(Dr. Doktor Ms Miss Dame Fru Grevinna Prof. Professor Major Kapten General Minister Captain Doctor Protector Drottning Kejsarinna Ordförande Sekreterare Prinsessan Furstinnan)
+  
   MANLIGA_TITLAR = %w(Dr. Doktor Mr Sir Herr Greve Prof. Professor Major Kapten General Minister Captain Doctor Protector Kung Kejsar Ordförande Sekreterar Prins Furst)
+  
   EFTERNAMN = %w(Aallosvaara Abakumov Abbott Abdulov Abercrombie Abramov Abromo Accomoando Acheson Achille Achté Achterberg Ackermann Ackroyd Adair Adams Adamson Addison Adelmann Adenauer
                  Agafonov Agapov Agosto Agresti Ahrens Ahvenuslampi Ainsley Ainsworth Aitken Akari Alabaster Alangonmäki Albertelli Albertini Albino Albrecht Alcott Aldridge Alekseev
                  Alessandrini Alessandro Alexander Alexeyev Alfonso Allan Allen Alling Alling Allison Altmann Alu Ambjörnsson Amorosi Amsel Andersén Anderson Andersson Andersson Andreev
@@ -158,8 +160,10 @@ class RandomName
                  Wren Wright Wróblewski Wunderlich Wyatt Wycliffe Würzburg Yardley Yates Überblücker Yeats York Younghusband Zaphir Zelenskyj Zeppelin Ziegler Zimmer Zimmerman Zimmermann
                  Zuckerberg Zuckermann Zweig Zwingli Åberg Ågren Åker Åkerbacka Åkerbacke Åkerberg Åkerek Åkerfält Åkerguld Åkergård Åkerkvist Åkerman Åkerquist Åkersjö Åkerskog Åkersköld
                  Åkerstam Åkerström Åkervarg Ånglok Ångstrom Åström Änglamark Ängstrand Öbacka Öberg Öfält Ögård Öholm Ökvist Ölmunger Öman Öquist Östam Österström Öström)
+  
   PLANETPREFIX = %w(Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Karysppa Lambda Mu Nu Xi Omicron Pi Rho Sigma Tau Ypsilon Phi Chi Psi Omega Ultima Förenade Old Nya New Lilla Stora Major
                     Närmre Prime Primordial Popular Galactus Central Minor Bortre Gamla Old Gröna Lugna Vackra Cleansed Ryska Major Stängda Fina Andra)
+  
   PLANETNAMN = %w(Proxima Alpha Beta Omega Pi Zetz Phi Dolgor Dark Trie Klitschko Bortre Tellus Mars Furry Minor Zeta Seminol Rapid Frigida Aqua Central Venusia Kryo Isolerade Nosferatu Bitter
                   Alepha Moria Big Lilla Alfa Sinister Förenade Modulo Caret Prime Tensor Nord Syd Samlade Giganto Venuso Lleron Chappero Uima Gnupke Torra Aether Alastor Apollo Ares
                   Atlas Caerus Castor Chaos Charon Karon Kronos Crion Deimos Dionysus Erebus Eros Ero Hades Heracles Herkules Hermes Hesperus Hypnos Kratos Morpheus Moros Nereus Not Notus
@@ -179,26 +183,42 @@ class RandomName
                   Hippokamp Hippos Hippolyte Horkos Hosia Hyander Hydra Hygieja Hyllos Hyperion Hypnos Iapetus Daktyl Idomeneus Ikaros Inakos Oile Io Lokaste Iris Irun Ithaka Ixion Saab
                   IBM Polis Abba Eneri Russia Danske Intel Enigma Smoldering Utopian Utopiska Rykande Dusk Kaos Kronans Perfekta Perfected Prime Electric Förvisade Banished Gårdagens Yester
                   Deimon Demon Morgondagens Savage Infernal Supreme Enlightened Upplysta Bitter Brända Burned Wicked Cursed Förbannade Järn Iron Sopa Ping)
+  
   KONSONANTER = %w( b c d f g h j k l m n p qu r s t v w x z ch cr fr nd ng nk nt ph pr rd sh sl sp st th tr xi ar dr)
+  
   VOKALER = %w( a e i o u y ai ie ü ei ae)
+  
   STADSPREFIX = %w(Nya Gamla Västra Östra Norra Södra Övre Bortre Lilla Centrala)
+  
   STADER = %w(Oslo Göteborg Stockholm York London Åmål Perstorp Malmö Köpenhamn Berlin Moskva Paris Lyon Johanesburg Umeå Jönköping Bern Falköping Manilla Nanjing Tehran Monterrey Shenzhen Tokyo
               Kyoto Lahore Makao Dubai Tunis Dallas Lagos Sidney Ankara Baku Jaipur Dhaka Houston Singapore Jeddah Mecka Karachi Being Kyiv Skillingaryd Vladivostok Nairobi Bratislava Paris Oslo
               Malmö Rabat Macao Madrid Barcelona Lille Bryssel Antwerpen Minsk Borlänge Amsterdam Aten Baku Belgrad Budapest Bukarest Dublin Helsingfors Lissabon Ljubljana Nicosia Prag Reykjavik
               Riga Rom Sofia Tallin Tbilisi Tirana Vaduz Valletta Warszawa Wien Uddevalla Teheran Miami Edinburgh Bergen Turin Shanghai Alger Amman Amsterdam Haag Bagdad Linköping Bangkok Beirut
               Bogotá Brasília Canberra Caracas Dakar Damaskus Djibouti Freetown Hanoi Havanna Jerusalem Kabul Kairo Katmandu Manila Nairobi Nuuk Peking Port-au-Prince Rabat Taipei Washington
               Wellington Zagreb Kapetown Milano)
+  
   STADER_MED_FLERA_ORD = ['New York','Los Angeles','Hong Kong','San Diego','Mexiko City','Sankt Petersburg','Andorra la Vella','Monte Carlo','Abu Dhabi','Buenos Aires','Kuala Lumpur']
+  
   BLOBB_KONSONANTER = %w( b d l bl gl g m n ng mn)
+  
   BLOBB_VOKALER = %w( oo ao o u oe a aa )
+  
   KLICK_KONSONANTER = %w( kl tl t k pl rk kr q r x xi c z )
+  
   KLICK_VOKALER = %w( u y e ie ei i)
+  
   BLOGG_KONSONANTER = %w( blog lo dl g gl l ng bl blob b)
+  
   BLOGG_VOKALER = %w( oo o u oe a å ö )
+  
   PIP_KONSONANTER = %w( peki pike p k kp pk ps ks)
+  
   PIP_VOKALER = %w( ee ii e i ie ie )
+  
   BEM_KONSONANTER = %w( b c d f g h j k l m n p qu r s t v w x z ch kr fr nd ng nk nt ph pr rd sh sl sp st th tr xi ar dr sch ch sj)
+  
   LATINSKA_ANDELSER = ['ina','us','inus','ius','alis','alius','ax','axus','us','iens','iens','us']
+  
   BEMPREFIX = %w(Mega Nya Äldre Stora Black Red Mindre Homo Större Kloka Vice Första Ursprungliga Närmre Bortre Äldre Yngre Sista Lupus Catus Felis Camelus Castor)
 
   def initialize

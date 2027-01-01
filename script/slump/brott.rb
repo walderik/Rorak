@@ -20,7 +20,7 @@ class Brott < Tabell
     return 'stöld av uran', true                                                           if rnd < 3
     return "någon försöker förinta #{self.annat_mal}", true                                if rnd < 6
     return "stöld av #{@scenario.sak.slumpa(false)}", true                                 if rnd < 8
-    return 'någon bygger dödsstrålevapen', true                                            if rnd < 10
+    return "någon bygger vapen som skjuter #{@scenario.stralar.slumpa}", true                              if rnd < 10
     return 'en massmördare är lös', true                                                   if rnd < 13
     return 'intellekttjuvar tar över folks hjärnor', true                                  if rnd < 15
     return 'tankekontroll', true                                                           if rnd < 17

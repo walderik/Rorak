@@ -5,51 +5,77 @@ class Bem
   
   ANIMAL_INTELLIGENS = %w(intelligenta människolika civilisationsskapande superintelligenta telepatiska kloka begåvade logiska aggressiva djuriska boklärda visa humana smarta 
                           empatiska lättirriterade visa grälsjuka gatusmarta instinktiva)
+  
   HORRORS = ['fasansfulla','hemska','iskalla','fruktansvärda','skrämmande','skräckingjagande','skoningslösa','osårbara','ostoppbara','obevekliga','outtröttliga','kusliga']
   
   ALIENS_COLORS = %w(gröna gröna blå grå grå rosa röda blodröda halvgenomskinliga guldfärgade silverfärgade skinande vibrerande regnbågsfärgade)
   
   BESKRIVNINGAR = ['BEM','Bug Eyed Monsters','Aliens','Rymdvarelser','Utomjordingar','Utomjordingar','Varelser från yttre rymden','Humanoider','Humanoid-liknande']
+  
   STORA_PREFIX = %w(Diplicus Giganticus Härskar Mega Superior Super Kejsar Döds Mörker Dark Biggus Riesenisk Regeln Vorgesetzter Dödsmörker Imperator Todesfinsternis Tod Dunkelheit
                     Ténèbres Swartze Règles Mort Grand Gros)
+  
   MASKINSTORLEKAR = ['','','','','','supergigantiska ','gigantiska ','stora ','små ','mikroskopiska ']
+  
   MASKINER = ['%{robot}robotar','maskiner','mördarmaskiner','utrotningsmaskiner','dödsautomater','elektronhjärnor','bärsärkarmaskiner','avrättningsmaskiner']
-  MASKINSTRALAR = ['jordbävnings','döds','värme','kyl','pest','maser','X-','lasso','livsenergi','radioaktivitets','svaghets','förvirrings','galenskaps','förstorings','förminsknings',
-                   'laser','explosions','aggressivitetsskapande ']
+  
   MOLNSTORLEKAR = ['','','supergigantiska ','gigantiska ','stora ','små ','galaxomspännande ']
+  
   SKOGSPREFIX = %w(Sjumila Mörka Djupa Dark Gröna Grönare Schumila Grün Vert Greener Healthy Bladdernut Wretched Stormiga Stormy Whimsical Impulsiva Skräckens Horror Fuktiga Moist)
+  
   SKOGSNAMN = %w(Woodland Wood Skog Djungel Thicket Timberland Wilds Timmermark Vildmark Mark Grove Woods Libres Royale Wald Brume Brillante Dschungel Wildnis stürmisch Manjana)
+  
   PLANETTACKARE = ['växtlighet','skog','tänkande jordlager','mossa','lavar','mycel','nätverk av kanaler','nätverk av skogsdungar','korallrev','slem','regnskog']
+  
   HUMANOIDSTORLEKAR = %w(små små stora långa smala tunga pyttesmå tjocka)
+  
   HUMANOIDNAMN = %w(blippblipp kling blipp bip bing blong blopp glipp poing ping bling poing biong pling plirr blirr bzzt zapp papp plopp plipp blipp)
+  
   SLEMEGENSKAPER = ['hotfulla','kramande','telepatiska','aggressiva','%{farg}','kletiga','kriminella','gängbildande','svärmande','hyperintelligenta','missbrukande','svällande','slippriga']
+  
   SLEMDJUR = %w(amöbor amöbor iglar sniglar urslem slemsvampar sjögurkor blobbar globbar)
+  
   SLEMNAMN = ['blob','glob','blub','glub','blobobob','globobob','glolobob','puff','bluff','flupp','pluff','gloff','lobb','blobb','glubbibubb']
+  
   SNALLA_EGENSKAPER = ['snälla','välmenande','fantastiska','normbrytande','omtänksamma','frestande','givmilda','omtänksamma','hjälpsamma','roliga','spexiga','flitiga och produktiva']
+  
   FABRIKSEGENSKAPER = ['',' med raketer',' som flyter',' som drivs av kol',' som slukar uran',' som bara vill väl',' som drivs av %{vatska}']
+  
   ENERGIER = %w(energi energi ljus ljusfälts elektricitet magnetism radioaktivitets röntgen värme köld elektromagnetism gravitations känsloenergi)
-  VAXTER = ['träd','växter','svampar','blommor','köttätande växter','lianer','orkideer','ekar','gigantiska träd','giftig murgröna']
+  
   KOLLEKTIVPREFIX = %w(Kollektivet kollektiva Gemensamma Assimilationen Konfederationen Gemenskapen Gruppen Mängden Alla Stora Bara Förenade United Join Annex Consort
                        Harmoniska Harmony Allierade Fredliga Kombinerade Vereinigt Zusammen Uni Unionen Unis Enkla Basic Pacifique Friedlich)
+  
   ASSIMILERADE = ['Helt','De flesta individer är','Alla produktiva individer är','Fullständigt','Några är','Alla kvinnor är','Alla män är','Alla vetenskapsmän är','Alla barn är',
                   'Alla militärer är','Alla forskare är']
+  
   INTELLIGENSGRADER = ['mycket ','ganska ','väldigt ','otroligt ','lite ','','','','','','','']
+  
   TALSATT = ['','','','','','','','','fnittrande ','pipigt ','mullrande ','snabbt ','långsamt ','skorrande ','stelt ','surrande ','hest ','viskande ','skrikande ','tutande ']
+  
   KOMMUNIKATIONSSATT = ['lukter','ljussignaler','gester','hopprörelser','antydningar','feromoner','skrivtecken','dryckesritualer','mutationer','beröringar','kroppsrörelser','gåvor','elektriska stötar',
                         'danssteg','beröringar','matematiska uttryck','logiska konstruktioner','ansiktsuttryck','egna teckenspråk','radiovågor','radioaktiva signaler','lerkast','strider',
                         'doftmarkeringar','dikter','ristade symboler','färgskiftningar','visslingar']
+  
   LIKNANDE_VARELSER = ['dimensionsskiftare','elektricitetsvarelser','skapare','kollektiv intelligens','rymdhålsantikroppar','kattliknande varelser','drakliknande varelser',
                        'grodliknande varelser','hundliknande varelser','människolika','växtvarelser','musselliknande, ev med ben','nästan humanoida','dinosaurievarelser',
                        'balongliknande varelser']
+  
   UTSONDRINGSSATT = %w(Dreglar Slemmar Spottar Utsöndrar Svettas Gråter Dricker Kräks)
+  
   GENIOMRADEN = ['politik','%{musik}','handel','logistik','retorik','kurragömma','sprängämnen','terror','vapen']
-  FODA = ['rost','radioaktivitet','insekter','växter','kött','olja','arsenik','%{material}', 'böcker','kläder','rått kött','allt möjligt','levande föda',
-          'gräs','maskar','ostron','saker med stark lukt','gammalt kött','solstrålar','fett','%{vatska}','ost','ljud','skräck']
-  PARASITPLATSER = ['%{djur}','träd','människor','andra av sin sort','%{djur2}','stora havsdjur','stora däggdjur',
+  
+  FODA = ['rost','radioaktivitet','%{insekter}','%{vaxter}','kött','olja','arsenik','%{material}', 'böcker','kläder','rått kött','allt möjligt','levande föda',
+          'gräs','%{flera_djur}','ostron','saker med stark lukt','gammalt kött','solstrålar','fett','%{vatska}','ost','ljud','skräck']
+  
+  PARASITPLATSER = ['%{flera_djur}','%{vaxter}','människor','andra av sin sort','%{insekter}','stora %{fiskar}','stora %{daggdjur}',
                     'rymdhål','vattenvarelser','natten','drömmar']
+  
   STRESSREAKTIONER = ['Svimmar','Flyr','Kräks','Anfaller vilt','Skriker','Gömmer sig','Anfaller blint','Springer iväg']
+  
   GILLAR_OCH_OGILLAR = ['mörker','skönhet','järnvägar','rymden','barn','skog','stress','att gräva','jakt','strid','äventyr','pengar','fred','%{djur}','%{material}',
                         '%{idrott}','%{land}','att planera','att stå i kö','rättvisa','att bada bastu']
+  
   EGENSKAPER = ['Metallvarelser','Tentakelförsedda','Vårtiga','Bubblande','Vingförsedda','Huvudlösa','Ormboliknande','Platta','Gröna','%{farg}','Rakbladsförsedda',
                 'Många tänder','Klor','Håriga','Pratglada','Ulliga','Ögon på skaft','Hovar','Smala lemmar','Skelettansikten','Skrynkliga','Prickiga','Syrautsöndrande',
                 'Gummiliknande','Vitmenade','Illaluktande','Gillar handel','Gillar gömma saker för bättre tider','Pung på magen','Gasuppbyggda','Hundratals ben',
@@ -70,13 +96,18 @@ class Bem
                 'Behöver ingen sömn','Tål nästan alla gifter','Asätare','Jagar med fällor','Krigiska','Har svårt att lita på andra','Uppfinningsrika','Har stora ögon',
                 'Har simhud mellan fingrar och tår','Har stora, slaka öron','Öronen är spetsiga','Består mest av fett','Dör om deras partner dör','Kapitalister','Vallar skog',
                 'Speciellt minne: Oviktigt glöms direkt och viktigt glöms aldrig','Snåla','Generösa']
+  
   FORTPLANTNINGSSATT = ['','','','','','','','','','Äggläggande, ','Äggläggande, ','Befruktar andras ägg, ','Med sporer, ','Med pollen, ']
+  
   FORE_DODEN = ['','','','','','','','','Skriker sorgset och ', 'Springer runt brinnande och ','Dör långsamt och sedan ','Gör en kraftfull attack mot närmaste fiende och ',
                 'Utsöndrar mängder av %{vatska} och sedan ','Skickar ut ett varningsrop och ']
+  
   NO_SKILLS = ['Bränna','Dela sig','Pansar','Explodera','Flyga','Radiovågor','Regenerera','Rymdtidsvävshoppa','Krossa','Röntgensyn','Kärnreaktion','Svälla','Tända eld',
                'Krympa','Mala','Titta långt','Titta nära','Målsöka','Värme','Kyla','Osynlighet','Äta fiender','Slemma','Bli vätska','Ostoppbar','Telepati','Studsa',
                'Ignorera gravitationen','Skjuta projektiler']
+  
   CHANS_ROBOT_OFARDIGHET = 25 # Procents chans att en slumpad ofärdighet är en som robotar eller androider brukar ha
+  
   OVANLIGA_NO_SKILLS = ['Osårbar','Ge energi','Regenerera','Gudsemulering (%{gud})','Räkna svåra tal','Mångdimensionalogi','Visa rörliga bilder','Katalysera','Förtunna sig',
                         'Månggenerationsminne','Spå framtiden','Klona sig','Bygga kopior av sig själv','Skapa liv','Byta kropp med %{djur}']
   
@@ -176,8 +207,7 @@ class Bem
       @no_skills << 'Osårbar'                if rand(100) < 50
       @no_skills << 'Målsöka'                if rand(100) < 40
       @no_skills << 'Pansar'                 if rand(100) < 40
-      ray = MASKINSTRALAR.sample
-      @no_skills << "Skjuta #{ray}strålar"
+      @no_skills << "Skjuta #{@scenario.stralar.slumpa}"
       return "#{size}#{horror_how} #{what} som önskar utplåna allt levande".capitalize, name_suggestions
     elsif rnd < 5
       size = MOLNSTORLEKAR.sample
@@ -299,7 +329,7 @@ class Bem
       @no_skills << @scenario.magi.slumpa(true)  if rand(100) < 70
       return "Övernaturliga varelser (#{monster.typ_text}) som färdats #{riktning} tiden från en tid på #{@scenario.plats.niva}"
     elsif rnd < 33
-      thing = VAXTER.sample
+      thing = @scenario.vaxt.slumpa(false)
       @int = self.intelligens(animal_how)
       @kommunikation = self.get_kommunikation if rand(100) < 20
       self.set_estetik
@@ -521,7 +551,7 @@ class Bem
     end
     if rand(max) < 1
       mat   = @scenario.stralar.slumpa if rand(100) < 5
-      mat ||= Tabell.fyll(FODA, :material => @scenario.rymdraket.material_hard, :vatska => @scenario.rymdraket.material_floating).sample 
+      mat ||= @scenario.fyll_luckor(FODA.sample) 
       return ['Äter ','Äter ','Lever på ','Älskar att äta ','Blir illamående av ','Frossar på '].sample + mat
     end
     if rand(max) < 1 && self.attributes.none?{ |attr| attr.include?('parasit')}
@@ -530,7 +560,7 @@ class Bem
         ras.attributes  << "Har #{self.name} som parasiter"
         return "Är parasiter till (lever av) #{ras.name}"
       else
-        return 'Lever som parasit på ' + Tabell.fyll(PARASITPLATSER, :djur => @scenario.djur.slumpa(false), :djur2 => @scenario.djur.slumpa(false)).sample
+        return 'Lever som parasit på ' + @scenario.fyll_luckor(PARASITPLATSER.sample)
       end
     end
     return STRESSREAKTIONER.sample + ' vid stress eller fara' if rand(max) < 1

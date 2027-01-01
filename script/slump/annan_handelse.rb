@@ -22,7 +22,7 @@ class AnnanHandelse < Tabell
   
   # Tabell 10 - Annan händelse. Bara själva händelsen
   def text
-    rnd = rand(100)
+    rnd = rand(101)
     return "en revolt mot en #{@scenario.offer.ledare}"                              if rnd < 1
     return "ett ingripande av en gudomlighet (#{@scenario.overnaturligt.gudanamn})"  if rnd < 2
     return "en middag hos #{@scenario.roll(@scenario.upptackt.persontyp)}"           if rnd < 3
@@ -76,7 +76,7 @@ class AnnanHandelse < Tabell
     end
     return 'gruppen förflyttas till en värld som är som en tecknad film'               if rnd < 56
     return 'världens alla hundar kommer fram och vill ha mat av gruppen'               if rnd < 57
-    return 'gruppen blir hjärnzappad av en deppstråle'                                 if rnd < 58
+    return "gruppen blir hjärnzappad av #{@scenario.stralar.slumpa}"                   if rnd < 58
     return 'Lilith och Babylons sköka bildar ett kvinnosaksförbund som utnämner gruppen till favorithatobjekt' if rnd < 59
     return 'en ekonomisk depression'                                                   if rnd < 60
     return 'gruppen hamnar på adresslistan för en massa skräpig reklam'                if rnd < 61
@@ -102,10 +102,11 @@ class AnnanHandelse < Tabell
     return 'gruppen dras in i det långa sökandet efter den hemliga platsen Agharta' if rnd < 75
     return 'en gud ger gruppen den hemska uppgiften att räkna alla stenar i Wales'  if rnd < 76
     return 'gruppen krymper'                                                        if rnd < 77
-    return "gruppen upptäcker att hemska saker händer omkring dem, som ingen annan ser: #{@scenario.handelse_text(@scenario.scenarioide)}" if rnd < 83
-    return 'hjärnorna hos gruppen börjar mögla, så att alla förlorar en Färdighetspoäng varje halvtimme' if rnd < 84
-    return 'gruppen får ett dåligt rykte'                                           if rnd < 85
-    return "den gamla skurken #{@scenario.skurk.slumpa.name} kommer tillbaka till livet och vill hämnas på hjältarna" if rnd < 91
+    return "gruppen blir hjärnzappad av en deppstråle"                              if rnd < 78
+    return "gruppen upptäcker att hemska saker händer omkring dem, som ingen annan ser: #{@scenario.handelse_text(@scenario.scenarioide)}" if rnd < 84
+    return 'hjärnorna hos gruppen börjar mögla, så att alla förlorar en Färdighetspoäng varje halvtimme' if rnd < 85
+    return 'gruppen får ett dåligt rykte'                                           if rnd < 86
+    return "den gamla skurken #{@scenario.skurk.slumpa.name} kommer tillbaka till livet och vill hämnas på hjältarna" if rnd < 92
     return "gruppen hittar livets mening (#{self.livets_mening}) och beger sig mot #{@scenario.plats.land_el_planet}. Drivkraften är #{self.situation}"
   end
   

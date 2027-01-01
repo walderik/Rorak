@@ -22,12 +22,14 @@ class Vittne < Tabell
                      'såg en rymdraket som %{raketattribut}','hörde en rymdraket som drevs med %{framdrivning}','såg en grupp %{soldater} stå på vakt','såg kidnapparna komma ridande på %{djur}',
                      'såg att kidnapparna hade utrustning på %{niva}','hörde kidnapparna prata om ett gömställe %{plats}','såg en bur av %{material}','hörde kidnapparna nynna på %{musik}',
                      'såg kidnapparna använda %{magi}']
+  
   SAG_BROTT = ['såg någon springa från platsen','hörde glas som krossades','såg en främling gömma %{sak}','hittade en handske av %{material}','fick %{sak} i huvudet när den skyldige flydde',
                'såg en rymdraket som väntade med motorn igång','såg någon klättra ut genom ett fönster','hörde två röster gräla om hur bytet skulle delas','kände en stark lukt av %{vatska}',
                'såg fotspår som plötsligt tog slut','blev ombedd att hålla vakt utan att förstå varför','hittade en slarvigt ritad plan över alltihop',
                'såg en rymdraket som %{raketattribut}','såg en grupp %{soldater} titta åt ett annat håll','såg någon fly på %{djur}','hittade ett verktyg på %{niva}: %{sak}',
                'hörde någon prata om ett gömställe %{plats}','såg någon använda %{magi}','såg att den skyldige kunde %{mutation}','hörde någon be till %{gud}',
                'såg ett kraftigt sken av %{stralar}']
+  
   SAG_OVERNATURLIGT = ['kände hur luften plötsligt blev iskall','såg alla klockor gå baklänges','hörde en röst som talade baklänges','såg skuggor röra sig åt fel håll',
                        'hörde %{musik} från ingenstans','kände lukten av svavel och %{vatska}','såg %{sak} sväva förbi','såg sin döda farmor vinka','tappade minnet i exakt elva minuter',
                        'såg en figur i svart kåpa rita symboler på marken','fick en vision av %{mytisk_plats}','blev tilltalad av %{djur} som visste allt om saken',
@@ -35,6 +37,7 @@ class Vittne < Tabell
                        'såg %{monster} titta in genom fönstret','hörde någon mässa till %{gud}','såg tusentals %{insekter} bilda ett pentagram','såg %{himlakropp} blinka tre gånger',
                        'såg en grupp genomskinliga %{soldater} marschera förbi','såg %{mobel} röra sig av sig själv','såg allt av %{material} börja glöda',
                        'hamnade under några sekunder i %{tid}','fylldes plötsligt av %{kansla}','fick plötsligt PSI-kraften %{psi}','såg någon tappa kontrollen över %{magi}']
+  
   # Ledtrådar som pekar ut skurken. Används bara när det finns en skurk bakom händelsen
   SAG_SKURKEN = ['såg %{skurk} på platsen strax innan','hörde någon ropa namnet %{skurk}','kände igen %{skurk} från en efterlysning','såg skuggan av %{skurktyp}',
                  'såg %{skurktyp} gå därifrån lite för lugnt','har sett %{skurk} smyga omkring där i flera dagar','fick ett visitkort av %{skurk}']
@@ -49,11 +52,13 @@ class Vittne < Tabell
                      'berättar det med rösten full av %{kansla}','vill ha %{sak} i utbyte mot fler detaljer','sjunger alltihop som %{musik}','är övertygad om att %{gud}, ligger bakom',
                      'tror att allt beror på %{stralar}','har redan berättat allt för %{forskare}','jämför hela tiden med hur det var i %{tid}','vill bara prata på en hemlig plats %{plats}',
                      'berättar allt för %{djur} och låter andra lyssna','är rädd för %{soldater} och vill ha beskydd','menar att det bevisar att livets mening är %{mening}']
+  
   DRYCKER = ['te','kaffe','varm mjölk','något starkt','hallonsaft','rymdkonjak','en kopp buljong']
   
   # Något mer om vittnet. Texten 'Hon ...'
   MER_OM_VITTNET = ['är %{relation}','har %{bioniskt}','kan %{mutation}','har PSI-kraften %{psi}','kan %{magi}','påstår också att %{hon} %{pastaende}',
                     'är till vardags bäst i trakten på %{idrott}','bär alltid med sig %{sak}','bor %{plats}','har %{djur} som sällskap','har just köpt en rymdraket som %{raketattribut}']
+  
   CHANS_MER = 40 # Procents chans att det står något mer om vittnet
   
   # Alla vittnesmål till en händelse som en lista med stycken. Listan är tom om ingen såg något

@@ -10,10 +10,13 @@ class Planet
   
   PLANETTYPER = ['utslocknad sol','gasjätte','jätteplanet','vattenplanet','isplanet','ökenplanet','tundraplanet','skogsplanet','djungelplanet','asteroid','planet utan sol',
                  'isjätte','träskplanet']
+  
   ALSKAT_OCH_HATAT = ['potatis','klassisk musik', '%{musik}', '%{djur}','stadsplanering','att tvätta sig','att utbilda sig','höga ljud','pengar','mat','vadslagning',
                       'cyklar','sin släkt','kaffe','te','bilar','krig','vetenskap','androider','stora shower','konflikter','debatter','vulkaner','heta källor','naturen',
                       'sina grannar','litteratur','slapstick','uteliv','växtlighet och grönska','kyla','vin','budgetarbete','%{idrott}','sig själva']
+  
   PLANETKANSLOR = %w{ond ond välmenande hungrig god arg aggressiv gudalik hjälpsam glupsk ensam deprimerad spexig elak bossig manipulativ dominerande lömsk tystlåten mediterande}
+  
   HAR = ['ett viktigt turistmål','ständigt regn','många jordbävningar','låg gravitation','hög gravitation','mycket hett klimat','mycket radioaktivitet',
          'fascinerande värmeväxlingssystem','köttätande propellerplantor','oceaner av attackfärg','mångmiljonpublik','naturliga raketväxter','inga rovdjur',
          'flera solar, så att ljuset skiftar hela tiden och allt blir konstigt','många rovdjur','gigantiska maskar','geleaktig yta','många aktiva vulkaner','fantastiska vyer',
@@ -24,6 +27,7 @@ class Planet
          'en ljus och en mörk sida', 'föränderligt magnetfält','ett väldigt, väldigt starkt magnetfält','kryddor','mycket bördig jord',
          'lera','massor av gegga','tryckande atmosfär','hög temperatur','många myrar eller träsk','moln av myggliknande varelser','rymdpirater','fuktig atmosfär',
          'årstider som är längre än en generation','flygande öar','många underjordiska floder']
+  
   HAR_BEFOLKAD = ['gruvbrytning','kryptiskt alfabet','en planekonomi','för många hus','inte uppfunnit begreppet husnummer','många mammor','stor underjordisk fiskeindustri',
                   'inställsam befolkning','girig befolkning','otroligt rik befolkning','urfattig befolkning','bara slavar','viktiga bibliotek',
                   'en stor skogsindustri','linbanor istället för motorvägar','hårdhänta poliser',
@@ -33,24 +37,33 @@ class Planet
                   'mycket vapentillverkning','en rik smyckesindustri',
                   'skickliga journalister',
                   'rövare','åldrad befolkning','tyranniska banker','viktiga kryddor','myrstacksliknande byggnader']
+  
   HAR_BAST_ELLER_VARST = ['%{bast} glass', '%{bast} vin','%{bast} underhållning','%{bast} bröd','%{bast} mat','%{bast} tempererade bad','%{bast} massage','%{bast} musikproduktion',
                           '%{bast} godis','%{bast} raketbränsle','%{bast} mekaniker','%{bast} militär','%{bast} smaksinne','%{bast} ekologi','%{bast} öl','%{bast} rymdkrigsflotta',
                           '%{bast} litteratur','%{bast} cocktails','%{bast} rymdbaser','%{bast} rymdförsvar','%{bast} toaletter']
+  
   NYANSER = %w(undermålig liberal sträng icke-existerande stenhård kaotisk stark annorlunda komplicerad)
+  
   HAR_MYNDIGHETER = ['%{nyans} alkoholpolitik','%{nyans} tullkontroll','%{nyans} byråkrati','en %{nyans} trafikpolis','%{nyans} utbildning','en %{nyans} regering','%{nyans} moral']
+  
   AR = ['ett turistmål','osynlig','ihålig med ett spännande inre','olandningsbar','självlysande','farligt radioaktiv',
         'kraftigt nedsmutsad','skräpig','kall','en stor illusion','rastplats för rymdnomader',
-        'tillhåll för rymdpirater','gjord av guld','en begravningsplats','dammig']
+        'tillhåll för rymdpirater','gjord av %{material}','en begravningsplats','dammig']
+  
   AR_BEFOLKAD = ['ett handelscentrum','ett bildningscentrum','hemplanet till någon i gruppen','en monarki','ett furstdömme','en teokrati',
                  'gyttjig','täckt av gelatin','med i rymdpingpong (som boll)','överbefolkad','ett fängelse']
+  
   HAR_AR = ['evolutionen racersnabb','många regnbågar','atmosfären narkotisk','raketbränsle nästan omöjligt att få tag i']
+  
   HAR_AR_BEFOLKAD = ['alla kaffeberoende','mutor det normala','man galen i gladiatorspel','alla groteskt snälla (Gulligullplanet)','vapen förbjudna','smuggling viktigt',
                      'befolkningen klädsamt tystlåten','folket vegetarianer','det många personrån','skatten hög på det mesta','teknik mer avancerad än hästdroska förbjuden',
                      'sport viktigt','såpoperor populära','alla beroende av föryngringsdroger','språket omöjligt att förstå','pengar inte viktigt','bidrag viktigaste inkomstkällan',
                      'modet jätteviktigt','många ekologiskt medvetna']
+  
   OVRIGT = ['Energin förvinner från planeten','Planeten ligger lite fel i tiden','Planeten neutraliserar mutationer','Här rostar metall snabbt','Spådomar har en tendens att slå in här',
             'Allt rostar i atmosfären','Här blir drömmar verklighet','Här bränns böcker','Nya uppfinningar är förbjudna',
             'Här saknas gravitationen på vissa platser','Här kryllar det av små sjöar','Här fungerar inte strålar','Här fungerar inte döden längre']
+  
   OVRIGT_BEFOLKAD = ['Skratt är förbjudet','Sorg är förbjudet','Man bor i stora svampar','Här bränns böcker','Befolkningen har en konstig dialekt','Trummor är inne','Här måste man ständigt le','Här bygger man dåliga bostäder',
                      'Bra författare hyllas högst','Litteratur är väldigt viktigt',
                      'Alla förväntas föra dagbok','Det pågår ett viktigt val här','Det är tillåtet att låna pengar från framtida generationer','All planering sker på minst 100 år sikt']
@@ -209,7 +222,7 @@ class Planet
       return "Själva planeten är en #{feelings.sample} intelligens."
     end
     if rnd < 26 && befolkad
-      fobi = Person::FOBITYPER.sample
+      fobi = @scenario.fyll_luckor(Person::FOBITYPER.sample)
       @bem.attributes << 'Har fobi mot ' + fobi if @bem.present?
       return 'De flesta här har fobi mot ' + fobi
     end
@@ -258,7 +271,7 @@ class Planet
       texts.concat har.map{|h| 'Har ' + h}
     end
     # Är 
-    ar = AR.dup
+    ar = Tabell.fyll(AR, :material => @scenario.rymdraket.material_hard)
     if befolkad
       ar.concat AR_BEFOLKAD
     end

@@ -16,43 +16,66 @@ class Plats < Tabell
                    'Monsterön','Dödskalleön','Moreaus ö','Axis mundi (center av Jorden mellan Himlen och Helvetet)','Elysium','Livets källa','Hel','Iram','Area 51']
   
   KANDA_PLANETER = ['hela Jorden','Mars','Venus','Merkurius','Ceres','Jupiter','Uranus','Neptunus','Pluto','Civilisationens centrum','Vulkan','Planet X']
+  
   EN_PREFIX = ['','','','','','','','','','stor ','liten ','gigantisk ','jätteliten ','bortglömd ','hemlig ','förbjuden ','populär ','helig ','enslig ']
+  
   ETT_PREFIX = ['','','','','','','','','','stort ','litet ','gigantiskt ','jättelitet ','bortglömt ','hemligt ','förbjudet ','populärt ','heligt ','ensligt ']
-  PLATSER = ['ett %{ett}multistellärt bolag',"urangruvor",'en %{en}bank','en %{en}ensligt belägen farm','en %{en}enslig mörk skog',
-             'en %{en}restaurang','en %{en}spökstad','en %{en}kongress för advokater','en %{en}kanal','en %{en}kongress för clowner',"nyhetsredaktionerna",
-             'en %{en}skönhetstävling',"skolorna","lärarrummen",'en %{en}rymdkryssare']
-  AGDA_PLATSER = ['ett %{ett}köpcentrum','en %{en}tandläkarmotagning','en %{en}pantbank','en %{en}nöjespark','ett %{ett}mentalsjukhus','en %{en}biograf','en %{en}rymdhamn','en %{en}park',
-                  'ett %{ett}plutoniumlager','ett %{ett}vapenlager','en %{en}herrklubb','ett %{ett}palats','ett %{ett}städföretag','ett %{ett}pensionärshem',
-                  'en %{en}simhall','en %{en}övergiven bondgård','ett %{ett}vadslagningskontor','en %{en}fiskebåt','en %{en}outhyrd semesterstuga','ett %{ett}hem','en %{en}radiostation',
-                  'en %{en}snabbmatsrestaurang','ett %{ett}sjukhus','ett %{ett}kärnkraftsverk','en %{en}rymdakademi','ett %{ett}slott','botten av en %{en}sjö',
-                  'en %{en}cirkus','en %{en}racingbana','en %{en}flygplats','ett %{ett}hotell','ett %{ett}pensionat',
-                  'en %{en}skofabrik','en %{en}robotfabrik (%{robot}robotar)','en %{en}gigantisk fabrik','en %{en}rymdraketfabrik','en %{en}vapenfabrik','ett %{ett}stålverk',
-                  'ett %{ett}storjordbruk','ett %{ett}grottsystem','en %{en}teater','en %{en}bridgeklubb']
-  FLER_PLATSER = ['en %{en}science fiction kongress','en %{en}kloak','ett %{ett}köpcentrum','en %{en}tandläkarmotagning','en %{en}pantbank','en %{en}skattgömma för en rymdpirat',
-                  "huvudstaden",'en %{en}poesitävling','ett %{ett}universitet','ett %{ett}storjordbruk','ett %{ett}grottsystem','en %{en}teater','en %{en}bridgeklubb',
-                  'en %{en}nöjespark','ett %{ett}mentalsjukhus','en %{en}biograf','en %{en}kompisklubb','ett %{ett}pensionärshem','ett %{ett}bröllop','en %{en}begravning','en %{en}rymdhamn',
-                  'en %{en}park','ett %{ett}plutoniumlager','ett %{ett}vapenlager','en %{en}herrklubb','ett %{ett}barnhem','en %{en}plats där androider skapas','ett %{ett}kemilabb',
-                  'en %{en}rymdkadett-skola','en %{en}tunnelbana','en %{en}simhall','en %{en}övergiven bondgård','en %{en}övergiven väg','ett %{ett}vadslagningskontor','en %{en}kocktävling',
-                  'en %{en}fiskebåt','ett %{ett}palats','ett %{ett}städföretag',
-                  'en outhyrd %{en}semesterstuga','en %{en}spioncentral','en %{en}radiostation',
-                  'en %{en}urskog','en %{en}snabbmatsrestaurang','ett %{ett}sjukhus','ett %{ett}kärnkraftsverk','en %{en}jättehemlig anläggning för atombombsprov',
-                  'en %{en}rymdakademi','ett %{ett}slott','botten av en %{en}sjö',
-                  'en %{en}bergstopp','en %{en}cirkus','en %{en}racingbana','en %{en}flygplats','ett %{ett}hotell','ett %{ett}pensionat','en %{en}hemlig militär forskningsanläggning',
-                  'en %{en}filminspelning','en %{en}skofabrik','en %{en}robotfabrik','en %{en}fabrik','en %{en}rymdraketfabrik','en %{en}vapenfabrik','ett %{ett}stålverk','en %{en}glaciär']
+  
+  # Platser som ingen äger
+  PLATSER = ['en %{en}kongress för advokater','en %{en}kongress för clowner',"nyhetsredaktionerna",'en %{en}skönhetstävling',"skolorna","lärarrummen",'en %{en}science fiction kongress',
+             'en %{en}kloak','en %{en}skattgömma för en rymdpirat',"huvudstaden",'en %{en}poesitävling','ett %{ett}universitet','en %{en}kompisklubb','ett %{ett}bröllop',
+             'en %{en}begravning','ett %{ett}barnhem','en %{en}plats där androider skapas','ett %{ett}kemilabb','en %{en}rymdkadett-skola','en %{en}tunnelbana','en %{en}övergiven väg',
+             'en %{en}kocktävling','en %{en}spioncentral','en %{en}urskog','en %{en}jättehemlig anläggning för atombombsprov','en %{en}bergstopp',
+             'en %{en}hemlig militär forskningsanläggning','en %{en}filminspelning','en %{en}fabrik','en %{en}glaciär','en %{en}krater','ett %{ett}slagfält','en %{en}kyrkogård',
+             'en %{en}kyrkogård för robotar','en %{en}stenring','en %{en}vulkan','ett %{ett}träsk fullt av %{flera_djur}','en %{en}oas','ett %{ett}vrak efter en rymdraket',
+             'en %{en}järnvägsstation','en %{en}polisstation','ett %{ett}bibliotek','ett %{ett}fängelse','en %{en}domstol','en %{en}ambassad','en %{en}underjordisk stad',
+             'en %{en}demonstration mot robotar','en %{en}världsutställning','en %{en}landningsplats för flygande tefat','ett %{ett}tempel åt %{gud}','ett %{ett}fort',
+             'en %{en}robotmarknad','en %{en}forskningsstation','en %{en}fyndplats för %{urtidsdjur}','en %{en}gränsstation mellan två dimensioner','en %{en}väntsal',
+             'en %{en}korsväg där det spökar','en %{en}krigskyrkogård','en %{en}flyktingförläggning','en %{en}tullstation','en %{en}bunker','en %{en}plats där tiden står stilla',
+             'en %{en}ruinstad','en %{en}militärbas för %{soldater}','en %{en}lägereld','en %{en}djup brunn','en %{en}skog av %{vaxter}','en %{en}grotta full av %{flera_djur}',
+             'en %{en}mästerskapstävling i %{idrott}','en %{en}konsert med %{musik}','ett %{ett}hemligt möte för %{soldater}','en %{en}karneval','en %{en}prisutdelning för uppfinnare',
+             'ett %{ett}översvämmat laboratorium','en %{en}uppskjutningsramp','en %{en}raketstation','en %{en}mörk gränd','en %{en}labyrint','ett %{ett}bergspass',
+             'en %{en}öken av %{material}','en %{en}sjö av %{vatska}','ett %{ett}fotavtryck efter något mycket stort']
+  
+  # Platser som någon kan tänkas äga. Det är bara de här som kan få 'som ägs av' efter sig
+  AGDA_PLATSER = ['ett %{ett}multistellärt bolag',"urangruvor",'en %{en}bank','en %{en}ensligt belägen farm','en %{en}enslig mörk skog','en %{en}restaurang','en %{en}spökstad',
+                  'en %{en}kanal','en %{en}rymdkryssare','ett %{ett}köpcentrum','en %{en}tandläkarmotagning','en %{en}pantbank','en %{en}nöjespark','ett %{ett}mentalsjukhus',
+                  'en %{en}biograf','en %{en}rymdhamn','en %{en}park','ett %{ett}plutoniumlager','ett %{ett}vapenlager','en %{en}herrklubb','ett %{ett}palats','ett %{ett}städföretag',
+                  'ett %{ett}pensionärshem','en %{en}simhall','en %{en}övergiven bondgård','ett %{ett}vadslagningskontor','en %{en}fiskebåt','en %{en}outhyrd semesterstuga',
+                  'ett %{ett}hem','en %{en}radiostation','en %{en}snabbmatsrestaurang','ett %{ett}sjukhus','ett %{ett}kärnkraftsverk','en %{en}rymdakademi','ett %{ett}slott',
+                  'botten av en %{en}sjö','en %{en}cirkus','en %{en}racingbana','en %{en}flygplats','ett %{ett}hotell','ett %{ett}pensionat','en %{en}skofabrik',
+                  'en %{en}robotfabrik (%{robot}robotar)','en %{en}gigantisk fabrik','en %{en}rymdraketfabrik','en %{en}vapenfabrik','ett %{ett}stålverk','ett %{ett}storjordbruk',
+                  'ett %{ett}grottsystem','en %{en}teater','en %{en}bridgeklubb','en %{en}rymdbar','en %{en}drive-in-biograf','ett %{ett}observatorium',
+                  'en %{en}verkstad för rymdraketer','en %{en}skrotgård för rymdraketer','en %{en}bensinmack för rymdraketer','en %{en}djurpark med %{flera_djur}',
+                  'en %{en}odling av %{vaxter}','en %{en}restaurang som serverar %{flera_djur}','en %{en}nattklubb med %{musik}','ett %{ett}kasino','ett %{ett}vaxkabinett',
+                  'en %{en}antikvitetsaffär','en %{en}bokhandel för förbjudna böcker','en %{en}leksaksaffär','ett %{ett}tivoli','en %{en}fyr','ett %{ett}bryggeri','en %{en}vingård',
+                  'en %{en}undervattensbas','en %{en}lyxkryssare','en %{en}fabrik för elektronhjärnor','ett %{ett}museum för %{urtidsdjur}','en %{en}gruva för %{material}',
+                  'en %{en}auktionsfirma','en %{en}begravningsbyrå','en %{en}frisersalong','en %{en}zeppelinare','en %{en}luftskeppshangar','ett %{ett}serietidningsförlag',
+                  'en %{en}korvkiosk','ett %{ett}tvätteri','en %{en}klockaffär','en %{en}uppfinnarverkstad','en %{en}fabrik för %{robot}robotar','en %{en}rymdstation',
+                  'ett %{ett}spökhus','en %{en}mack för flygande bilar','en %{en}skola för hypnotisörer','ett %{ett}växthus med %{vaxter}','en %{en}plantskola för %{vaxter}',
+                  'en %{en}tidningsredaktion','en %{en}filmstudio för monsterfilmer','en %{en}jaktstuga','ett %{ett}laboratorium i ett torn','en %{en}ranch för %{flera_djur}',
+                  'en %{en}privat ö','en %{en}fabrik för räknestickor','en %{en}oljerigg','en %{en}skivbutik med %{musik}']
+
   # Platser som man är på och inte i
   PA_PLATSER = /(Island|Grönland|Hawaii|Månen|Tonga|Zanzibar|ön|platån|Olympus|baksida|Hy-Brazil| ö|polen|regnbågen)\z/
+  
   LANDSPREFIX = %w(Västra Östra Norra Övre Bortre Centrala Inre)
+  
   MILITARDIKTATURER = %w(sydamerikansk östeuropeisk sydöstasiatisk antarktisk västindisk mellanamerikansk afrikansk)
+  
   HISTORISKA_TIDER = ['jägarstenålder','bronsålder','järnålder','romartid','vikingatid','medeltid','renässans','industrialism (1800-tal)','vildavästerntid',
                       'bondestenålder','långt över Jordens nivå','Jordens nuvarande nivå','tidig kolonialtid','människoapkultur','tidig rymdfarartid','samurajtid',
                       'stäppnomadkultur','herdekultur','tidig stadskultur','myrsamhälle','slavstyre','erövrarkultur','krigarkultur','meditationskultur','upplyst och vis kultur',
                       '20-tal','50-tal','1900-tal','1700-tal']
+  
   # De tider som inte blir en nivå genom att bara lägga till 'snivå'
   NIVAER = {'renässans' => 'renässansnivå', 'industrialism (1800-tal)' => 'industrialismens nivå (1800-tal)', 'långt över Jordens nivå' => 'en nivå långt över Jordens',
             'Jordens nuvarande nivå' => 'Jordens nuvarande nivå'}
+  
   CIVILISATIONSTYPER = ['ociviliserad civilisation','uråldrig civilisation','äldre och visare civilisation','krigarcivilisation','byråkratcivilisation','teknikhatande civilisation',
                         'anarkoindividualistisk teknocivilisation','kleptokratisk civilisation','bioteknikcivilisation','robotslavcivilisation','fredsälskande civilisation',
                         'tidsfararcivilisation','magiskt styrd civilisation','barbarcivilisation','stjärnomspännande civilisation','tidig rymdfararcivilisation']
+  
   ANDRA_CIVILISATIONER = ['telepatiskt kunnig, teknikfientlig civilisation','matfixerad civilisation','gudaliknande civilisation']
   
   # Tabell 27 - Plats
@@ -178,22 +201,13 @@ class Plats < Tabell
       return platser.sample
     end
     
-    frans = Tabell.fyll(PLATSER, :ett => xt, :en => xn)
-    platser = frans.map{|x| x + " #{self.i(somewhere)}"}
-    
-    if rand(100) < 30
-      frans = Tabell.fyll(AGDA_PLATSER, :ett => xt, :en => xn, :robot => Person::ROBOTAR.sample)
-      platse2 = frans.map{|x| x + " #{self.i(somewhere)}"}
-      platser.concat platse2
-      person = @scenario.random_person(somewhere)
-      person.attributes << "Hittas ofta #{self.i(somewhere)}"
-      return platser.sample + " som ägs av #{person.name}"
-    end
-    
-    is = Tabell.fyll(FLER_PLATSER, :en => xn, :ett => xt)
-    platse2 = is.map{|x| x + " #{self.i(somewhere)}"}
-    platser.concat platse2
-    return platser.sample
+    agd = rand(100) < 30
+    plats = (agd ? AGDA_PLATSER : AGDA_PLATSER + PLATSER).sample
+    plats = self.fyll(plats.gsub('%{en}', xn).gsub('%{ett}', xt)) + " #{self.i(somewhere)}"
+    return plats unless agd
+    person = @scenario.random_person(somewhere)
+    person.attributes << "Hittas ofta #{self.i(somewhere)}"
+    return plats + " som ägs av #{person.name}"
   end
   
   # Var något ligger. Används när en annan tabell bara säger 'en skog' eller 'ett museum'

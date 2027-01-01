@@ -32,7 +32,7 @@ class Sak < Tabell
     return "en strålkälla (#{@scenario.stralar.slumpa})"                                      if rnd < 43
     return 'en spritflaska'                                                                   if rnd < 44
     return 'kläder'                                                                           if rnd < 45
-    return 'en växt'                                                                          if rnd < 46
+    return Tabell.en(@scenario.vaxt.slumpa)                                                     if rnd < 46
     return "en #{Person::ROBOTAR.sample}robot"                                                if rnd < 47
     return 'en leksak'                                                                        if rnd < 48
     return 'ett transportmedel'                                                               if rnd < 49

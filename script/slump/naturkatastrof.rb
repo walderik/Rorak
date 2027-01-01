@@ -3,12 +3,16 @@ class Naturkatastrof < Tabell
   REGN = ['antimateriameteorer', 'mindre berg', 'meteorer av %{material}', 'pestspridande bakterier', '%{djur}', 'rött slem som fräter','blod',
           'svarta hål', '%{vatska}', 'vatten och så mycket blixtar så att vattnet delas upp i syre och väte', 'odöda andar','brinnande meteorer',
           'purpurstenar som orsakar sjukdom']
+  
   SJUKDOMAR = ['pest', 'farsot','lungsjuka','böldpest','sjukdom som smittar vilt','blodsjukdom','våldsam klåda']
+  
   DOMEDAGSSATT = ['Tiden börjar gå baklänges','Gib Gnab (Big Bang baklänges)','Allt blir damm','Realiteten börjar svikta och allt försvinner','Allt fördubblas gång på gång','Allt exploderar',
                   'Varje planet blir en rymdtidsbubbla i sig','Träd stora som universum börjar växa över allt','Elektromagnetismen försvagas och molekyler löses upp','Värmen försvinner',
                   'Det osannolika blir sannolikt och det sannolika blir osannolikt. Murphys lag kvadreras','Mörkret sprider sig','Ett annat universum kolliderar med vårt',
                   'Tiden tar slut','Universum halveras bit för bit']
+  
   FANATIKERTYPER = %w(frihetsälskande stirrande dum extrem känslokall mördande rik fattig galen psykopatisk ologisk skrikande lönnmördande fradgetuggande barnhatande barnälskande viskande)
+  
   SPRIDNINGSSATT = ['nästan omärkligt långsamt från ursprungsplatsen','i plötsliga hopp utåt från ursprungsplatsen','snabbt på %{dagar} dagar',
                     'med plötsligt uppdykande här och där', 'med kraftigt accelererande spridning från ursprungsplatsen', 'med %{djur}',
                     'som en modefluga','bakåt genom tiden','med poesi','med %{musik}','med %{musik2} spelad av magiker med %{magi}']

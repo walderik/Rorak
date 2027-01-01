@@ -96,7 +96,7 @@ class Ofardighet < Tabell
     %w(försäljar kassapparats) =>
       ['Räkna svåra tal','Hypnotisera kunder','Läsa av hur mycket pengar någon har','Skjuta iväg kassalådan','Tillverka %{sak} på en minut'],
     %w(trädgårdstomte trädgårdsmästar plantage) =>
-      ['Prata med växter','Få växter att växa på en sekund','Spruta %{vatska}','Tillverka solsken','Stå helt orörlig i åratal','Hålla borta %{insekter}'],
+      ['Prata med %{vaxter}','Få %{vaxter} att växa på en sekund','Spruta %{vatska}','Tillverka solsken','Stå helt orörlig i åratal','Hålla borta %{insekter}'],
     %w(skadedjursbekämpar) =>
       ['Spruta %{vatska}','Styra %{insekter}','Skjuta %{stralar}','Krympa','Äta fiender'],
     %w(grönsakshackar) =>
@@ -226,37 +226,5 @@ class Ofardighet < Tabell
   # En ofärdighet från en robot eller en android. Används för BeM:ar
   def fran_robot_eller_android
     return rand(100) < 60 ? self.fran_robot : self.fyll(ANDROIDER.sample)
-  end
-  
-  # Fyll i luckorna i en ofärdighet. Slår bara på de tabeller som behövs
-  def fyll(text)
-    return text.gsub(/%\{(\w+)\}/){ self.detalj($1.to_sym) }
-  end
-  
-  # Slå på den tabell som hör till luckan
-  def detalj(lucka)
-    case lucka
-    when :djur         then return Tabell.en(@scenario.djur.slumpa)
-    when :flera_djur   then return @scenario.djur.slumpa(false)
-    when :fiskar       then return @scenario.djur.fisk(false)
-    when :gud          then return @scenario.overnaturligt.gudanamn
-    when :idrott       then return @scenario.idrott.slumpa(false)
-    when :insekter     then return @scenario.djur.insekt(false)
-    when :kansla       then return @scenario.annan_handelse.kanslor
-    when :kroppsdel    then return @scenario.mutation.kroppsdel
-    when :land         then return @scenario.plats.land
-    when :magi         then return @scenario.magi.slumpa(true)
-    when :material     then return @scenario.rymdraket.material_hard
-    when :mobel        then return @scenario.sak.mobel(false)
-    when :monster      then return Tabell.en(@scenario.overnaturligt.monstertyp.sub(/ \(.*/m, ''))
-    when :musik        then return @scenario.musik.slumpa
-    when :mytisk_plats then return @scenario.plats.mytisk_plats
-    when :nagon        then return Tabell.en(Person::YRKEN.sample.sub(/\A./){|c| c.downcase})
-    when :psi          then return "'#{@scenario.psi.slumpa}'"
-    when :sak          then return @scenario.sak.verktyg(false)
-    when :stralar      then return @scenario.stralar.slumpa
-    when :tid          then return @scenario.annan_handelse.tidshopp
-    when :vatska       then return @scenario.rymdraket.material_floating
-    end
   end
 end

@@ -17,6 +17,7 @@
 #  helt förbjudet.
 class Person
   TYPER = %w(människa BEM robot android)
+  
   ROBOTAR = %w(städ fiskare brytar hushålls gatuarbetar strids mördar döds byggarbetar nöjes dans fabriksarbetar diplomat soptunne spejar pilot chaufförs översättar predikant
                leksaks meka kompis bästis hisskötare polis armbrytar boxnings symaskins diskmaskins smed smugglar försäljar trädgårdstomte trädgårdsmästar spion räknestickehanterar
                reparatörs lönnmördar livvakts vampyr bensinpumps påklädar betjänts butler nany domar läkar kirurg scout flygmaskins invasions dykar urverks utomjordisk
@@ -27,22 +28,16 @@ class Person
                ökengrävar soptunne berättar bandspelar soldat sorterings måttbands matlagnings advokat produktprovar grovarbetar dödgrävar böjar byråkrat bagar sockerbagar
                fladdermus personalchefs disco)
                
-  FOBITYPER = ['öppna ytor','fåglar','spindlar','ormar','trånga utrymmen','hissar','hajar','skämd mjölk','människor','religion','rymdhjältar','att duscha','mörker','höga ljud',
-               'höjder','höga höjder','att flyga','rymden','att kräkas','vilda djur','insekter','att korsa vägar','sprutor','vapen','katter','smärta','att köra bil','att åka rymdraket','att titta uppåt',
-               'blåsig vind','män','kvinnor','bin','växter','eld','blixtar','stjärnor','himlen','flöjter','ensamhet','baciller','smitta','att falla','ödlor','kräldjur','åska','paddor',
-               'gift','sin spegelbild','clowner','hundar','träd','att slänga saker','uppstoppade djur','inbillad fulhut','fula saker','öde platser','arbete','att rodna','fobier',
-               'ljus','knän','att gå över en bro','vatten','att skriva','att tala inför folk','nakenhet','solljus','talet 666','hästar','långa ord','sömn','att somna','fiskar','myror','snabba rörelser',
-               'små slutna utrymmen','stormar','sand','snören','maskiner','möss och råttor','smuts','döden','döda saker','nyheter','sjukdomar','tandvård','folksamlingar',
-               'att höra sitt namn','ormar','retiler','fladdermöss','kroppslukt','kroppsbehåring','allt','starka lukter','fredagen den 13:e','dockor','barn','fattigdom','att svälja',
-               'att kvävas','skägg','skolan','maskar','att bli iakttagen','getingar','att bli levande begravd','siffran 4','mörka, djupa vatten','teaterbesök','operationer','att bli fet',
+  FOBITYPER = ['öppna ytor','%{flera_djur}','%{insekter}','%{flera_djur}','trånga utrymmen','hissar','%{fiskar}','skämd mjölk','människor','religion','rymdhjältar','att duscha','mörker','höga ljud',
+               'höjder','höga höjder','att flyga','rymden','att kräkas','vilda djur','insekter','att korsa vägar','sprutor','vapen','%{daggdjur}','smärta','att köra bil','att åka rymdraket','att titta uppåt',
+               'blåsig vind','män','kvinnor','%{insekter}','%{vaxter}','eld','blixtar','stjärnor','himlen','flöjter','ensamhet','baciller','smitta','att falla','%{urtidsdjur}','kräldjur','åska','%{flera_djur}',
+               'gift','sin spegelbild','clowner','%{daggdjur}','%{vaxter}','att slänga saker','uppstoppade %{flera_djur}','inbillad fulhut','fula saker','öde platser','arbete','att rodna','fobier',
+               'ljus','knän','att gå över en bro','vatten','att skriva','att tala inför folk','nakenhet','solljus','talet 666','%{daggdjur}','långa ord','sömn','att somna','%{fiskar}','%{insekter}','snabba rörelser',
+               'små slutna utrymmen','stormar','sand','snören','maskiner','%{flera_djur}','smuts','döden','döda saker','nyheter','sjukdomar','tandvård','folksamlingar',
+               'att höra sitt namn','%{flera_djur}','%{daggdjur}','kroppslukt','kroppsbehåring','allt','starka lukter','fredagen den 13:e','dockor','barn','fattigdom','att svälja',
+               'att kvävas','skägg','skolan','%{insekter}','att bli iakttagen','%{insekter}','att bli levande begravd','siffran 4','mörka, djupa vatten','teaterbesök','operationer','att bli fet',
                'färgen gul','djur','robotar','androider']
                
-  # Mest från tabell 5.1 och 5.2
-  YRKEN = %w(skomakare hemmafru kontorist assistent fiskare lantbrukare luffare karavanledare ekonom cirkusdirektör skogshuggare psykolog privatdetektiv journalist barnvakt
-             möbelsnickare rymdraketspilot flygvärdinna filmmagnat matros sångare kock scout gruvarbetare jägare kartograf stråltekniker försäljare läkare begravningsentreprenör
-             ambulansförare parlamentariker ambassadör domedagsprofet bibliotekarie lärare guvernant rymdforskare geolog kemist biolog historiker kriminolog raketingenjör astronom
-             fysiker matematiker hypnotisör robotuppfinnare antropolog arkeolog teolog konsthistoriker undervattensingenjör filosof).map{|yrke| yrke.capitalize}
-  
   BROTTSLINGSTYPER = %w{ficktjuv tjuv rånare bankrånare mördare giftmördare styckmördare smugglare kidnappare förfalskare sol-och-vårare}
   
   SAMLA = %w(dock skiv antikvitets bok frimärks fjärils insekts sko tennsoldats virus orkidé staty bil mynt sedel penning militaria konst tennstops granat silver porslins dock medalj 
@@ -51,12 +46,19 @@ class Person
              BEM kylskåpsmagnets handduks cykel slem amorin souvenir ordspråks gåt)
   
   FLER_ROBOTAR = ['åker runt och säger pip-','liten svart låda-','skadedjursbekämpar','heja på-','göra gladare-','slå larm-','grönsakshackar']
+  
   SLAKTINGAR = ['okänd släkting','avlägsen släkting','barnbarn','kusin','tremänning','syssling','pyssling','barnbarnsbarn','tidig släkting','sen släkting','klon','barn','klon-barn']
+  
   MANLIGA_SLAKTINGAR = %w(man pappa far styvfar son bror morbror farbror farfar morfar)
+  
   KVINNLIGA_SLAKTINGAR = %w(fru mamma mor dotter styvmor syster moster tant faster farmor mormor)
+  
   SLAKTEGENSKAPER = %w(elak snäll älskad givmild generös snål tjuvaktig lättglömd elak snäll nära skämtsam lömsk)
+  
   RELATIONER = ['God vän med','Bästa vän med','Fiende till','Dödsfiende till','Skolkamrat med','Kusin till','Hatar','Förälskad i','Syssling till']
+  
   SLA_SATT = %w(rasande lugnt iskallt överraskande kreativt brutalt sadistiskt)
+  
   ONDA_EGENSKAPER = ['Galen','Schizofren','Hungrig','Paranoid','Giftassugen','Matematiker','Var tidigare %{brottsling}','Är %{brottsling}','Sexfixerad','Fanatisk %{samlar}samlare',
                      'Maktgalen','Död','Fult ansikte','Äckligt skratt','Plötsliga raserianfall','Tenderar att straffa alla som säger emot på ett %{satt} sätt','Känd %{samlar}samlare',
                      'Talar på ett %{satt} sätt', 'Gillar att leka katt och råtta med fiender','Tycker om att plåga oskyldiga','Dolda tentakler','Sinne för dramatik','Tränar jaktfalkar',
@@ -77,6 +79,7 @@ class Person
                      'Vill gifta sig med en rymdprinsessa, vare sig hon vill eller inte','Svär hämnd på %{fiende}','Vill byta ut mänskligheten mot %{bem}',
                      'Bygger ett jättelikt monument av %{material} över sig själv','Lämnar alltid hjältarna ensamma i dödsfällan','Har en stor röd självförstöringsknapp i sitt tillhåll',
                      'Har en dubbelgångare som tar smällarna','Flyr alltid i sista stund genom en lönndörr','Är livrädd för %{flera_djur}','Visar gärna fångar hela sin plan på en karta']
+  
   HENCHMAN_EGENSKAPER = ['lojal','hjälpsam','inställsam','inkompetent','sadistisk','småleende','ointelligent','girig','lismande','skjutglad','tystlåten','har ett gnisslande skratt','fnittrar lätt',
                          'hatisk','ganska snäll','sadomasochist','masochist','oskicklig','luktar illa','mutbar','oförmögen att följa order','oduglig','stabil','överskattar sin förmåga',
                          'illojal','solidarisk','trofast','kamratlig','spelat vänlig','tillgiven','schysst','trogen','trofast','renhårig','plikttrogen','yrkeskriminell','Har en fobi mot %{fobi}',
@@ -260,7 +263,7 @@ class Person
       typ << (' - ' + robot_typ)
       @yrke = robot_typ
     elsif typ == 'Människa' || typ == 'Android'
-      @yrke = (rand(100) < 20) ? @scenario.upptackt.vetenskapsman.sub(/\A./){|c| c.upcase} : Person::YRKEN.sample
+      @yrke = (rand(100) < 20) ? @scenario.upptackt.vetenskapsman.sub(/\A./){|c| c.upcase} : self.vanligt_yrke(typ)
     end
     return typ
   end
@@ -290,6 +293,15 @@ class Person
       return typ if typ.present? && @scenario.ofardighet.efter_robottyp(typ).present?
     end
     return nil
+  end
+  
+  # Yrke från tabell 5.2 för en människa eller android. Slår om när resultatet är en annan sorts varelse
+  def vanligt_yrke(typ)
+    yrke = @scenario.upptackt.persontyp
+    while yrke =~ /\A(stum )?(djur \(|övernaturlig varelse|avkomma till ett monster|besökare av rasen|\S+robot\z)/ || (typ == 'Människa' && yrke =~ /android\z/)
+      yrke = @scenario.upptackt.persontyp
+    end
+    return Tabell.stor(yrke)
   end
   
   def han_hon
@@ -415,13 +427,18 @@ class Person
     return ONDA_EGENSKAPER.sample.gsub(/%\{(\w+)\}/){ self.ond_detalj($1.to_sym) }
   end
   
+  # Något att vara rädd för
+  def fobi
+    return @scenario.fyll_luckor(FOBITYPER.sample)
+  end
+  
   # Slå fram det som skall stå i en lucka i ONDA_EGENSKAPER
   def ond_detalj(lucka)
     case lucka
     when :brottsling then return BROTTSLINGSTYPER.sample
     when :samlar     then return SAMLA.sample
     when :satt       then return SLA_SATT.sample
-    when :fobi       then return FOBITYPER.sample
+    when :fobi       then return self.fobi
     when :sak        then return @scenario.sak.slumpa
     when :enkel_sak  then return @scenario.sak.slumpa(false)
     when :djur       then return Tabell.en(@scenario.djur.slumpa(true))
@@ -437,7 +454,7 @@ class Person
   end
   
   def sidekick(ond)
-    henchman_egenskaper = Tabell.fyll(HENCHMAN_EGENSKAPER, :fobi => FOBITYPER.sample)
+    henchman_egenskaper = Tabell.fyll(HENCHMAN_EGENSKAPER, :fobi => self.fobi)
     henchman_egenskaper.concat BROTTSLINGSTYPER
     options = {:scenario => @scenario, :is_ond => ((rand(100)<95)?true:nil), :typ => ((rand(100)<60) ? @typ : nil), :ar_rymdskurk => false, :attributes => [henchman_egenskaper.sample]}
     if rand(100) < 95

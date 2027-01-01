@@ -2,26 +2,37 @@
 class Djur < Tabell
   EGENSKAPER_SINGULAR = %w{stor liten jättestor jätteliten gigantisk blixtsnabb svart vit aggressiv lättränad giftig flytande lång högljudd slemmig grön
                            blå självlysande superintelligent intelligent talande kiselbaserad jungfrufödd frätande konstgjord}
+  
   EGENSKAPER_PLURAL = %w{stora små jättestora jättesmå gigantiska blixtsnabba svarta vita aggressiva lättränade giftiga flytande långa högljudda slemmiga gröna
                          blå självlysande superintelligenta intelligenta talande kiselbaserade jungfrufödda frätande konstgjorda}
-  ANNAT_DJUR_SINGULAR = ['talande växt','orm','fågel','groda','nyttig mikrob','padda','sköldpadda','struts','hök','kräfta']
-  ANNAT_DJUR_PLURAL = ['talande växter','ormar','fåglar','grodor','nyttiga mikrober','paddor','sköldpaddor','strutsar','hökar','kräftor']
+  
+  ANNAT_DJUR_SINGULAR = ['talande växt','orm','fågel','groda','nyttig mikrob','padda','sköldpadda','struts','hök','kräfta','ödla']
+  
+  ANNAT_DJUR_PLURAL = ['talande växter','ormar','fåglar','grodor','nyttiga mikrober','paddor','sköldpaddor','strutsar','hökar','kräftor','ödlor']
+  
   DAGGDJUR_SINGULAR = %w{gris elefant häst rovdjur gnagare val apa apmänniska grottmänniska hund katt ekorre flygekorre fladdermus hjort älg mus
                          ko björn gris känguru pungdjur koala lämmel flodhäst råtta näbbdjur räv delfin lämmel varg hyena tiger}
+  
   DAGGDJUR_PLURAL = %w{grisar elefanter hästar rovdjur gnagare valar apor apmänniskor grottmänniskor hundar katter ekorrar flygekorrar fladdermös hjortdjur älgar möss
                        kor björnar grisar kängurur pungdjur koalor lämlar flodhästar råttor näbbdjur rävar delfiner lämlar vargar hyenor tigrar}
+  
   URTIDSDJUR_SINGULAR = ['brontosaurus','stegosaurus','underjordisk ödla','jätteödla','tyrannosaurus rex','flygödla','trilobit','jättesengångare','mammut','sabeltandad tiger',
                          'godzilla', '%{livsaskadning} drake','korallrev','sjöodjur','pytonorm','flygödla','jätteapa','myskoxe','urslem','svampman','jättekobra']
+  
   URTIDSDJUR_PLURAL = ['brontosaurusar','stegosaurusar','underjordiska ödlor','jätteödlor','tyrannosaurus rexar','flygödlor','trilobiter','jättesengångare','mammutar','sabeltandade tigrar',
                        'godzillor','%{livsaskadning} drakar','korallrev','sjöodjur','pytonormar','flygödlor','jätteapor','myskoxar','urslem','svampmän','jättekobror']
+  
   INSEKTER_SINGULAR = ['myrvarelse','bi','geting','skalbagge','larvliknande kryp','gråsugga','kackerlacka','fjäril','gräshoppa','bönsyrsa','silverfisk','loppa','fluga','spindel','skorpion',
                        'humanoid insekt','fästing','termit','araknid','mask','myrhumanoid','silverfisk','gråsugga','dyngbagge','dagslända','tvestjärt',
-                       'mal','bokmal','lus','tusenfoting']
+                       'mal','bokmal','lus','tusenfoting','myra']
+  
   INSEKTER_PLURAL = ['myrvarelser','bin','getingar','skalbaggar','larvliknande kryp','gråsuggor','kackerlackor','fjärilar','gräshoppor','bönsyrsor','silverfiskar','loppor','flugor','spindlar',
                      'skorpioner','humanoida insekter','fästingar','termiter','araknider','maskar','myrhumanoider','silverfiskar','gråsuggor','dyngbaggar','dagsländor','tvestjärtar',
-                     'malar','bokmalar','löss','tusenfotingar']
+                     'malar','bokmalar','löss','tusenfotingar','myror']
+  
   FISKAR_SINGULAR = ['tonfisk','valhaj','haj','ål','gädda','muräna','piraya','guldfisk','lax','flygfisk','slamkrypare','åttaarmad bläckfisk','tioarmad bläckfisk',
                      'tonfisk','svärdsfisk','nejonöga','elektrisk ål','marulk','sjöstjärna','manta']
+  
   FISKAR_PLURAL = ['tonfiskar','valhajar','hajar','ålar','gäddor','muränor','pirayor','guldfiskar','laxar','flygfiskar','slamkrypare','åttaarmade bläckfiskar','tioarmade bläckfiskar',
                    'tonfiskar','svärdsfiskar','nejonögon','elektriska ålar','marulkar','sjöstjärnor','mantor']
   
