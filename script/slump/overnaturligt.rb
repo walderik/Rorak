@@ -28,7 +28,12 @@ class Overnaturligt < Berattelse
             'får natten aldrig något slut']
   
   KRANGEL = ['En sekt som dyrkar %{gud} vill att det skall fortsätta','Den som försöker stoppa det börjar själv att förvandlas','%{Personen} säljer biljetter till platsen och vill inte att det tar slut','Det är något i gruppens egen packning som drar det till sig',
-             'Det som alla är rädda för är bara en budbärare. Det som den varnar för är värre','Allt det här har hänt förut, och då var det gruppen som orsakade det']
+             'Det som alla är rädda för är bara en budbärare. Det som den varnar för är värre','Allt det här har hänt förut, och då var det gruppen som orsakade det',
+             'Det övernaturliga är rädd för gruppen och vill bara vara i fred','En präst, en häxa och en vetenskapsman är oense om vad det är, och alla tre har fel',
+             'Varje gång någon säger dess namn blir det starkare, och namnet är mycket vanligt',
+             'Det enda som skyddar är %{vaxter}, och %{personen} har köpt upp alla','Det går bara att se i en spegel',
+             'En av hjältarna är släkt med det, på farmors sida','Det kräver att få tala med någon som är död sedan %{antal} år','Spökena har bildat fackförening',
+             'Den som stoppar det måste ta dess plats']
   
   ONDA_TITLAR = ['Den Dolda Mästaren','Mörkrets härskare','Galenskapens försvarare','Demonhärskaren','Smärtans bemästrare','Pestspridaren','Dödsriddaren',
                  'Ondskans vänstra hand','Demonernas portal','Den mörka maktens ledsagare','Krigets banerförare','Smärtbevararen']

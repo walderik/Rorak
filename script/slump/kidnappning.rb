@@ -89,14 +89,32 @@ class Kidnappning < Berattelse
   # Det som gör det hela krångligare
   KRANGEL_PERSON = ['Skurken har tagit fel person. Det var egentligen %{nagon} som skulle ha försvunnit','%{Hon} har börjat trivas och vill inte bli räddad',
                     '%{Hon} har planerat alltihop själv','Den som sitter fången är en förklädd android. Var den riktiga är vet ingen',
-                    '%{Hon} har redan rymt, men gått vilse %{var}']
+                    '%{Hon} har redan rymt, men gått vilse %{var}',
+                    '%{Hon} har blivit förälskad i en av vakterna','%{Hon} har tagit över ledningen för hela ligan',
+                    '%{Hon} har tappat minnet och tror att %{hon} är %{nagon}','%{Hon} vägrar att lämna tillhållet utan %{djur}',
+                    '%{Hon} har blivit krympt och förvaras i en tändsticksask','Skurken har redan släppt %{henne}, men %{hon} har inte märkt det',
+                    '%{Hon} har en tvilling, %{personen}, som också har försvunnit',
+                    '%{Hon} klagar så mycket på maten att skurken gärna betalar för att bli av med %{henne}',
+                    '%{Hon} har bytt plats med %{nagon}, som spelar med för att få mat']
   
   KRANGEL_MANGA = ['Ungefär hälften har börjat trivas och vill inte bli räddade','En av de bortförda är skurkens spion','De bortförda har valt en egen ledare, som är värre än skurken',
-                   'En enda blev kvar, %{nagon}, och ingen tror på vad den berättar']
+                   'En enda blev kvar, %{nagon}, och ingen tror på vad den berättar',
+                   'De bortförda har startat en egen stad och vill ha självständighet','De bortförda har blivit hypnotiserade och tror att de är %{flera_djur}',
+                   'En av de bortförda, %{personen}, har lyckats rymma, men minns allt baklänges','Skurken har tappat räkningen, och %{antal} av dem är borta på riktigt',
+                   'De bortförda tror att de är på semester och har klagat på utsikten',
+                   'Några som aldrig blev bortförda påstår att de blev det, för att få vara med i tidningen',
+                   'De bortförda har delat upp sig i två lag som spelar %{idrott} och vill inte avbryta matchen']
   
-  KRANGEL_SAKER = ['Det som gruppen hittar först är en förfalskning av %{material}','%{En_tjuv} har redan stulit alltihop från skurken','Ägarna har hunnit få ut på försäkringen och vill helst inte ha tillbaka något']
+  KRANGEL_SAKER = ['Det som gruppen hittar först är en förfalskning av %{material}','%{En_tjuv} har redan stulit alltihop från skurken','Ägarna har hunnit få ut på försäkringen och vill helst inte ha tillbaka något',
+                   'Alltihop är på väg att växa ihop och går snart inte att dela på','%{Personen} har köpt alltihop i god tro och har kvitto',
+                   'Alltihop har blivit radioaktivt och sänder ut %{stralar}','Skurken har gömt alltihop så väl att inte ens skurken hittar det',
+                   'Alltihop är utspritt på %{antal} olika platser','Det fanns en bomb gömd bland det som stals, och ingen har berättat det för skurken',
+                   '%{Flera_djur} har byggt bo i alltihop och är fridlysta']
   
-  KRANGEL_ALLA = ['Kidnappningen var bara en avledande manöver. Under tiden försvann %{sak} från ett museum']
+  KRANGEL_ALLA = ['Kidnappningen var bara en avledande manöver. Under tiden försvann %{sak} från ett museum',
+                  'Det är inte den första kidnappningen. Det har hänt varje år på samma dag, och ingen har vågat säga något',
+                  'Lösensumman är redan betald, men av misstag till %{personen}','Kidnappningen är beställd av %{personen}, som låtsas vara förtvivlad',
+                  'En annan skurk, %{andra_skurken}, påstår sig ha gjort det och kräver äran']
   
   # Kort, för sidohändelser
   def slumpa

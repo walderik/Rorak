@@ -18,7 +18,13 @@ class Naturkatastrof < Berattelse
   FOR_SENT = ['%{Frist} är det för sent','Det når sin kulmen %{frist}','%{Frist} lyfter den sista räddningsraketen, med eller utan gruppen']
   
   KRANGEL = ['Experten har räknat fel, men vågar inte erkänna det','En sekt som dyrkar %{gud} vill att det skall hända','En mycket rik familj har köpt alla platser i räddningsraketen','%{Personen} tjänar pengar på katastrofen och saboterar allt räddningsarbete',
-             'Planen räddar alla utom dem som bor i %{land}','Det går att stoppa, men då händer samma sak i %{land} i stället','De som skall räddas vägrar att lämna sina %{vaxter}']
+             'Planen räddar alla utom dem som bor i %{land}','Det går att stoppa, men då händer samma sak i %{land} i stället','De som skall räddas vägrar att lämna sina %{vaxter}',
+             'Ingen tror på katastrofen, trots att den syns genom fönstret','Någon säljer falska skyddsmasker av %{material}',
+             'Regeringen har förbjudit ordet "katastrof", och därför går det inte att slå larm','Katastrofen är levande och går att förhandla med',
+             '%{Personen} filmar alltihop och vill att det blir ännu värre','Katastrofen lyder ett barn som inte vet om det',
+             'Räddningsmanskapet är utklädda skådespelare, och de riktiga sitter inlåsta %{var}',
+             'Djuren har redan byggt en räddningsraket och tar bara med sig %{flera_djur}',
+             'Det som håller på att förstöras är det enda som hindrar %{monster} från att komma loss']
   
   REGN = ['antimateriameteorer', 'mindre berg', 'meteorer av %{material}', 'pestspridande bakterier', '%{djur}', 'rött slem som fräter','blod',
           'svarta hål', '%{vatska}', 'vatten och så mycket blixtar så att vattnet delas upp i syre och väte', 'odöda andar','brinnande meteorer',

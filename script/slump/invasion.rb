@@ -29,7 +29,12 @@ class Invasion < Berattelse
                 '%{Personen} har byggt ett hemligt vapen som skjuter %{stralar}, men det är bara provat på %{djur}']
   
   KRANGEL = ['Motståndsrörelsen har en förrädare i ledningen: %{personen}','En del av befolkningen trivs bättre med inkräktarna än med den gamla regeringen','Det är gruppens rymdraket som har visat dem vägen','Det här är bara förtruppen',
-             'Inkräktarna är egentligen här för att varna för något ännu värre','En annan armé, %{soldater}, är på väg för att hjälpa till och kommer att göra allting sämre']
+             'Inkräktarna är egentligen här för att varna för något ännu värre','En annan armé, %{soldater}, är på väg för att hjälpa till och kommer att göra allting sämre',
+             'Inkräktarna har blivit inbjudna, och inbjudan är undertecknad av borgmästaren','Inkräktarna och försvararna har börjat gifta sig med varandra',
+             'Inkräktarnas ledare har rymt och ber gruppen om skydd','Inkräktarna talar bara genom %{personen}, som översätter fel med flit',
+             'Regeringen tänker spränga alltihop %{frist}, med gruppen och alla andra kvar','Inkräktarna är bättre på att sköta stan än de som bodde där förut',
+             'Det finns redan en äldre invasion gömd under marken, och den börjar vakna','Inkräktarna har gått vilse och skäms för mycket för att fråga om vägen',
+             'Den hemliga planen för försvaret har tryckts i tidningen']
   
   # Tabell 2 - Invasion
   def slumpa

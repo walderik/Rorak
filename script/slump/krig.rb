@@ -26,7 +26,12 @@ class Krig < Berattelse
   ANFALLET = ['Det stora anfallet börjar %{frist}','%{Frist} används det hemliga vapnet för första gången, och det är %{krigsmateriel}','%{Frist} tar maten slut på alla sidor','%{Frist} löper vapenvilan ut']
   
   KRANGEL = ['Den som gav uppdraget arbetar för båda sidor','Fredsavtalet är redan påskrivet, men någon har gömt det','Om kriget tar slut vaknar %{gud}, som har sövts av kanonerna','Gruppens rymdraket är målad i fiendens färger',
-             'En av parterna finns inte på riktigt','Soldaterna vill inte ha fred, för då måste de gå hem']
+             'En av parterna finns inte på riktigt','Soldaterna vill inte ha fred, för då måste de gå hem',
+             'Generalerna på alla sidor är syskon, och grälet började vid en middag','Kriget finns med på ett schema, och nästa vecka skall alla byta sida',
+             'Alla order kommer från en elektronhjärna som har slutat fungera för länge sedan','Båda sidor tror att gruppen är den andra sidans hemliga vapen',
+             'Det finns bara ett enda vapen kvar, och parterna turas om','Den fredliga byn mitt på slagfältet, ledd av %{personen}, har vunnit alla slag hittills',
+             'Den som vinner måste ta hand om %{land}, och det vill ingen','Ett barn är den enda som har läst krigsförklaringen, och där står något helt annat',
+             'Soldaterna har bytt uniformer med varandra så många gånger att ingen vet vem som är vem']
   
   CHANS_TJANAR = 60 # Procents chans att det finns en skurk som tjänar på kriget
   

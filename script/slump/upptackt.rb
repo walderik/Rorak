@@ -20,7 +20,12 @@ class Upptackt < Berattelse
   BRATTOM = ['%{Frist} skall allt visas upp för pressen','%{Frist} når skurkens hantlangare platsen','Spåren försvinner %{frist}','%{Frist} röstar regeringen om att förbjuda alltihop']
   
   KRANGEL = ['Upptäckaren har inte berättat det viktigaste','Alltihop är en bluff, och upptäckaren är själv lurad','Den som egentligen gjorde upptäckten är %{personen}, och ingen har frågat %{personhenne}','Alla som kommer för nära upptäckten börjar tala om %{flera_djur} i sömnen',
-             'Upptäckten har gjorts av misstag, och det var något helt annat som borde ha hittats','Någon som ännu inte är född försöker stoppa det genom att resa bakåt i tiden']
+             'Upptäckten har gjorts av misstag, och det var något helt annat som borde ha hittats','Någon som ännu inte är född försöker stoppa det genom att resa bakåt i tiden',
+             'Upptäckaren har ångrat sig och försöker bränna alla anteckningar','Upptäckten har redan sålts till %{antal} olika köpare',
+             'Två upptäckare påstår sig ha varit först, och den andra är %{personen}','Upptäckten är en fälla som har legat och väntat i tusentals år',
+             'Upptäckten har börjat upptäcka oss','Det går bara att se upptäckten om man har druckit %{vatska}',
+             'Den som läser hela rapporten somnar och vaknar i %{mytisk_plats}','Upptäckten tillhör enligt en gammal lag den som först sätter sig på den',
+             'Upptäckaren är avbildad på en grottmålning från %{tid}']
   
   # Vanliga yrken som annars bara finns i längre varianter i tabell 5.2, till exempel 'ensam skogshuggare'
   ENKLA_YRKEN = %w(skomakare fiskare kontorist assistent ekonom skogshuggare matros flygvärdinna guvernant försäljare möbelsnickare sångare stråltekniker)

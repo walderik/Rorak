@@ -15,6 +15,9 @@ class Scenario
   require 'script/slump/olycka'
   require 'script/slump/overnaturligt'
   require 'script/slump/annan_handelse'
+  require 'script/slump/tidsresa'
+  require 'script/slump/skattjakt'
+  require 'script/slump/rattegang'
   require 'script/slump/skurk'
   require 'script/slump/rymdskurk'
   require 'script/slump/rymdraket'
@@ -76,12 +79,15 @@ class Scenario
   #  -  Vittnen        vittne.rb          Egen tabell, används av 1 Kidnappning, 6 Brott och 9 Övernaturligt
   #  -  Kidnappning    kidnappning.rb     Kidnappningen som huvuduppgift. Offret kommer från tabell 1 i offer.rb
   #  -  Sidobrott      sidobrott.rb       Det som två misstänkta i 6 Brott har gjort tillsammans. Blir en sidohändelse
+  #  -  Tidsresa       tidsresa.rb        Egen händelse, från raderna om tid i 10 Annan händelse
+  #  -  Skattjakt      skattjakt.rb       Egen händelse, från raderna om Graalen och Agharta i 10 Annan händelse
+  #  -  Rättegång      rattegang.rb       Egen händelse, från raderna om åtal i 10 Annan händelse
   #  -  Berättelse     berattelse.rb      Gemensamt för alla händelser som berättas som huvuduppgift
   
   attr_reader :planets, :npcer, :raser
   attr_reader :planerade_bihandelser # Sidohändelser som huvuduppgiften pekar på, och som därför måste vara med
   attr_reader :kidnappning, :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :sidobrott, :falla, :olycka,
-              :overnaturligt, :annan_handelse, :skurk, :rymdskurk, :rymdraket, :magi, :bioniskt, :djur,
+              :overnaturligt, :annan_handelse, :tidsresa, :skattjakt, :rattegang, :skurk, :rymdskurk, :rymdraket, :magi, :bioniskt, :djur,
               :sak, :musik, :soldater, :mutation, :idrott, :psi, :plats, :stralar, :vittne, :ofardighet, :vaxt
   
   def initialize(seed = nil)
@@ -103,6 +109,9 @@ class Scenario
     @olycka         = Olycka.new(self)
     @overnaturligt  = Overnaturligt.new(self)
     @annan_handelse = AnnanHandelse.new(self)
+    @tidsresa       = Tidsresa.new(self)
+    @skattjakt      = Skattjakt.new(self)
+    @rattegang      = Rattegang.new(self)
     @skurk          = Skurk.new(self)
     @rymdskurk      = Rymdskurk.new(self)
     @rymdraket      = Rymdraket.new(self)
@@ -139,8 +148,9 @@ class Scenario
   
   # Tabell 0.1 - Scenarioidé
   # Boken har 15 både på Kidnappning och Invasion. Här hör 15 till Kidnappning.
+  # Tidsresa, skattjakt och rättegång finns inte i boken. De ligger efter 100, så att bokens rader får stå kvar
   def scenarioide
-    rnd = rand(100)
+    rnd = rand(125)
     return :kidnappning    if rnd < 15
     return :invasion       if rnd < 30
     return :krig           if rnd < 45
@@ -150,12 +160,15 @@ class Scenario
     return :falla          if rnd < 80
     return :olycka         if rnd < 85
     return :overnaturligt  if rnd < 95
-    return :annan_handelse
+    return :annan_handelse if rnd < 100
+    return :tidsresa       if rnd < 110
+    return :skattjakt      if rnd < 118
+    return :rattegang
   end
   
   # Tabell 0.2 - Bihändelse
   def bihandelse
-    rnd = rand(100)
+    rnd = rand(112)
     return :kidnappning    if rnd < 10
     return :invasion       if rnd < 15
     return :krig           if rnd < 20
@@ -165,7 +178,10 @@ class Scenario
     return :falla          if rnd < 70
     return :olycka         if rnd < 80
     return :overnaturligt  if rnd < 90
-    return :annan_handelse
+    return :annan_handelse if rnd < 100
+    return :tidsresa       if rnd < 104
+    return :skattjakt      if rnd < 108
+    return :rattegang
   end
   
   # Sidohändelserna i ett scenario, 0-2 olika. Fler än så blir för mycket att hålla reda på
@@ -187,7 +203,8 @@ class Scenario
   def handelsenamn(handelse)
     return {:kidnappning => 'Kidnappning', :invasion => 'Invasion', :krig => 'Krig', :naturkatastrof => 'Naturkatastrof',
             :upptackt => 'Upptäckt', :brott => 'Brott', :sidobrott => 'De misstänktas brott', :falla => 'Fälla', :olycka => 'Olycka',
-            :overnaturligt => 'Övernaturligt', :annan_handelse => 'Annan händelse'}[handelse]
+            :overnaturligt => 'Övernaturligt', :annan_handelse => 'Annan händelse',
+            :tidsresa => 'Tidsresa', :skattjakt => 'Skattjakt', :rattegang => 'Rättegång'}[handelse]
   end
   
   # Slå fram en hel händelse som en lista med färdiga meningar
@@ -208,6 +225,9 @@ class Scenario
     when :falla          then "en fälla: #{self.falla.text}"
     when :olycka         then "en #{self.olycka.olycksskala}"
     when :overnaturligt  then "#{self.overnaturligt.text}, och platsen är #{self.plats.slumpa}"
+    when :tidsresa       then self.tidsresa.text
+    when :skattjakt      then self.skattjakt.text
+    when :rattegang      then self.rattegang.text
     else                      self.annan_handelse.text
     end
   end

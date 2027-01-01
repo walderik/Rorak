@@ -17,7 +17,13 @@ class Olycka < Berattelse
   SPRIDER_SIG = ['%{Frist} inträffar samma sak igen, fast tio gånger värre','%{Frist} går det inte längre att ställa till rätta','Det sprider sig, och når %{land} %{frist}','%{Frist} kommer inspektörerna, och då måste allt se ut som vanligt']
   
   KRANGEL = ['Det var ingen olycka','%{Personen} har tagit på sig skulden, men var inte ens där','%{Personen} vet att det var med flit och kräver pengar för att tiga','De drabbade är mycket nöjda och vill inte ha hjälp','Gruppen finns med på ett fotografi från olycksplatsen, fast de aldrig har varit där',
-             'Det som gick sönder höll något instängt, och det är fritt nu']
+             'Det som gick sönder höll något instängt, och det är fritt nu',
+             'Försäkringsbolaget har skickat %{personen}, som måste bevisa att allt är gruppens fel',
+             'Olyckan har blivit en turistattraktion, och ingen vill laga något','Det var tänkt som en övning, men ingen talade om det för olyckan',
+             'De som utreder olyckan råkar ut för olyckor','Olyckan räddade av misstag universum från något värre',
+             'Ett barn har sparat den del som fattas i en burk och vill inte byta bort den',
+             'Olyckan hade förutsagts i detalj av %{personen}, som inte blev trodd och nu är mycket stolt',
+             'Alla ritningar är på ett språk som förbjöds för %{antal} år sedan']
   
   # Tabell 8 - Olyckor
   def slumpa

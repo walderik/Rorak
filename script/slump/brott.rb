@@ -35,7 +35,12 @@ class Brott < Berattelse
                  'Det här var bara en övning. Det riktiga brottet sker %{frist}, och då drabbas hela %{land}','%{Frist} döms en oskyldig för brottet, och straffet är livstid bland %{flera_djur}']
   
   KRANGEL = ['Offret ljuger om vad som egentligen hände','Brottet är iscensatt för att få ut pengar på en försäkring','Polisens rådgivare, %{personen}, är köpt och saboterar utredningen',
-             'Det viktigaste beviset har blivit uppätet av %{djur}','Någon har lagt ut falska spår som pekar på gruppen','Den som anmälde brottet finns inte på riktigt']
+             'Det viktigaste beviset har blivit uppätet av %{djur}','Någon har lagt ut falska spår som pekar på gruppen','Den som anmälde brottet finns inte på riktigt',
+             'Brottet har inte begåtts än, men alla bevis finns redan','Offret har flyttat in hos skurken och trivs utmärkt',
+             'Det finns två likadana brottsplatser, och bara den ena är äkta','Alla i trakten var med på det, och de har kommit överens om vad de skall säga',
+             'Ett erkännande har redan kommit in, skrivet av %{personen}, som dog för %{antal} år sedan','Någon har städat brottsplatsen, av ren artighet',
+             'Brottet är en kopia av ett berömt brott i en roman, och det sista kapitlet är inte utgivet',
+             'Det som alla letar efter ligger i gruppens egen rymdraket','Den som löser brottet blir enligt traditionen nästa offer']
   
   # Tabell 6 - Brott
   def slumpa
@@ -51,7 +56,6 @@ class Brott < Berattelse
     typ, har_skurk = self.brottstyp
     self.ny_berattelse(har_skurk ? @scenario.skurk.slumpa : nil)
     @ord[:brott]     = typ
-    @ord[:skurkhons] = @skurk.han_hon == 'hon' ? 'hennes' : 'hans' if @skurk
     offer = "Offret är #{@scenario.offer.offer_tabell}"
     return self.historia([self.stycke([LARM.sample, offer]), self.stycke(['Brottsplatsen är %{plats}', BROTTSPLATSER.sample, POLISENS_TEORIER.sample]),
                           self.misstankta, self.de_skyldiga, self.komplikation(KRANGEL)]) + @scenario.vittne.slumpa(:brott, @skurk)

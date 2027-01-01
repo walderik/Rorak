@@ -16,7 +16,8 @@
 #   %{personen}                  En ny person i personlistan, med namn och yrke
 #   %{personhon} %{personhenne}  Böjs efter den senaste personen
 #   %{skurk} %{skurks}           Skurkens namn, det andra i genitiv
-#   %{skurkhon}                  Böjs efter skurken
+#   %{skurkhon} %{skurkhenne} %{skurkhons}  Böjs efter skurken
+#   %{andra_skurken}             En helt annan skurk, med namn och yrke
 # Stor bokstav i luckan ger stor bokstav i texten: %{Djur}
 class Berattelse < Tabell
   CHANS_KRAV = 75 # Procents chans att skurken kräver något
@@ -55,12 +56,60 @@ class Berattelse < Tabell
   KRANGEL_ALLMANT = ['Polisen misstänker gruppen','Den enda som kan visa vägen talar bara på vers','Gruppens karta är ritad av %{nagon} och stämmer bara på tisdagar',
                      'Gruppens rymdraket vägrar att starta utan %{sak}','%{Personen} följer efter gruppen överallt och skriver upp allt som går fel',
                      'Gruppens telefon är avlyssnad av %{soldater}','Allt som gruppen behöver finns i samma affär, och den är stängd för semester',
-                     '%{Personen} påstår sig ha löst alltihop redan och vill ha betalt']
+                     '%{Personen} påstår sig ha löst alltihop redan och vill ha betalt',
+                     'Gruppen har fått fel adress, och på den rätta bor %{nagon} som inte vill bli störd',
+                     'En byråkrat kräver att gruppen fyller i en blankett i %{antal} exemplar innan den får göra något alls',
+                     '%{Personen} är övertygad om att vara den utvalde hjälten och går före in i varje fara',
+                     'Någon har satt upp affischer med gruppens porträtt och ordet "EFTERLYSTA"',
+                     '%{Personen} har utgett sig för att vara en av hjältarna och har tagit emot belöningen i förskott',
+                     'Någon i gruppen har råkat ut för %{stralar} och minns bara sin barndom',
+                     'Det pågår en strejk, och varken rymdbussar, telefoner eller elektronhjärnor fungerar',
+                     'En rivaliserande hjältegrupp, ledd av %{personen}, har tagit sig an samma uppdrag och ligger steget före',
+                     'Någon i gruppen har blivit allergisk mot %{material}','Gruppens rymdraket har fått böter för felparkering och är bortbogserad %{var}',
+                     '%{Flera_djur} har flyttat in i gruppens rymdraket och vägrar att lämna den',
+                     '%{Personen} är upp över öronen förälskad i en av hjältarna och dyker upp i de sämsta ögonblicken',
+                     'Elektronhjärnan som skulle räkna ut svaret har börjat skriva dikter i stället',
+                     'Den viktigaste ledtråden är tatuerad på ryggen på %{personen}, som är mycket blyg',
+                     'Brevet med de viktiga upplysningarna har gått till %{tid} av misstag',
+                     'Myndigheterna har utsett %{personen} till ledare för alltihop, och %{personhon} är livrädd för beslut',
+                     'Det är karneval, och alla är utklädda till %{flera_djur}','Någon har bytt ut gruppens utrustning mot %{antal} likadana lådor med %{vatska}',
+                     'Tiden går dubbelt så fort här som överallt annars','Hjältarna har druckit något som gör att de måste tala sanning fram till midnatt',
+                     'Den som kan hjälpa till kräver att först bli besegrad i %{idrott}','%{Personen} har all information som behövs, men säljer den bara en mening i taget',
+                     'Alla inblandade heter likadant','%{Gud} har tagit parti, men ingen vet för vem',
+                     'Gruppens rika välgörare, %{personen}, har gått i konkurs och vill ha tillbaka allt som gruppen har fått','Tolken översätter fel med flit',
+                     'Radion rapporterar direkt om allt som gruppen gör, några minuter innan de gör det','Den enda vägen går genom %{land}, där hjältar är förbjudna i lag',
+                     'En förbannelse gör att allt som gruppen rör vid luktar %{vatska}',
+                     'Den sista som försökte lösa det här var %{personen}. %{Personhon} sitter numera och väver korgar och svarar inte på frågor',
+                     'Det finns två som ser exakt likadana ut, och bara den ena talar sanning',
+                     'Det krävs ett lösenord, och det enda som någon minns är att det handlar om %{djur}','Gruppen har lovat att inte använda våld, och löftet är inspelat',
+                     'En orkester som bara spelar %{musik} har bestämt sig för att skriva en visa om gruppen och följer med överallt']
   
   # Det som gör det hela krångligare när det finns en skurk
   KRANGEL_SKURK = ['Någon som gruppen litar på arbetar i hemlighet för skurken','%{Nagon} är också på jakt efter skurken och vill komma först',
                    'Skurken har lämnat över allt till en medhjälpare, som inte har läst instruktionerna','Alla som kommer i närheten av tillhållet fylls av %{kansla}',
-                   'Skurken har en exakt kopia av sig själv, och kopian vet inte om att den är en kopia']
+                   'Skurken har en exakt kopia av sig själv, och kopian vet inte om att den är en kopia',
+                   'Skurken är släkt med någon i gruppen och vill bjuda på middag först','Skurken har redan ångrat sig, men vågar inte säga det till sina hantlangare',
+                   '%{Personen} är skurkens livvakt och har aldrig förlorat en match i %{idrott}','Skurken har förberett en flyktväg till %{tid}',
+                   'Skurken är mycket populär bland vanligt folk, och ingen vill höra ett ont ord om %{skurkhenne}',
+                   'Skurken har ett intyg från %{gud} om att allt är tillåtet','Hela tillhållet är en kuliss. Det riktiga tillhållet ligger %{var}',
+                   'Skurken lyder i hemlighet order från en annan skurk, %{andra_skurken}','Skurken har köpt polisen, domstolen och väderleksrapporten',
+                   '%{Personen} har varit gift med skurken och vet allt om %{skurkhenne}, men vill ha %{sak} för att berätta',
+                   'Skurken sänder ut %{stralar} runt tillhållet, så att alla som närmar sig glömmer varför de kom',
+                   'Skurken kan bara besegras med %{sak}, och det finns bara ett enda exemplar kvar. Det ägs av %{personen}',
+                   'Skurken kan förvandla sig till %{djur} och gör det så fort det blir bråk',
+                   'Skurkens hantlangare är mycket trevliga och lider av dåligt samvete, men behöver lönen',
+                   'Skurkens hantlangare har gått ut i strejk och erbjuder gruppen att ta över jobbet',
+                   'Skurken har lärt sig gruppens alla svagheter av %{personen}, som en gång var deras vän',
+                   'Skurken är redan död, men har lämnat efter sig mycket noggranna instruktioner',
+                   'Skurken har en sköldpadda som heter Gullan, och den som skadar den får hela universum emot sig','Skurken är egentligen två personer som turas om',
+                   'Skurken ligger i krig med en annan skurk, %{andra_skurken}, och gruppen hamnar mitt emellan',
+                   'Skurken skickar blommor och vänliga brev till gruppen varje dag, och i varje kuvert ligger det frön till %{vaxter}','Om skurken blir gripen exploderar %{land}',
+                   'Skurken är bara ett barn, och föräldrarna vägrar att tro på det','Skurken har bjudit in pressen för att visa upp sitt mästerverk %{frist}',
+                   'Skurken har PSI-kraften %{psi} och använder den helt utan att skämmas','Skurken har tagit gruppens favoritkrog som gisslan',
+                   'Skurken har en domedagsmaskin som drivs med %{vatska}, och den har börjat ticka av sig själv',
+                   'Skurken vill egentligen bli stoppad och lämnar ledtrådar överallt, men de är alldeles för svåra',
+                   'Skurken tror att gruppen är inhyrda skådespelare och vägrar att ta hoten på allvar',
+                   'Den gripne visar sig vara en %{robot}robot som ser ut som skurken. Den riktiga skurken är kvar i tillhållet']
   
   # Vad tjuven har gjort med det som skurken vill ha tillbaka. %{den} är det stulna och %{tjuvhon} är tjuven
   TJUVGODS = ['%{Tjuvhon} har gömt %{den} %{var}','%{Tjuvhon} har redan sålt %{den} till %{nagon}','%{Tjuvhon} har %{den} i en låda under sängen','%{Tjuvhon} tycker att %{den} var %{tjuvhons} från början',
@@ -94,7 +143,8 @@ class Berattelse < Tabell
     @stulet = nil
     @skurk  = skurk
     @ord    = Hash.new
-    @ord.update(:skurk => skurk.name, :skurks => Tabell.genitiv(skurk.name), :skurkhon => skurk.han_hon) if skurk
+    @ord.update(:skurk => skurk.name, :skurks => Tabell.genitiv(skurk.name), :skurkhon => skurk.han_hon,
+                :skurkhenne => skurk.han_hon == 'hon' ? 'henne' : 'honom', :skurkhons => skurk.han_hon == 'hon' ? 'hennes' : 'hans') if skurk
   end
   
   # 'Bakom det hela ligger skurken Kalle Svensson, rymdpirat'
@@ -121,8 +171,8 @@ class Berattelse < Tabell
   def komplikation(egna = [])
     return nil if rand(100) >= CHANS_KOMPLIKATION
     alla = @skurk ? KRANGEL_ALLMANT + KRANGEL_SKURK : KRANGEL_ALLMANT
-    # De egna passar bäst till historien och är därför vanligast
-    return self.stycke([PROBLEM.sample, (rand(100) < 60 && egna.present? ? egna : alla).sample])
+    # De egna är få men passar bäst till historien, så de får en större chans än de annars skulle ha
+    return self.stycke([PROBLEM.sample, (rand(100) < 40 && egna.present? ? egna : alla).sample])
   end
   
   # Vad skurken kräver och vad som händer annars. Inte alla skurkar kräver något
@@ -182,6 +232,7 @@ class Berattelse < Tabell
     return Tabell.stor(self.detalj(lucka.to_s.sub(/\A./){|c| c.downcase}.to_sym).to_s) if lucka =~ /\A[[:upper:]]/
     return @ord[lucka] if @ord[lucka].present?
     case lucka
+    when :andra_skurken  then return self.namn_och_yrke(@scenario.skurk.slumpa)
     when :antal          then return (rand(99) + 2)
     when :en_tjuv        then return self.namn_och_yrke(self.ny_tjuv("allt som #{@skurk.name} hade stulit"))
     when :frist          then return FRISTER.sample

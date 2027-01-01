@@ -16,7 +16,12 @@ class AnnanHandelse < Berattelse
   
   ANNARS = ['%{Frist} går det inte längre att ändra på','%{Frist} blir det mycket värre','%{Frist} måste gruppen ha bestämt sig','%{Frist} får hela %{land} reda på det']
   
-  KRANGEL = ['Alla inblandade minns det som hände på olika sätt, och alla har rätt','%{Personen} har hyrt skådespelare för att lura gruppen','Det här har hänt förut, och förra gången slutade det illa','Någon i gruppen har lovat bort sig samma kväll','Det finns ett kvitto på alltihop, utställt på gruppens namn']
+  KRANGEL = ['Alla inblandade minns det som hände på olika sätt, och alla har rätt','%{Personen} har hyrt skådespelare för att lura gruppen','Det här har hänt förut, och förra gången slutade det illa','Någon i gruppen har lovat bort sig samma kväll','Det finns ett kvitto på alltihop, utställt på gruppens namn',
+             'Alltihop är ett vad mellan %{gud} och någon som är mycket värre','Gruppens motståndare har precis samma problem och kommer för att be om hjälp',
+             'Det finns en manual, men den slutar mitt i en mening','%{Personen} har redan berättat slutet för alla utom gruppen',
+             'Den som försöker hjälpa till gör det bara värre, och alla vill hjälpa till','Det går bara att lösa om hjältarna erkänner något pinsamt',
+             'Alltihop upprepas i mindre skala bland några %{flera_djur}, och de har kommit längre',
+             'Det som verkar vara problemet är egentligen lösningen på ett annat problem','En klocka har börjat ticka, och ingen vet var den står']
   
   FEELINGS       = %w(kärlek hat sorg förälskelse maktbegär dominans ilska glädje beskyddarinstinkt upphetsning rädsla skräck trötthet empati vrede oro likgiltighet)
   
@@ -60,11 +65,11 @@ class AnnanHandelse < Berattelse
     return "sällskapsresebekymmer (#{@scenario.krig.ras})"                           if rnd < 6
     return "en intervju med #{@scenario.roll(@scenario.upptackt.persontyp)}"         if rnd < 7
     return "olympiska spel i #{Array.new(rand(4)+2){ @scenario.idrott.slumpa }.uniq.join(', ')}" if rnd < 8
-    return "gruppen blir anklagad för ett brott (#{@scenario.brott.text}) mot #{@scenario.offer.offer_tabell}" if rnd < 9
+    return @scenario.rattegang.text(:gruppen)                                        if rnd < 9
     return "en ond hemlighet ur det förflutna för #{@scenario.roll(@scenario.upptackt.persontyp)}: #{@scenario.brott.text}" if rnd < 10
     return "en i gruppen har en dröm som känns som ett helt äventyr: #{@scenario.handelse_text(@scenario.bihandelse)}" if rnd < 11
     return "gruppen hamnar i en annan dimension, som är som ett annat rollspelssystem. Där händer följande: #{@scenario.handelse_text(@scenario.scenarioide)}" if rnd < 12
-    return "mänskligheten ställs inför rätta av den hypermäktiga rasen #{@scenario.random_ras(nil, false).name}" if rnd < 13
+    return @scenario.rattegang.text(:manskligheten)                                  if rnd < 13
     return "gruppen får ett heligt uppdrag från en gud. Det gäller följande: #{@scenario.handelse_text(@scenario.scenarioide)}" if rnd < 14
     return 'gruppen fastnar i ett rekursivt, grovhugget, naturalistiskt och existentialistiskt drama' if rnd < 15
     return "gruppen är med i Dolda kameran, som har iscensatt följande: #{@scenario.handelse_text(@scenario.bihandelse)}" if rnd < 16
@@ -97,12 +102,7 @@ class AnnanHandelse < Berattelse
     return 'gruppen tvingas flytta sin bas, eftersom de har gjort sig impopulära' if rnd < 46
     return 'alla vapen förklaras olagliga och ska smidas om till plogbillar'      if rnd < 47
     return "vetenskap förklaras vara häxeri, och vetenskapsmän jagas, bland annat #{@scenario.roll(@scenario.upptackt.vetenskapsman)}" if rnd < 48
-    if rnd < 55
-      inblandad = self.inblandning
-      text = "gruppen gör ett tidshopp till #{self.tidshopp}"
-      text += ", där #{inblandad} också är inblandad" if inblandad.present?
-      return text
-    end
+    return @scenario.tidsresa.text(:hopp)                                            if rnd < 55
     return 'gruppen förflyttas till en värld som är som en tecknad film'               if rnd < 56
     return 'världens alla hundar kommer fram och vill ha mat av gruppen'               if rnd < 57
     return "gruppen blir hjärnzappad av #{@scenario.stralar.slumpa}"                   if rnd < 58
@@ -111,10 +111,10 @@ class AnnanHandelse < Berattelse
     return 'gruppen hamnar på adresslistan för en massa skräpig reklam'                if rnd < 61
     return "en djurart (#{@scenario.djur.slumpa(false)}) är utrotningshotad"           if rnd < 62
     return 'en nedläggningshotad cirkus ber gruppen om hjälp med en schysst akt'       if rnd < 63
-    return 'gruppen hamnar i en tidsloop och möter sig själva, som gör konstiga saker' if rnd < 64
+    return @scenario.tidsresa.text(:slinga)                                          if rnd < 64
     return 'en universell revisor börjar förklara bort gruppens existens'              if rnd < 65
     return 'ett kosmiskt moln gör alla andra människor minst lika bra som gruppen'     if rnd < 66
-    return "en person från #{self.tidshopp} har hamnat fel och vill ha hjälp"          if rnd < 67
+    return @scenario.tidsresa.text(:vilse)                                           if rnd < 67
     return 'gruppen fastnar i en stötvis tidssvacka, där de först måste berätta vad de ska göra och sedan inte kan påverka det' if rnd < 68
     return 'ingenting händer, så spela ett annat spel i stället'                       if rnd < 69
     return 'en konferens för psykopatiska mördarpatologer'                             if rnd < 70

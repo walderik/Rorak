@@ -22,7 +22,12 @@ class Falla < Berattelse
   BRATTOM = ['Fällan gör slut på sina fångar %{frist}','%{Frist} kommer skurken för att titta på resultatet','Luften räcker inte längre än så här: den tar slut %{frist}','%{Frist} sprängs alltihop, för skurken lämnar aldrig några spår']
   
   KRANGEL = ['Det finns en fälla till, strax utanför utgången','Fällan är gillrad för några helt andra, och de är på väg','En av dem som sitter fast är egentligen skurken själv, i förklädnad','Det som såg ut som lockbetet är äkta och behöver verkligen hjälp',
-             'Skurken har själv fastnat i fällan och vill samarbeta','Fällan är godkänd av myndigheterna, och det är olagligt att förstöra den']
+             'Skurken har själv fastnat i fällan och vill samarbeta','Fällan är godkänd av myndigheterna, och det är olagligt att förstöra den',
+             'Fällan är så gammal att den slår igen i slow motion','Fällan har en egen vilja och har börjat tycka om sina fångar',
+             'Det finns en till grupp i fällan, ledd av %{personen}, och de vill äta upp förrådet själva','Alla försök att ta sig ut gör fällan större',
+             'Fällan är inomhus i en annan fälla, som är ännu större','Det går att lämna fällan när som helst, men det vet bara den som frågar',
+             'Fällan visas direkt i televisionen, och tittarna röstar om vad som skall hända','Den som tar sig ut först måste lämna kvar någon annan',
+             'Ritningarna till fällan såldes som pussel, och %{personen} har den sista biten']
   
   # Fällan som huvuduppgift, berättad som en historia
   def berattelse
