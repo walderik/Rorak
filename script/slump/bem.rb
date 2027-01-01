@@ -6,11 +6,11 @@ class Bem
   ANIMAL_INTELLIGENS = %w(intelligenta människolika civilisationsskapande superintelligenta telepatiska kloka begåvade logiska aggressiva djuriska boklärda visa humana smarta 
                           empatiska lättirriterade visa grälsjuka gatusmarta instinktiva)
   
-  HORRORS = ['fasansfulla','hemska','iskalla','fruktansvärda','skrämmande','skräckingjagande','skoningslösa','osårbara','ostoppbara','obevekliga','outtröttliga','kusliga']
+  HORRORS = ['fasansfulla','hemska','iskalla','fruktansvärda','skrämmande','skräckinjagande','skoningslösa','osårbara','ostoppbara','obevekliga','outtröttliga','kusliga']
   
   ALIENS_COLORS = %w(gröna gröna blå grå grå rosa röda blodröda halvgenomskinliga guldfärgade silverfärgade skinande vibrerande regnbågsfärgade)
   
-  BESKRIVNINGAR = ['BEM','Bug Eyed Monsters','Aliens','Rymdvarelser','Utomjordingar','Utomjordingar','Varelser från yttre rymden','Humanoider','Humanoid-liknande']
+  BESKRIVNINGAR = ['BEM','Bug Eyed Monsters','Aliens','Rymdvarelser','Utomjordingar','Utomjordingar','Varelser från yttre rymden','Humanoider','Humanoidliknande']
   
   STORA_PREFIX = %w(Diplicus Giganticus Härskar Mega Superior Super Kejsar Döds Mörker Dark Biggus Riesenisk Regeln Vorgesetzter Dödsmörker Imperator Todesfinsternis Tod Dunkelheit
                     Ténèbres Swartze Règles Mort Grand Gros)
@@ -41,7 +41,7 @@ class Bem
   
   FABRIKSEGENSKAPER = ['',' med raketer',' som flyter',' som drivs av kol',' som slukar uran',' som bara vill väl',' som drivs av %{vatska}']
   
-  ENERGIER = %w(energi energi ljus ljusfälts elektricitet magnetism radioaktivitets röntgen värme köld elektromagnetism gravitations känsloenergi)
+  ENERGIER = %w(energi energi ljus ljusfälts elektricitets magnetism radioaktivitets röntgen värme köld elektromagnetism gravitations känsloenergi)
   
   KOLLEKTIVPREFIX = %w(Kollektivet kollektiva Gemensamma Assimilationen Konfederationen Gemenskapen Gruppen Mängden Alla Stora Bara Förenade United Join Annex Consort
                        Harmoniska Harmony Allierade Fredliga Kombinerade Vereinigt Zusammen Uni Unionen Unis Enkla Basic Pacifique Friedlich)
@@ -58,8 +58,8 @@ class Bem
                         'doftmarkeringar','dikter','ristade symboler','färgskiftningar','visslingar']
   
   LIKNANDE_VARELSER = ['dimensionsskiftare','elektricitetsvarelser','skapare','kollektiv intelligens','rymdhålsantikroppar','kattliknande varelser','drakliknande varelser',
-                       'grodliknande varelser','hundliknande varelser','människolika','växtvarelser','musselliknande, ev med ben','nästan humanoida','dinosaurievarelser',
-                       'balongliknande varelser']
+                       'grodliknande varelser','hundliknande varelser','människolika','växtvarelser','musselliknande, eventuellt med ben','nästan humanoida','dinosaurievarelser',
+                       'ballongliknande varelser']
   
   UTSONDRINGSSATT = %w(Dreglar Slemmar Spottar Utsöndrar Svettas Gråter Dricker Kräks)
   
@@ -99,8 +99,8 @@ class Bem
   
   FORTPLANTNINGSSATT = ['','','','','','','','','','Äggläggande, ','Äggläggande, ','Befruktar andras ägg, ','Med sporer, ','Med pollen, ']
   
-  FORE_DODEN = ['','','','','','','','','Skriker sorgset och ', 'Springer runt brinnande och ','Dör långsamt och sedan ','Gör en kraftfull attack mot närmaste fiende och ',
-                'Utsöndrar mängder av %{vatska} och sedan ','Skickar ut ett varningsrop och ']
+  FORE_DODEN = ['','','','','','','','','Skriker sorgset och ', 'Springer runt brinnande och ','Dör långsamt och ','Gör en kraftfull attack mot närmaste fiende och ',
+                'Utsöndrar mängder av %{vatska} och ','Skickar ut ett varningsrop och ']
   
   NO_SKILLS = ['Bränna','Dela sig','Pansar','Explodera','Flyga','Radiovågor','Regenerera','Rymdtidsvävshoppa','Krossa','Röntgensyn','Kärnreaktion','Svälla','Tända eld',
                'Krympa','Mala','Titta långt','Titta nära','Målsöka','Värme','Kyla','Osynlighet','Äta fiender','Slemma','Bli vätska','Ostoppbar','Telepati','Studsa',
@@ -147,7 +147,7 @@ class Bem
   def to_a
     @fortplantning ||= self.get_fortplantning
     trivs   = @env if @env.present?
-    trivs ||= "#{@planet.planettyp} (#{@planet.name})" if @planet.present?
+    trivs ||= "På #{@planet.planettyp} (#{@planet.name})" if @planet.present?
     trivs ||= 'Under jordliknande förhållanden'
     vanligen = (rand(100) < 30) ? Bem.livsaskadning(@scenario, false, false) : Bem.livsaskadning(@scenario, false, true) # Konstig kod för minska antalet 'Onda'
     out = Utskrift.namn(@name)
@@ -263,7 +263,7 @@ class Bem
       atr = Tabell.fyll(FABRIKSEGENSKAPER, :vatska => @scenario.rymdraket.material_floating).sample
       @int = self.intelligens
       self.set_estetik
-      @siz = ['Stora','Jättestora','Fotbollsplansstora','Stor som en stad','Stora som hus'].sample
+      @siz = ['Stora','Jättestora','Fotbollsplansstora','Stora som en stad','Stora som hus'].sample
       @no_skills << 'Bygga kopior av sig själv'
       @no_skills << 'Skjuta projektiler'     if rand(100) < 90
       @no_skills << 'Mångdimensionalogi'     if rand(100) < 20
@@ -299,11 +299,11 @@ class Bem
       @kommunikation = self.get_kommunikation if rand(100) < 15
       self.set_estetik
       @siz = ['','','','ganska ','väldigt ','mycket '].sample + self.storlek
-      ren_energi = energi.sub(/(fält|aktivitet|gravitation)s\z/){ $1 } # Utan s, 'ljusfälts' passar bara i 'ljusfälts-varelser'
+      ren_energi = energi.sub(/(fält|aktivitet|elektricitet|gravitation)s\z/){ $1 } # Utan s, 'ljusfälts' passar bara i 'ljusfältsvarelser'
       @no_skills << 'Ge ' + ren_energi
       @no_skills << 'Neutralisera '+ren_energi   if rand(100) < 40
       @no_skills << 'Regenerera'             if rand(100) < 30
-      return "#{color.capitalize} #{energi}-varelser"
+      return "#{color.capitalize} #{energi}varelser"
     elsif rnd < 27
       @no_skills << 'Resa i tiden'
       @no_skills << 'Regenerera'             if rand(100) < 30
@@ -342,7 +342,7 @@ class Bem
       # Här måse vi sätta namnet direkt.
       prefixes = KOLLEKTIVPREFIX+storprefixes
       self.name = RandomName.bem(prefixes)
-      ut = "Kollektiv av assimilerade raser. Däribland "
+      ut = "Kollektiv av assimilerade raser, däribland "
       raser = Array.new
   #    2.times do 
       (rand(4)+1).times do 
@@ -352,7 +352,7 @@ class Bem
         ras.attributes << "#{asim} assimilerade av #{self.name}"
         raser << ras
       end
-      ut << raser.collect{ |ras| ras.name }.join(' och ')+'.'
+      ut << Tabell.lista(raser.collect{ |ras| ras.name })
       @int = self.intelligens(animal_how)
       @kommunikation = self.get_kommunikation if rand(100) < 20
       @no_skills << 'Telepati'               if rand(100) < 80
@@ -452,7 +452,7 @@ class Bem
       @no_skills << 'Spå framtiden'          if rand(100) < 70
       return "övernaturliga genier"
     end
-    return "deras intelligens går inte att definiera enligt våra mått."
+    return "går inte att definiera enligt våra mått"
   end
   
   # Tabell 20.4 - Kommunikation
@@ -478,7 +478,7 @@ class Bem
     via += ' på vers'                                  if rand(100) < 10
     via += ' utan ' + ['verb','substantiv','pluralformer','första person','räkneord','räkneord högre än två'].sample if rand(100) < 10
     if via.include?('mutationer')
-      @attributes << "Använder #{@scenario.mutation.slumpa} för kommunikation"
+      @attributes << "Kan #{@scenario.mutation.slumpa} och använder det för att kommunicera"
     end
     return "Kommunicerar via " + via
   end
@@ -547,7 +547,7 @@ class Bem
       (rand(4)+1).times do
         psis << @scenario.psi.slumpa
       end
-      return 'Kan ' + psis.uniq.join(' och ') + ' (PSI)'
+      return 'Kan ' + Tabell.lista(psis.uniq) + ' (PSI)'
     end
     if rand(max) < 1
       mat   = @scenario.stralar.slumpa if rand(100) < 5
@@ -762,6 +762,6 @@ class Bem
     if rand(100) < 80
       return scenario.ofardighet.fyll(OVANLIGA_NO_SKILLS.sample)
     end
-    return scenario.ofardighet.fyll(['Komma på lösning av scenario','Resa i tiden till %{tid}'].sample)
+    return scenario.ofardighet.fyll(['Komma på lösningen på scenariot','Resa i tiden till %{tid}'].sample)
   end
 end

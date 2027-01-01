@@ -18,7 +18,7 @@ class Musik < Tabell
       psis = Array.new
       typer =%w(vibrafony symfoni jamsession opera operett jamsession)
       (1+rand(3)).times { psis << @scenario.psi.slumpa }
-      return "psionisk #{typer.sample} (#{psis.uniq.join(' och ')})"
+      return "psionisk #{typer.sample} (#{Tabell.lista(psis.uniq)})"
     end
     if rand(100) < 4
       askadning = Bem.livsaskadning(@scenario)

@@ -4,8 +4,8 @@ class Upptackt < Berattelse
   NYHETEN = ['Det står på första sidan i alla tidningar: "%{Upptackten}"','Längst ner på sidan %{antal} i kvällstidningen, under annonserna för %{sak}, finns en liten notis: "%{Upptackten}"','Ett telegram kommer till gruppen av misstag: "%{Upptackten}"',
              'Ryktet går i alla hamnkrogar mellan %{land} och %{land}: "%{Upptackten}"','%{Personen} har talat i sömnen, och nu vet hela hotellet: "%{Upptackten}"','Radion avbryter ett program med %{musik} för ett extra meddelande: "%{Upptackten}"']
   
-  BETYDELSE = ['Om det är sant måste alla läroböcker skrivas om','Det är värt mer än allt %{material} i hela universum','Det kan göra slut på alla krig, eller starta %{antal} nya','Det bevisar att %{gud} har ljugit','Ingen förstår vad det betyder, men alla är överens om att det är viktigt',
-               'Det kan göra alla i %{land} arbetslösa','Någon hade redan gjort samma upptäckt för %{antal} år sedan, och den personen försvann']
+  BETYDELSE = ['Om det är sant måste alla läroböcker skrivas om','Det är värt mer än %{allt_material} i hela universum','Det kan göra slut på alla krig, eller starta %{antal} nya','Det bevisar att %{gud} har ljugit','Ingen förstår vad det betyder, men alla är överens om att det är viktigt',
+               'Det kan göra alla %{i_land} arbetslösa','Någon hade redan gjort samma upptäckt för %{antal} år sedan, och den personen försvann']
   
   # Vad skurken vill. Texten 'Hon ...'
   VILL_HA = ['vill ta åt sig äran','vill ha upptäckten för sig själv och bygga ett vapen som skjuter %{stralar}','vill att upptäckten glöms bort, för den avslöjar en gammal hemlighet','tänker sälja upptäckten till högstbjudande %{var}','har redan försökt muta alla inblandade med %{sak}',
@@ -24,7 +24,7 @@ class Upptackt < Berattelse
              'Upptäckaren har ångrat sig och försöker bränna alla anteckningar','Upptäckten har redan sålts till %{antal} olika köpare',
              'Två upptäckare påstår sig ha varit först, och den andra är %{personen}','Upptäckten är en fälla som har legat och väntat i tusentals år',
              'Upptäckten har börjat upptäcka oss','Det går bara att se upptäckten om man har druckit %{vatska}',
-             'Den som läser hela rapporten somnar och vaknar i %{mytisk_plats}','Upptäckten tillhör enligt en gammal lag den som först sätter sig på den',
+             'Den som läser hela rapporten somnar och vaknar %{i_mytisk_plats}','Upptäckten tillhör enligt en gammal lag den som först sätter sig på den',
              'Upptäckaren är avbildad på en grottmålning från %{tid}']
   
   # Vanliga yrken som annars bara finns i längre varianter i tabell 5.2, till exempel 'ensam skogshuggare'
@@ -295,13 +295,13 @@ class Upptackt < Berattelse
     return "religiöst hänförd (#{Bem.livsaskadning(@scenario)})" if rnd < 50
     return 'berömmande'                                          if rnd < 55
     return 'nedlåtande'                                          if rnd < 60
-    return 'misstrogen, ingen tror på det'                       if rnd < 65
+    return 'misstrogen, och ingen tror på det'                       if rnd < 65
     return "falsk, men verkar vara #{self.reaktion(true)}"       if rnd < 70
     return 'obefintlig, eftersom alltihop är en illusion'        if rnd < 75
     return "lidelsefull (#{@scenario.annan_handelse.kanslor})"   if rnd < 80
     return 'anklagande'                                          if rnd < 85
     return 'en mediasensation som ingen riktigt tror på'         if rnd < 90
-    return 'vetenskapliga avhandlingar'                          if rnd < 95
-    return 'blandad: ' + Array.new(rand(3)+2){ self.reaktion(true) }.uniq.join(', ')
+    return 'att skriva vetenskapliga avhandlingar'                          if rnd < 95
+    return 'blandad: ' + Tabell.lista(Array.new(rand(3)+2){ self.reaktion(true) }.uniq)
   end
 end

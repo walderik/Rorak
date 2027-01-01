@@ -8,7 +8,7 @@ class Offer < Tabell
     lines = [self.kidnappningsmening]
     skurk = @scenario.skurk.slumpa
     lines << "Bakom det hela ligger skurken #{skurk.name}"
-    lines << "Skurkens tillhåll är #{skurk.tillhall}" if skurk.tillhall.present?
+    lines << skurk.tillhallet if skurk.tillhall.present?
     return lines.map{|line| self.mening(line)} + @scenario.vittne.slumpa(:kidnappning, skurk)
   end
   
@@ -50,7 +50,7 @@ class Offer < Tabell
       planet = @scenario.random_planet
       planet.civilisation ||= @scenario.plats.historie_niva
       planet.attributes << 'Befolkningen saknas'
-      return "Befolkningen på planeten #{planet.name}, som är på #{@scenario.plats.niva(planet.civilisation)},", false, :befolkning, planet
+      return "Befolkningen på planeten #{planet.name}, som befinner sig på #{@scenario.plats.niva(planet.civilisation)},", false, :befolkning, planet
     else
       # Sak
       planet = @scenario.ny_planet
@@ -67,7 +67,7 @@ class Offer < Tabell
     rnd = rand(100)
     return self.offerperson('vän till gruppen')                                            if rnd < 3
     return self.offerperson('släkting till någon i gruppen')                               if rnd < 7
-    return "befolkningen på planeten #{@scenario.random_planet.name}, som är på #{@scenario.plats.niva}" if rnd < 9
+    return "befolkningen på planeten #{@scenario.random_planet.name} (#{@scenario.plats.niva})" if rnd < 9
     return "hela staden #{RandomName.stad}, #{%w(med utan).sample} husen"                  if rnd < 10
     return "planeten #{@scenario.random_planet.name}"                                      if rnd < 13
     return "ett solsystem med #{rand(6)+2} planeter, bland annat #{@scenario.random_planet.name}"                                       if rnd < 14

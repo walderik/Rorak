@@ -17,7 +17,7 @@ class Rymdraket < Tabell
   MATERIALEGENSKAPER = %w{komprimerad svampartad frätande kylande röd grön glänsande svart purpurfärgad glödande radioaktiv självlysande oljig kristallin levande spröd}
   
   MATERIAL_ETT    = /(silver|stål|krom|läder|papper|järn|glas|trä|bly|guld|uran|ium|kol|material|nylon|elektrum|amalgam|flogiston|slem|gelatin|vatten|blod|brom|jod|te|kaffe|bränsle|medel|glycerin|klor)\z/
-  MATERIAL_FLERA  = /(muskler|utsöndringar|kristaller|ben)\z/
+  MATERIAL_FLERA  = /(muskler|utsöndringar|kristaller|strålar|ben)\z/
   
   VATSKEEGENSKAPER = ['kall','kokande','frätande','illaluktande','giftig','självlysande','oljig','attackerande']
   
@@ -25,12 +25,15 @@ class Rymdraket < Tabell
   def slumpa
     storlek    = self.storlek
     drivs_med  = self.framdrivning
-    alder      = self.alder
-    egenskaper = ["drivs med #{drivs_med}"] + Array.new(rand(3)+1){ self.attribut }.uniq
-    sist = egenskaper.pop
+    alder      = self.alder.sub(/\Aung\z/, 'ny')
+    # Bara en form, ett utseende och ett sätt att landa. Allt som raketen 'är' skrivs ihop på slutet
+    egenskaper = Array.new(rand(3)+1){ self.attribut }.uniq{|text| text[/formad|ser ut|landar/].to_s.sub('formad', 'ser ut').presence || text}
+    ar, ovriga = egenskaper.partition{|text| text.start_with?('är ')}
+    egenskaper = ["drivs med #{drivs_med}"] + ovriga
+    egenskaper << 'är ' + Tabell.lista(ar.map{|text| text.sub('är ', '')}) if ar.present?
     # Åldrar som 'från framtiden' passar bäst efter ordet rymdraket
-    return "en #{storlek} rymdraket #{alder} som #{egenskaper.join(', ')} och #{sist}" if alder.start_with?('från')
-    return "en #{alder}, #{storlek} rymdraket som #{egenskaper.join(', ')} och #{sist}"
+    return "en #{storlek} rymdraket #{alder} som #{Tabell.lista(egenskaper)}" if alder.start_with?('från')
+    return "en #{alder}, #{storlek} rymdraket som #{Tabell.lista(egenskaper)}"
   end
   
   # Tabell 20.1 - Storlek
@@ -94,7 +97,7 @@ class Rymdraket < Tabell
     return 'kärlek'                                                   if rnd < 96
     return 'meditation'                                               if rnd < 98
     # 1D6+1 olika sätt
-    return Array.new(rand(6)+2){ self.framdrivning(true) }.uniq.join(' och ')
+    return Tabell.lista(Array.new(rand(6)+2){ self.framdrivning(true) }.uniq)
   end
   
   # Tabell 13.2 - Ålder. Används för rymdraketer och magiker
@@ -166,7 +169,7 @@ class Rymdraket < Tabell
     return 'landar horisontellt'                                                    if rnd < 79
     return "har ett laboratorium för en #{@scenario.upptackt.vetenskapsman}"        if rnd < 81
     return "fraktar #{@scenario.sak.slumpa(false)}"                                 if rnd < 83
-    return "kan " + Array.new(rand(3)+1){ @scenario.psi.slumpa }.uniq.join(' och ') if rnd < 84
+    return "kan " + Tabell.lista(Array.new(rand(3)+1){ @scenario.psi.slumpa }.uniq) if rnd < 84
     return 'sprakar'                                                                if rnd < 85
     return 'ryker'                                                                  if rnd < 87
     # 88 Annan egenskap [Tab. 20.6] passar bara levande varelser, så slå om
@@ -183,7 +186,7 @@ class Rymdraket < Tabell
   # Tabell 13.3.1 - Hårt material
   def material_hard
     return "kristalliserade #{@scenario.stralar.slumpa}" if rand(100) < 3
-    return "frusen vätska - #{self.material_floating}" if rand(100) < 3
+    return self.fruset if rand(100) < 3
     if rand(100) < 7
       mtrl = OVANLIGA_MATERIAL.sample
     elsif rand(100) < 5
@@ -206,6 +209,19 @@ class Rymdraket < Tabell
       return self.boj(prefix, mtrl) + ' och ' + self.boj(prefix2, mtrl) + ' ' + mtrl
     end
     return mtrl
+  end
+  
+  # En frusen vätska: 'fruset kvicksilver' eller 'frusen bensin'
+  def fruset
+    vatska = self.material_floating.sub(/\A(en|flytande) /, '')
+    return self.boj('frusen', vatska.split(/ med | som | \(/).first) + ' ' + vatska
+  end
+  
+  # Allt som finns av ett material: 'allt guld', 'all sandsten' eller 'alla muskler'
+  def allt_material
+    material = self.material_hard
+    return 'allt ' + material if material =~ MATERIAL_ETT
+    return (material =~ MATERIAL_FLERA ? 'alla ' : 'all ') + material
   end
   
   # Böjer en materialegenskap så att den passar materialet

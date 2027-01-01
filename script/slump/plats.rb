@@ -22,9 +22,9 @@ class Plats < Tabell
   ETT_PREFIX = ['','','','','','','','','','stort ','litet ','gigantiskt ','jättelitet ','bortglömt ','hemligt ','förbjudet ','populärt ','heligt ','ensligt ']
   
   # Platser som ingen äger
-  PLATSER = ['en %{en}kongress för advokater','en %{en}kongress för clowner',"nyhetsredaktionerna",'en %{en}skönhetstävling',"skolorna","lärarrummen",'en %{en}science fiction kongress',
+  PLATSER = ['en %{en}kongress för advokater','en %{en}kongress för clowner',"nyhetsredaktionerna",'en %{en}skönhetstävling',"skolorna","lärarrummen",'en %{en}science fiction-kongress',
              'en %{en}kloak','en %{en}skattgömma för en rymdpirat',"huvudstaden",'en %{en}poesitävling','ett %{ett}universitet','en %{en}kompisklubb','ett %{ett}bröllop',
-             'en %{en}begravning','ett %{ett}barnhem','en %{en}plats där androider skapas','ett %{ett}kemilabb','en %{en}rymdkadett-skola','en %{en}tunnelbana','en %{en}övergiven väg',
+             'en %{en}begravning','ett %{ett}barnhem','en %{en}plats där androider skapas','ett %{ett}kemilabb','en %{en}rymdkadettskola','en %{en}tunnelbana','en %{en}övergiven väg',
              'en %{en}kocktävling','en %{en}spioncentral','en %{en}urskog','en %{en}jättehemlig anläggning för atombombsprov','en %{en}bergstopp',
              'en %{en}hemlig militär forskningsanläggning','en %{en}filminspelning','en %{en}fabrik','en %{en}glaciär','en %{en}krater','ett %{ett}slagfält','en %{en}kyrkogård',
              'en %{en}kyrkogård för robotar','en %{en}stenring','en %{en}vulkan','ett %{ett}träsk fullt av %{flera_djur}','en %{en}oas','ett %{ett}vrak efter en rymdraket',
@@ -131,7 +131,7 @@ class Plats < Tabell
       end
       if rnd < 120
         what = %w{rymdhamn rymdstation}.sample
-        planet.attributes << 'Har viktig ' + what
+        planet.attributes << 'Har en viktig ' + what
         return "en #{what} på planeten #{planet.name}"
       end
       return "en satellit runt #{@scenario.random_planet.name}" if rnd < 130
@@ -145,7 +145,7 @@ class Plats < Tabell
         org = self.mystiskt_land
         planet.attributes << "Befolkningen koloniserade ursprungligen #{org}"
         planet.befolkningar << planet.get_befolkning if planet.befolkningar.length < 2
-        return "hemmen på planeten #{planet.name} åt dem som ursprungligen koloniserade #{org}"
+        return "hemmen på planeten #{planet.name} för dem som ursprungligen koloniserade #{org}"
       end
       org = self.mystiskt_land
       kolonityp = Planet::KOLONITYPER.sample
@@ -225,10 +225,22 @@ class Plats < Tabell
   
   # Sätter rätt ord framför en plats: 'i Sverige', 'på Island', 'på planeten Mars', 'vid en röd sol'
   def i(plats)
-    return 'på ' + plats  if plats =~ /\A(planeten |hela Jorden)/ || plats =~ PA_PLATSER
+    # Några mytiska platser låter mer som beskrivningar än som namn
+    plats = plats.sub(/\A./){|c| c.downcase} if plats =~ /\A(Mitten av|Andra sidan|Öster om|Den |Världens tak|Livets källa|Vindarnas hem|Tidens slut|Regnbågens slut|Månens mörka)/
+    return plats          if plats =~ /\Aöster om/
+    return 'vid ' + plats if plats =~ /\A(tidens slut|regnbågens slut|livets källa|Stonehenge|Axis mundi)/
+    return 'på ' + plats  if plats =~ /\A(planeten |hela Jorden|världens tak|den gråaste|Barsoom|(Mars|Venus|Merkurius|Ceres|Jupiter|Uranus|Neptunus|Pluto|Vulkan|Planet X)\z)/ || plats =~ PA_PLATSER
     return 'i '  + plats  if plats =~ /\A(en tidsdimension|en \S+ (djungel|militärdiktatur))/
     return 'vid ' + plats if plats =~ /\A(en|ett) /
     return 'i '  + plats
+  end
+  
+  # En hel plats från tabell 27 med rätt ord framför, när något händer 'vid en vulkan' men 'i Sverige'
+  def vid(plats = self.slumpa)
+    return 'på ' + plats     if plats =~ /\A(\S+planeten |\S+ planeten |en satellit|den mystiska platsen|en (\S+ )?stäpp)/ || plats =~ / hemplanet /
+    return 'i ' + plats      if plats =~ /\A(mitten av|en (\S+ )?(amerikansk )?(stad|grotta) |kloakerna|huvudstaden)/
+    return 'vid ' + plats    if plats =~ /\A(?!en tidsdimension|planeten|hela Jorden|tomma|öde|asteroidbältet)[[:lower:]]/ || plats =~ / militära /
+    return self.i(plats)
   end
   
   # Tabell 27.1 - Land

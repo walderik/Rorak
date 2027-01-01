@@ -49,7 +49,7 @@ class Vittne < Tabell
                      'minns det bara under hypnos','pratar hellre om %{idrott}','har skrivit ett brev om saken men inte vågat posta det','skryter och påstår sig nästan ha stoppat det hela',
                      'räknar ut sannolikheten för allt på sin räknesticka','litar inte på polisen och pratar bara med rymdhjältar','spelar upp hela händelsen med olika röster',
                      'berättar det helt utan känslor, som en väderrapport','byter ämne varje gång det börjar bli intressant',
-                     'berättar det med rösten full av %{kansla}','vill ha %{sak} i utbyte mot fler detaljer','sjunger alltihop som %{musik}','är övertygad om att %{gud}, ligger bakom',
+                     'berättar det med rösten full av %{kansla}','vill ha %{sak} i utbyte mot fler detaljer','sjunger alltihop som %{musik}','är övertygad om att %{gud} ligger bakom',
                      'tror att allt beror på %{stralar}','har redan berättat allt för %{forskare}','jämför hela tiden med hur det var i %{tid}','vill bara prata på en hemlig plats %{plats}',
                      'berättar allt för %{djur} och låter andra lyssna','är rädd för %{soldater} och vill ha beskydd','menar att det bevisar att livets mening är %{mening}']
   
@@ -179,7 +179,7 @@ class Vittne < Tabell
     return 'Allt är sant'                                                             if rnd < 34
     return "Det mesta är sant, men #{hon} minns fel på en viktig detalj"              if rnd < 45
     return "Det är sant, men kraftigt överdrivet"                                     if rnd < 54
-    return "Det är lögn, för att skydda #{@scenario.random_person(nil, person.name).name}" if rnd < 61
+    return "Det är en lögn för att skydda #{@scenario.random_person(nil, person.name).name}" if rnd < 61
     return "Det är lögn, för #{hon} är mutad av #{skurk.present? ? skurk.name : 'någon okänd'}" if rnd < 68
     return "Det är sant, men #{hon} är hotad till livet och håller inne med det viktigaste" if rnd < 76
     return "Det är sant, men #{hon} var själv inblandad och försöker dölja det"       if rnd < 82

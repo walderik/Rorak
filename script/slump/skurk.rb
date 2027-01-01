@@ -31,7 +31,7 @@ class Skurk < Tabell
     return {:yrke => 'besatt medlem av gruppen'}                                             if rnd < 40
     return {:yrke => 'ond handelsman'}                                                       if rnd < 42
     return {:yrke => "befälhavare för #{@scenario.soldater.slumpa} som är #{@scenario.krig.nagra_ar}"} if rnd < 44
-    return {:yrke => 'ond eller existentialistisk filosof', :skp_bonus => 20}                if rnd < 46
+    return {:yrke => "#{%w(ond existentialistisk).sample} filosof", :skp_bonus => 20}                if rnd < 46
     return {:yrke => "religiös fanatiker som dyrkar #{@scenario.overnaturligt.gudanamn}"}    if rnd < 48
     return {:yrke => "ond musiker (#{@scenario.musik.slumpa})", :onda_egenskaper => rand(2)+1} if rnd < 50
     return {:yrke => 'psykopatisk mördare', :skp_bonus => 8, :onda_egenskaper => rand(4)+2}  if rnd < 52

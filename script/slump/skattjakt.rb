@@ -37,7 +37,7 @@ class Skattjakt < Berattelse
   SANNINGAR = ['Skatten är precis så mäktig som legenden säger, och det är det som är problemet','I kistan ligger bara en lapp: "Jag kom först". Den är undertecknad av %{personen}','Skatten är levande och vill inte bli hittad','Skatten är en förfalskning. Den riktiga har hela tiden funnits hos den som gav gruppen uppdraget',
                'Skatten är äkta, men så stor att den inte går att flytta','Skatten är locket på något som absolut inte borde släppas ut','Skatten är en biljett till nästa skattjakt','Skatten är fantastisk, men den som rör vid den måste vakta den i %{antal} år']
   
-  TIDSGRANS = ['Platsen går bara att komma in på %{frist}','%{Frist} hinner skurken fram','%{Frist} störtar hela platsen samman','%{Frist} löper förbannelsen ut, och då blir skatten till damm']
+  TIDSGRANS = ['Ingången öppnas bara en enda gång, och det är %{frist}','%{Frist} hinner skurken fram','%{Frist} störtar hela platsen samman','%{Frist} löper förbannelsen ut, och då blir skatten till damm']
   
   KRANGEL = ['Kartan är ritad upp och ner','Kartan är ritad i osynligt bläck, och det syns bara om man häller %{vatska} på det','Skatten har en ägare, och det är %{personen}','Någon i gruppen har burit på den sista ledtråden hela livet utan att veta om det','En hel turistgrupp från %{land} följer samma karta','Kartan är %{antal} hundra år gammal, och allt har bytt namn sedan dess',
              'Skatten flyttar på sig varje natt','Den som hittar skatten måste betala skatt på den, och skattmasen heter %{personen}','En av ledtrådarna är stulen och finns nu på ett museum %{var}','De som gömde skatten ville att den skulle hittas av någon helt annan','Skattjakten är ett prov, och någon sitter och sätter betyg']

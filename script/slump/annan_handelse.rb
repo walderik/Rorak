@@ -11,7 +11,7 @@ class AnnanHandelse < Berattelse
                 'har satsat alla sina pengar på att det går illa','behöver hjälp att ta sig hem till %{land} innan det är för sent','har skrivit en bok om hur det kommer att sluta, och ingen har läst den']
   
   # Vad som krävs av gruppen
-  LOSNINGAR = ['För att reda ut det behövs %{sak} och en bra ursäkt','Lösningen finns i %{mytisk_plats}, om man får tro en gammal visa','Det ordnar sig om någon vågar tala med %{gud}','Någon måste vinna över %{nagon} i %{idrott}','Svaret står skrivet på %{antal} olika språk på en vägg av %{material} %{var}',
+  LOSNINGAR = ['För att reda ut det behövs %{sak} och en bra ursäkt','Lösningen finns %{i_mytisk_plats}, om man får tro en gammal visa','Det ordnar sig om någon vågar tala med %{gud}','Någon måste vinna över %{nagon} i %{idrott}','Svaret står skrivet på %{antal} olika språk på en vägg av %{material} %{var}',
                'Det löser sig av sig självt, men bara om ingen rör någonting. Det är svårare än det låter','Det krävs %{vatska}, %{vaxter} och en person som kan hålla tyst']
   
   ANNARS = ['%{Frist} går det inte längre att ändra på','%{Frist} blir det mycket värre','%{Frist} måste gruppen ha bestämt sig','%{Frist} får hela %{land} reda på det']
@@ -29,7 +29,7 @@ class AnnanHandelse < Berattelse
   TIDSHOPP = ['Sherlock Holmes London','Odysséns tid','Napoleons Frankrike','Iliaden (Trojas fall)','Platons Grekland','Djingis Khans Mongoliet','Faraonernas Egypten',
               'ett vikingatåg','Vilda Västern med alla berömda skurkar','medeltiden med riddare och alkemister','Cyrano de Bergeracs Paris','Neros Rom',
               'pirateran med Kapten Blod och gänget','Hitlertyskland','Kommunistryssland','korstågen med Rikard Lejonhjärta','Robin Hoods England','Padmasambhavas Tibet',
-              'Buddhas Indien','Jesus Jerusalem']
+              'Buddhas Indien','Jesu Jerusalem']
   
   # Tabell 10.5 - Livets mening
   LIVETS_MENING = ['Bibeln','fågelsträck','rätt kost','en balanserad livshållning','den inneboende synergin i varandet och vetandet','en gammal möglig bok','stjärnornas läge',
@@ -64,7 +64,7 @@ class AnnanHandelse < Berattelse
     return "skurken #{@scenario.skurk.slumpa.name} lurar en av hjältarna till ett nytt jobb som #{@scenario.upptackt.persontyp}" if rnd < 5
     return "sällskapsresebekymmer (#{@scenario.krig.ras})"                           if rnd < 6
     return "en intervju med #{@scenario.roll(@scenario.upptackt.persontyp)}"         if rnd < 7
-    return "olympiska spel i #{Array.new(rand(4)+2){ @scenario.idrott.slumpa }.uniq.join(', ')}" if rnd < 8
+    return "olympiska spel i #{Tabell.lista(Array.new(rand(4)+2){ @scenario.idrott.slumpa }.uniq)}" if rnd < 8
     return @scenario.rattegang.text(:gruppen)                                        if rnd < 9
     return "en ond hemlighet ur det förflutna för #{@scenario.roll(@scenario.upptackt.persontyp)}: #{@scenario.brott.text}" if rnd < 10
     return "en i gruppen har en dröm som känns som ett helt äventyr: #{@scenario.handelse_text(@scenario.bihandelse)}" if rnd < 11
@@ -120,11 +120,11 @@ class AnnanHandelse < Berattelse
     return 'en konferens för psykopatiska mördarpatologer'                             if rnd < 70
     if rnd < 71
       namn = Array.new(3){ @scenario.rymdskurk.slumpa.name }
-      return "en konferens för #{rand(10)+rand(10)+rand(10)+rand(10)+4} rymdskurkar, bland annat #{namn.join(', ')}"
+      return "en konferens för #{rand(10)+rand(10)+rand(10)+rand(10)+4} rymdskurkar, bland annat #{Tabell.lista(namn)}"
     end
     if rnd < 72
       namn = Array.new(3){ @scenario.overnaturligt.gudanamn }.uniq
-      return "en konferens för #{rand(10)+3} onda gudar, bland annat #{namn.join(' och ')}"
+      return "en konferens för #{rand(10)+3} onda gudar, bland annat #{Tabell.lista(namn)}"
     end
     return 'gruppen åker på en rymdhjältekonferens'                                 if rnd < 73
     return 'den heliga Graalen är förlorad'                                         if rnd < 74
@@ -132,7 +132,7 @@ class AnnanHandelse < Berattelse
     return 'en gud ger gruppen den hemska uppgiften att räkna alla stenar i Wales'  if rnd < 76
     return 'gruppen krymper'                                                        if rnd < 77
     return "gruppen blir hjärnzappad av en deppstråle"                              if rnd < 78
-    return "gruppen upptäcker att hemska saker händer omkring dem, som ingen annan ser: #{@scenario.handelse_text(@scenario.scenarioide)}" if rnd < 84
+    return "gruppen upptäcker att hemska saker händer omkring dem, men ingen annan ser något. Det som händer är följande: #{@scenario.handelse_text(@scenario.scenarioide)}" if rnd < 84
     return 'hjärnorna hos gruppen börjar mögla, så att alla förlorar en Färdighetspoäng varje halvtimme' if rnd < 85
     return 'gruppen får ett dåligt rykte'                                           if rnd < 86
     return "den gamla skurken #{@scenario.skurk.slumpa.name} kommer tillbaka till livet och vill hämnas på hjältarna" if rnd < 92
@@ -155,7 +155,7 @@ class AnnanHandelse < Berattelse
     return 'livsavgörande'                 if rnd < 86
     return 'humoristisk'                   if rnd < 93
     # Kombination av 1D6 situationer
-    return Array.new(rand(6)+1){ self.situation(true) }.uniq.join(' och ')
+    return Tabell.lista(Array.new(rand(6)+1){ self.situation(true) }.uniq)
   end
   
   # Tabell 10.2 - Känslor
@@ -175,7 +175,7 @@ class AnnanHandelse < Berattelse
     return 'har barn med någon i gruppen'                                    if rnd < 21
     return 'är arvsförmedlare'                                               if rnd < 27
     return 'är hjälteagent'                                                  if rnd < 33
-    return "har hittat en försvunnen släkting till någon i gruppen vid #{@scenario.plats.slumpa}" if rnd < 40
+    return "har hittat en försvunnen släkting till någon i gruppen #{@scenario.plats.vid}" if rnd < 40
     return "är någon i gruppen, reinkarnerad i en ny kropp efter en hemsk händelse (#{@scenario.handelse_text(@scenario.bihandelse)})" if rnd < 46
     return 'är döden, som kommer för att hämta någon i gruppen'              if rnd < 52
     return "är besatt av något ont (#{@scenario.overnaturligt.monstertyp})"  if rnd < 59
@@ -216,7 +216,7 @@ class AnnanHandelse < Berattelse
     rnd = rand(100)
     return "en kille vid namn Sölve från #{@scenario.plats.slumpa}" if rnd < 3
     return "att spela #{@scenario.musik.slumpa}"                    if rnd < 6
-    return "magi (#{@scenario.magi.slumpa(true)})"                  if rnd < 10
+    return @scenario.magi.slumpa(true)                              if rnd < 10
     return LIVETS_MENING.sample
   end
 end

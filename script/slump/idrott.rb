@@ -1,6 +1,6 @@
 # Tabell 22 - Idrotter
 class Idrott < Tabell
-  IDROTTER = ['snottboll','ishockey','landhockey','brottning','vattenpolo','retorik','stöld','kassaskåpsöppning','skytte','megabiljard','planettennis/ping-pong','pilkastning',
+  IDROTTER = ['snottboll','ishockey','landhockey','brottning','vattenpolo','retorik','stöld','kassaskåpsöppning','skytte','megabiljard','planettennis','pilkastning',
               'utrotning','kreativ konst','fäktning','simning','balansering','basket','planetbasket','pingis','orientering','konstsim','gymnastik','matematik','svampplockning',
               'shopping','bågskytte','cykling','tennis','volleyboll','beachvolleyboll','basket','golf','badminton','surfing','meditation','tyngdlyftning','kurragömma','boxning',
               'gång','långlopp','styrkelöpning','stadsplanering','kanot','judo','karate','konstsim','femkamp','rodd','höjdhopping','kulstötning','dragkamp','rodel','spjutkastning',
@@ -17,7 +17,7 @@ class Idrott < Tabell
     sp ||= self.fotboll                                      if rnd < 10                           
     sp ||= "kapplöpning med #{@scenario.djur.slumpa(false)}" if rnd < 15
     sp ||= "tävlingar i PSI (#{@scenario.psi.slumpa})"      if rnd < 18
-    sp ||= @scenario.djur.slumpa(true)+'-dressyr'            if rnd < 22
+    sp ||= 'dressyr av ' + @scenario.djur.slumpa(false)            if rnd < 22
     sp ||= self.skidsport                                    if rnd < 27
     sp ||= 'raketkapplöpning'                                if rnd < 33 && rnd >= 30
     sp ||= "surfing på #{@scenario.stralar.slumpa}"          if rnd < 30
@@ -33,7 +33,7 @@ class Idrott < Tabell
     sp = 'extrem '+sp if rand(100) < 5
     sp = 'improviserad '+sp if rand(100) < 3
     sp = 'mixed '+sp if rand(100) < 5
-    sp = sp + " med bioniskt hjälpmedel (#{@scenario.bioniskt.slumpa})" if bioniskt && rand(100) < 4
+    sp = sp + " med ett bioniskt hjälpmedel (#{@scenario.bioniskt.slumpa})" if bioniskt && rand(100) < 4
     sp = sp + ' från ' + @scenario.plats.land_el_planet if rand(100) < 5
     return sp
   end
@@ -59,7 +59,7 @@ class Idrott < Tabell
   def fotboll
     rnd = rand 110
     return "fotboll som det spelades på #{@scenario.plats.niva}" if rnd < 5
-    return @scenario.djur.slumpa(false)+'-polo'                                 if rnd < 10
+    return 'polo med ' + @scenario.djur.slumpa(false)                                 if rnd < 10
     return @scenario.random_ras(nil, false).name+'-fotboll'                     if rnd < 15
     return "fotboll med #{@scenario.magi.slumpa(true)}"                               if rnd < 20
     return "PSI-förstärkt fotboll (#{@scenario.psi.slumpa})"                        if rnd < 25

@@ -31,7 +31,7 @@ class Rattegang < Berattelse
   FORSVARARE = ['har aldrig vunnit ett mål, men har en mycket fin portfölj','har förberett sig för fel rättegång','vågar bara viska','är billig, och det märks','tror inte själv på att den åtalade är oskyldig','är lysande, men bara mellan två och tre på natten','svarar på allt med citat från %{gud}','blir jagad av skulder och kan inte visa sig i dagsljus']
   
   BEVIS = ['%{sak} med fingeravtryck från %{djur}','ett suddigt fotografi av %{nagon}','ett brev undertecknat av %{gud}','en låda med %{material}','en grammofonskiva med %{musik}, där någon erkänner i bakgrunden','ett hårstrå från %{djur}','en dagbok med utrivna sidor','en flaska med %{vatska} som ingen vågar öppna','ett kvitto på %{sak}',
-           'en teckning gjord av ett barn','en %{robot}robot som såg allt, men har fel kontakt','en karta över %{land} med ett kryss','ett bandat telefonsamtal där det bara hörs andetag']
+           'en teckning gjord av ett barn','en %{robot}robot som såg allt, men har fel kontakt','en karta över %{land} med ett kryss','ett bandat telefonsamtal där man hör någon andas']
   
   LAGAR = ['Enligt lagen får den åtalade inte använda ordet "nej"','Alla i salen måste bära peruk av %{material}','Den som ljuger måste dricka ett glas med %{vatska}','Alla tvister mellan advokaterna avgörs i %{idrott}','Publiken får rösta, och publiken består av %{flera_djur}','Varje fråga får bara ställas en gång och måste rimma','Allt som sägs översätts till ett språk som ingen talar och sedan tillbaka',
            'Den som nyser har erkänt']

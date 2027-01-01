@@ -43,7 +43,7 @@ class Berattelse < Tabell
           'Ge mig tillbaka %{min_stulna_sak}','Res en staty av mig på varje torg i universum','Jag vill ha %{antal} friska %{flera_djur}','Jag vill ha gruppens rymdraket',
           'Berätta hemligheten bakom %{magi}','Jag kräver en offentlig ursäkt från %{nagon}','Jag vill ha en tidsmaskin som är inställd på %{tid}','Ge mig alla räknestickor i hela %{land}']
   
-  FRISTER = ['i morgon vid midnatt','om tre dagar','vid nästa fullmåne','om exakt 77 timmar','så fort timglaset har runnit ut','när nästa rymdbuss går','på söndag efter kyrkkaffet']
+  FRISTER = ['i morgon vid midnatt','om tre dagar','vid nästa fullmåne','om exakt 77 timmar','så fort timglaset har runnit ut','när nästa rymdbuss lämnar stationen','på söndag efter kyrkkaffet']
   
   # Det som vaktar skurkens tillhåll
   VAKTER = ['%{soldater}','%{djur}','%{monster}','tolv %{robot}robotar','en fälla med %{stralar}','ett lås som bara öppnas med %{musik}','en dörr utan handtag, gjord av %{material}',
@@ -135,7 +135,7 @@ class Berattelse < Tabell
   # Citat som redan har skiljetecken får ingen punkt till, och bisatser som slutar med komma får punkt i stället
   def mening(text)
     text = text.strip.chomp(',')
-    return text =~ /[.!?]"\z/ ? Tabell.stor(text.strip) : super(text)
+    return text =~ /[.!?]"\z/ ? Tabell.putsa(Tabell.stor(text.strip)) : super(text)
   end
   
   # Nollställer berättelsen och bestämmer vem som är skurk
@@ -162,9 +162,7 @@ class Berattelse < Tabell
   # Skurkens tillhåll och vem som vaktar det. Listan är tom om skurken inte har något tillhåll
   def tillhallet
     return [] if @skurk.nil? || @skurk.tillhall.blank?
-    # Några tillhåll börjar med en preposition: 'under en sjö', 'tillsammans med ...'
-    return [(@skurk.tillhall =~ /\A(under|bakom|tillsammans|i|på) / ? 'Skurken gömmer sig ' : 'Skurkens tillhåll är ') + @skurk.tillhall,
-            "Stället vaktas av #{VAKTER.sample}"]
+    return [@skurk.tillhallet, "Stället vaktas av #{VAKTER.sample}"]
   end
   
   # Det som gör det hela krångligare. Blir nil om allt är så enkelt som det verkar
@@ -181,7 +179,7 @@ class Berattelse < Tabell
     krav = "#{self.fyll(kraven.sample)}! Tiden går ut #{FRISTER.sample}. Annars #{self.fyll(annars.sample)}."
     kommer = (KRAVET_KOMMER + KRAVET_KOMMER_FELSTAVAT).sample
     krav = self.felstava(krav) if KRAVET_KOMMER_FELSTAVAT.include?(kommer)
-    return "#{self.stycke([self.fyll(kommer)]).chomp('.')}: \"#{krav}\""
+    return "#{self.stycke([self.fyll(kommer)]).chomp('.')}: \"#{Tabell.putsa(krav)}\""
   end
   
   # Byter plats på två bokstäver i några av orden. Namn och korta ord får vara som de är
@@ -236,7 +234,7 @@ class Berattelse < Tabell
     when :antal          then return (rand(99) + 2)
     when :en_tjuv        then return self.namn_och_yrke(self.ny_tjuv("allt som #{@skurk.name} hade stulit"))
     when :frist          then return FRISTER.sample
-    when :gud            then return super(lucka).sub(/,.*/, '') # Bara namnet, titeln blir för lång mitt i en mening
+    when :gud            then return super(lucka).sub(/ \(.*/, '') # Bara namnet, titeln blir för lång mitt i en mening
     when :krigsmateriel  then return @scenario.krig.krigsmateriel
     when :min_stulna_sak then return self.min_stulna_sak
     when :personen       then return self.namn_och_yrke(self.ny_inblandad)

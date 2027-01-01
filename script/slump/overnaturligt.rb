@@ -12,19 +12,19 @@ class Overnaturligt < Berattelse
   
   # Den som upptäcker det. Texten 'Hon ...'
   UPPTACKAREN = ['har inte slutat skratta sedan dess','har skrivit ner allt i en dagbok, men baklänges','vill ha betalt för att berätta','tror fortfarande att det är reklam för %{sak}','har fått helt vitt hår',
-                 'har låst in sig tillsammans med %{flera_djur}','vet mer än %{personhon} vågar säga','talar numera bara ett språk som dog ut för %{antal} hundra år sedan','har fått ett märke i handen som lyser i mörker']
+                 'har låst in sig tillsammans med %{flera_djur}','vet mer än %{personhon} vågar säga','talar numera bara ett språk som dog ut för %{antal} sekler sedan','har fått ett märke i handen som lyser i mörker']
   
   ORSAKER = ['%{Nagon} har läst högt ur en förbjuden bok för att få sova','%{Gud} har blivit väckt för tidigt','En besvärjelse med %{magi} har gått fel','%{Personen} har lånat %{sak} ur en grav och glömt att lämna tillbaka',
-             'Stjärnorna står rätt för första gången på %{antal} hundra år','Det är ett gammalt löfte till %{gud} som ingen har hållit','%{Personen} byggde ett varuhus ovanpå en port till %{mytisk_plats}',
+             'Stjärnorna står rätt för första gången på %{antal} tusen år','Det är ett gammalt löfte till %{gud} som ingen har hållit','%{Personen} byggde ett varuhus ovanpå en port till %{mytisk_plats}',
              'Ett barn önskade sig det i födelsedagspresent, och någon lyssnade']
   
   # Hur det går att stoppa
   BOTEMEDEL = ['Det går att stoppa med %{sak} av %{material}, men den måste smidas vid midnatt','Det krävs en ritual med %{vatska}, %{vaxter} och %{musik}, i rätt ordning','Någon måste be %{gud} om ursäkt, och mena det',
-               'Det enda som hjälper är ett föremål som finns i %{mytisk_plats}','Det upphör om någon besegrar %{monster} i %{idrott}','Någon måste gå in i en dröm och låsa dörren från insidan',
+               'Det enda som hjälper är ett föremål som finns %{i_mytisk_plats}','Det upphör om någon besegrar %{monster} i %{idrott}','Någon måste gå in i en dröm och låsa dörren från insidan',
                'Det som har gått sönder kan bara lagas av %{personen}, som inte tror på övernaturliga saker']
   
   # Vad som händer annars
-  ANNARS = ['öppnas porten till %{mytisk_plats} på vid gavel','vaknar %{gud} på dåligt humör','blir alla i %{land} till skuggor','sprider det sig till alla som har hört talas om det','glömmer hela världen att det någonsin har varit annorlunda',
+  ANNARS = ['öppnas porten till %{mytisk_plats} på vid gavel','vaknar %{gud} på dåligt humör','blir alla %{i_land} till skuggor','sprider det sig till alla som har hört talas om det','glömmer hela världen att det någonsin har varit annorlunda',
             'får natten aldrig något slut']
   
   KRANGEL = ['En sekt som dyrkar %{gud} vill att det skall fortsätta','Den som försöker stoppa det börjar själv att förvandlas','%{Personen} säljer biljetter till platsen och vill inte att det tar slut','Det är något i gruppens egen packning som drar det till sig',
@@ -32,7 +32,7 @@ class Overnaturligt < Berattelse
              'Det övernaturliga är rädd för gruppen och vill bara vara i fred','En präst, en häxa och en vetenskapsman är oense om vad det är, och alla tre har fel',
              'Varje gång någon säger dess namn blir det starkare, och namnet är mycket vanligt',
              'Det enda som skyddar är %{vaxter}, och %{personen} har köpt upp alla','Det går bara att se i en spegel',
-             'En av hjältarna är släkt med det, på farmors sida','Det kräver att få tala med någon som är död sedan %{antal} år','Spökena har bildat fackförening',
+             'En av hjältarna är släkt med det, på farmors sida','Det kräver att få tala med någon som har varit död i %{antal} år','Spökena har bildat fackförening',
              'Den som stoppar det måste ta dess plats']
   
   ONDA_TITLAR = ['Den Dolda Mästaren','Mörkrets härskare','Galenskapens försvarare','Demonhärskaren','Smärtans bemästrare','Pestspridaren','Dödsriddaren',
@@ -40,7 +40,8 @@ class Overnaturligt < Berattelse
   
   # Tabell 9 - Övernaturligt
   def slumpa
-    return [self.text, "Platsen är #{@scenario.plats.slumpa}", "Den som upptäcker det är #{@scenario.roll(@scenario.upptackt.persontyp)}"].map{|line| self.mening(line)} +
+    handelse = self.text
+    return [handelse, self.platsen(handelse), "Den som upptäcker det är #{@scenario.roll(@scenario.upptackt.persontyp)}"].compact.map{|line| self.mening(line)} +
            @scenario.vittne.slumpa(:overnaturligt)
   end
   
@@ -49,9 +50,15 @@ class Overnaturligt < Berattelse
     self.ny_berattelse
     handelse   = self.text
     upptackare = self.ny_inblandad('Upptäckte något övernaturligt')
-    upptackt   = self.stycke(['Platsen är %{plats}', STAMNING.sample, "Den första som förstod vad som hände var #{self.namn_och_yrke(upptackare)}", '%{Personhon} ' + UPPTACKAREN.sample])
+    upptackt   = self.stycke([self.platsen(handelse), STAMNING.sample, "Den första som förstod vad som hände var #{self.namn_och_yrke(upptackare)}", '%{Personhon} ' + UPPTACKAREN.sample])
     return self.historia([self.stycke([TECKEN.sample, "#{HANDER.sample}: #{handelse}"]), upptackt, self.stycke([ORSAKER.sample, BOTEMEDEL.sample, '%{Frist} är det för sent. Då ' + ANNARS.sample]),
                           self.komplikation(KRANGEL)]) + @scenario.vittne.slumpa(:overnaturligt)
+  end
+  
+  # Var det händer. Blir nil när händelsen redan säger det
+  def platsen(handelse)
+    return nil if handelse =~ /i en småstad|(\A|drabbar |oskyldiga |befolkningen på |över hela )planeten /
+    return "Platsen är #{@scenario.plats.slumpa}"
   end
   
   # Tabell 9 - Övernaturligt. Bara själva händelsen
@@ -59,7 +66,7 @@ class Overnaturligt < Berattelse
     rnd = rand(100)
     return "en övernaturlig varelse (#{self.monstertyp}) härjar i en småstad #{@scenario.plats.i(@scenario.plats.land)}" if rnd < 4
     return "en övernaturlig varelse (#{self.monstertyp}) besätter #{@scenario.roll(@scenario.upptackt.persontyp)}" if rnd < 8
-    return "en sak (#{@scenario.sak.slumpa(false)}, #{%w(mikroskopisk liten medelstor stor gigantisk).sample}) materialiseras ur intet" if rnd < 11
+    return "en #{%w(mikroskopisk liten medelstor stor gigantisk).sample} sak (#{@scenario.sak.slumpa(false)}) materialiseras ur intet" if rnd < 11
     return "skuggan av #{@scenario.roll(@scenario.upptackt.persontyp)} attackerar #{@scenario.offer.offer_tabell}" if rnd < 14
     return "#{@scenario.roll(@scenario.upptackt.persontyp)} förvandlas till #{Tabell.en(@scenario.djur.slumpa(true))}" if rnd < 17
     return "#{self.gudanamn} straffar den genomonda skurken #{@scenario.skurk.slumpa.name}" if rnd < 20
@@ -74,7 +81,7 @@ class Overnaturligt < Berattelse
     return "ett gäng på #{rand(100)+2} dvärgar underminerar platsen med tunnlar"            if rnd < 46
     return "planeten #{@scenario.random_planet.name} blir platt och allt vatten rinner av den" if rnd < 48
     return "#{@scenario.roll(@scenario.upptackt.persontyp)} får mental kontakt med magiker under jorden, som kan #{@scenario.magi.slumpa(true)}" if rnd < 50
-    return "föremål (#{@scenario.sak.slumpa(false)}) börjar levitera"                       if rnd < 52
+    return "ett föremål (#{@scenario.sak.slumpa(false)}) börjar levitera"                       if rnd < 52
     return 'hela platsen börjar levitera'                                                   if rnd < 54
     return "planeten #{@scenario.random_planet.name} vänds ut och in"                       if rnd < 56
     return "helvetets portar öppnas av en magiker med #{@scenario.magi.slumpa(true)}"       if rnd < 58
@@ -82,7 +89,7 @@ class Overnaturligt < Berattelse
     return "en portal för gruppen till en drömvärld, som de måste hitta ut ur. I drömvärlden händer följande: #{@scenario.handelse_text(@scenario.bihandelse)}" if rnd < 62
     return "befolkningen på planeten #{@scenario.random_planet.name} börjar förvandlas till monster (#{self.monstertyp}) av en ond magiker" if rnd < 64
     return 'alla döda på platsen börjar komma till liv'                                     if rnd < 68
-    return "två gudapanteoner blir arga på varandra och börjar slåss på den oskyldiga planeten #{@scenario.random_planet.name}, eftersom #{@scenario.krig.krigsorsak}" if rnd < 71
+    return "två gudapanteoner blir arga på varandra och börjar slåss på den oskyldiga planeten #{@scenario.random_planet.name}, eftersom #{@scenario.krig.krigsorsak_text}" if rnd < 71
     return 'intelligensätande spöken gör folk dumma och äckliga'                            if rnd < 74
     return "domens dag börjar, eftersom någon har hädat (#{@scenario.krig.ras})"            if rnd < 77
     return "#{@scenario.roll(@scenario.upptackt.persontyp)} föder en avkomma till en övernaturlig varelse (#{self.monstertyp})" if rnd < 80
@@ -115,7 +122,7 @@ class Overnaturligt < Berattelse
     gudar.concat ['Fenrisulven, stor varg, ragnaröksgud (+1100 SkP)','Midgårdsormen, jättestor orm, käkar sig själv (+300 SkP)','Trym, stor, dum, ond jätte (+100 SkP)']
     gudar.concat ['Yama, de dödas härskare, använder Zombier (+1000 SkP)','Kali, dödsgudinnan (+1100 SkP)','Shiva, alltets förstörare (+2000 SkP)']
     gudar.concat ['Rudra, stormgud, dödsgud, sjukdomars gud (+400 SkP)','Garuda, åskfågeln (+80 SkP)','Hari-hara, den ultimata goda förstörelsen (+3000 SkP)']
-    gudar.concat ['Ratri, natten & tjuvarna & rånarnas gudinna (+300 SkP)','Ahriman, det mörkas princip (+2000 SkP)','Mictlantecuhtli, dödsgud (+800 SkP)']
+    gudar.concat ['Ratri, nattens, tjuvarnas och rånarnas gudinna (+300 SkP)','Ahriman, det mörkas princip (+2000 SkP)','Mictlantecuhtli, dödsgud (+800 SkP)']
     gudar.concat ['Ah Puch, mayansk dödsgud (+800 SkP)','Ixchel, regngudinna (+300 SkP)','Huhueteotl, eldgud (+400 SkP)']
     gudar.concat ['Old Man Coyote, lurendrejare, trixare (+1100 SkP)','Malsum, Glooskaps bror, jätteond (+4000 SkP)','Nimrod, äregirighetens personifikation, himmelns utmanare (+80 SkP)']
     gudar.concat ['Demiurgen, världsalltets onde urkraft, skaparen, jätteond (+80000 SkP)','Djävulen (+3000 SkP)','Antikrist, djävulens son på jorden (+1100 SkP)']
@@ -136,8 +143,8 @@ class Overnaturligt < Berattelse
     return person.name + ', ' + atribute + ' (+100 SkP)'
   end
   
-  # Bara namnet på en ond gud, utan skurkpoäng
+  # Namnet på en ond gud, utan skurkpoäng och med titeln inom parentes: 'Kronos (tiden som äter allt, entropin)'
   def gudanamn
-    return self.ond_gud.sub(/ \(\+\d+ SkP\)/, '')
+    return self.ond_gud.sub(/ \(\+\d+ SkP\)/, '').sub(/, (.*)\z/, ' (\1)')
   end
 end

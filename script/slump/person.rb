@@ -20,7 +20,7 @@ class Person
   
   ROBOTAR = %w(städ fiskare brytar hushålls gatuarbetar strids mördar döds byggarbetar nöjes dans fabriksarbetar diplomat soptunne spejar pilot chaufförs översättar predikant
                leksaks meka kompis bästis hisskötare polis armbrytar boxnings symaskins diskmaskins smed smugglar försäljar trädgårdstomte trädgårdsmästar spion räknestickehanterar
-               reparatörs lönnmördar livvakts vampyr bensinpumps påklädar betjänts butler nany domar läkar kirurg scout flygmaskins invasions dykar urverks utomjordisk
+               reparatörs lönnmördar livvakts vampyr bensinpumps påklädar betjänts butler nanny domar läkar kirurg scout flygmaskins invasions dykar urverks utomjordisk
                repslagar knypplar diskar vakt hund kanin häst katt kock rörrensar hamnsjåar tavelhängar tråddragar artist konstnärs vägläggare våg zombie plantage toalettpapperhållar
                kompis gjuteri förpackar lärar rektors tränar elektriker dräng författar bud bultar lillebrors tvättstuge antropolog desinfektions tidmätar navigatörs målare
                fixar politiker svets kamera mangel bergsbestigar blodprovs murar publik skräddar gräv kaffebryggar jultomte jurist skruvar fångvaktar vaktmästar kassapparats
@@ -47,7 +47,7 @@ class Person
   
   FLER_ROBOTAR = ['åker runt och säger pip-','liten svart låda-','skadedjursbekämpar','heja på-','göra gladare-','slå larm-','grönsakshackar']
   
-  SLAKTINGAR = ['okänd släkting','avlägsen släkting','barnbarn','kusin','tremänning','syssling','pyssling','barnbarnsbarn','tidig släkting','sen släkting','klon','barn','klon-barn']
+  SLAKTINGAR = ['okänd släkting','avlägsen släkting','barnbarn','kusin','tremänning','syssling','pyssling','barnbarnsbarn','tidig släkting','sen släkting','klon','barn','klonbarn']
   
   MANLIGA_SLAKTINGAR = %w(man pappa far styvfar son bror morbror farbror farfar morfar)
   
@@ -68,7 +68,7 @@ class Person
                      'Bor under havet','Är rik','Bär monokel','Har lång vaxad mustasch','Håller ofta långa tal om sina onda planer','Har förmåga att överleva katastrofer','Har förmågan att kontrollera hjärnor',
                      'Hatar människor','Hatar androider','Vän med en korp','Excentrisk klädsmak','Olja i håret','Blemmor i hyn','Ärr i pannan','Har sur mage','Gör kräkljud','Snyter sig ofta',
                      'Använder ofta sollampa','Äger ett fantastiskt palats','Otroligt rik','Går klädd i gamla slitna kläder','Cyniker','Älskar fällor','Älskar att sätta folk på prov','Sadist','Masochist',
-                     'Dödar underhuggare som misslyckas','Ensam','Envis','Klädsnobb','Hälsofanatiker','Tuggar tuggumi','Har hopväxta ögonbryn','Kedjeröker','Har agorafobi','Har en fobi mot %{fobi}',
+                     'Dödar underhuggare som misslyckas','Ensam','Envis','Klädsnobb','Hälsofanatiker','Tuggar tuggumi','Har hopväxta ögonbryn','Kedjeröker','Har agorafobi','Har en fobi för %{fobi}',
                      'Ädel','Älskar att låta folk vänta','Älskar gåtor','Gör practical jokes mot fiender','Ansikte som liknar en dödskalle','Lögnare','Manipulatör','Nedvärderar andra',
                      'Fascinerad av smärta','Flottigt hår','Vassa armbågar','Bär prydnadssvärd','Lismande','Bjuder på godis vid gott humör','Hatar potatis','Alkoholiserad','Röker opium',
                      'Har en stark säkerhetstjänst','Har kalla händer','Fascist','Luktar sur mjölk','Skatteindrivare','Njuter av andras olycka','Snål',
@@ -82,7 +82,7 @@ class Person
   
   HENCHMAN_EGENSKAPER = ['lojal','hjälpsam','inställsam','inkompetent','sadistisk','småleende','ointelligent','girig','lismande','skjutglad','tystlåten','har ett gnisslande skratt','fnittrar lätt',
                          'hatisk','ganska snäll','sadomasochist','masochist','oskicklig','luktar illa','mutbar','oförmögen att följa order','oduglig','stabil','överskattar sin förmåga',
-                         'illojal','solidarisk','trofast','kamratlig','spelat vänlig','tillgiven','schysst','trogen','trofast','renhårig','plikttrogen','yrkeskriminell','Har en fobi mot %{fobi}',
+                         'illojal','solidarisk','trofast','kamratlig','spelat vänlig','tillgiven','schysst','trogen','trofast','renhårig','plikttrogen','yrkeskriminell','Har en fobi för %{fobi}',
                          'sadist','plågoande','plågare','pennalist','elaking','grym','pinoande','fjäskande','krypande','sliskig','oljig','hal','honungslen','insmickrande','krypande',
                          'krälande','svär mycket','smickrande','svansande','servil']
       
@@ -106,6 +106,7 @@ class Person
     
     @attributes = (options[:attributes] || Array.new) #if options[:attributes] != false
     
+    @options[:is_man] = Person.man_efter_yrke(@options[:yrke]) if @options[:yrke].present? && !Person.man_efter_yrke(@options[:yrke]).nil?
     ledare = @options[:ar_rymdskurk]
     @name = @options[:name] || "#{(@options[:is_man] ? RandomName.boy(ledare) : RandomName.girl(ledare))} #{RandomName.last}"
     
@@ -142,7 +143,7 @@ class Person
       
       @magi = @scenario.magi.slumpa(false) if @options[:ar_magiker] || (@options[:is_ond] && (rand(100)<5))
       @attributes << 'Kan ' + @magi if @magi.present?
-      @attributes << "Kan använda '#{@scenario.psi.slumpa}'-PSI" if rand(100) < 4 || (@options[:ar_rymdskurk] && (rand(100)<25) && !@typ.include?('robot'))
+      @attributes << "Kan PSI-kraften '#{@scenario.psi.slumpa}'" if rand(100) < 4 || (@options[:ar_rymdskurk] && (rand(100)<25) && !@typ.include?('robot'))
       if @skp > 0 || @options[:is_ond] || (rand(100)<10 && ['känslosam','neutral','irrelevant'].include?(@alignment))
         @attributes << self.ond_egenskap
       end
@@ -202,7 +203,7 @@ class Person
     out.concat Utskrift.lista('Information', self.attributes.uniq, bredd)
     if self.sidekicks.present?
       out << ''
-      out << '  ' + (@skp > 0 ? 'Henchmen:' : 'Sidekicks:')
+      out << '  ' + (@skp > 0 ? 'Hantlangare:' : 'Medhjälpare:')
       self.sidekicks.each do |sidekick|
         out << ''
         out.concat Utskrift.dra_in(sidekick.to_a(bredd - 4), 4)
@@ -295,13 +296,30 @@ class Person
     return nil
   end
   
+  KVINNOYRKEN = /\b(hemmafru|flygvärdinna|rymdprinsessa|guvernant|dotter|kvinna|väninna|översteprästinna)\b/i
+  
+  MANSYRKEN   = /\b(pojke|fiskargubbe|adelsman|konung)\b/i
+  
+  # Är det en man? Blir nil när yrket passar vem som helst. Det är bara huvudordet som räknas, inte 'släkting till en rymdprinsessa'
+  def Person.man_efter_yrke(yrke)
+    huvudord = yrke.sub(/\A(kleptoman|voyeur|vanlig människa)(:| \() ?/i, '').split(/ \(|, | (?:som|från|med|av|till|åt|på|i|för|över) /).first.to_s
+    return false if huvudord =~ KVINNOYRKEN
+    return true  if huvudord =~ MANSYRKEN
+    return nil
+  end
+  
   # Yrke från tabell 5.2 för en människa eller android. Slår om när resultatet är en annan sorts varelse
   def vanligt_yrke(typ)
     yrke = @scenario.upptackt.persontyp
-    while yrke =~ /\A(stum )?(djur \(|övernaturlig varelse|avkomma till ett monster|besökare av rasen|\S+robot\z)/ || (typ == 'Människa' && yrke =~ /android\z/)
+    while yrke =~ /\A(stum )?(djur \(|övernaturlig varelse|avkomma till ett monster|besökare av rasen|\S+robot\z)/ || (typ == 'Människa' && yrke =~ /android\z/) || Person.man_efter_yrke(yrke) == !@options[:is_man]
       yrke = @scenario.upptackt.persontyp
     end
     return Tabell.stor(yrke)
+  end
+  
+  # Skurkens tillhåll som en mening. Några tillhåll börjar med en preposition: 'under en sjö', 'tillsammans med ...'
+  def tillhallet
+    return (@tillhall =~ /\A(under|bakom|tillsammans|i|på|som) / ? 'Skurken gömmer sig ' : 'Skurkens tillhåll är ') + @tillhall
   end
   
   def han_hon
@@ -313,7 +331,7 @@ class Person
   end
   
   def relation
-    is = ["bästa vän till någon i gruppen", "nära #{manlig_kvinnlig} vän till någon i gruppen", "#{manlig_kvinnlig} vän till gruppen", "#{slakting} till någon i gruppen", 
+    is = ["bästa vän till någon i gruppen", "nära vän till någon i gruppen", "#{manlig_kvinnlig} vän till gruppen", "#{slakting} till någon i gruppen", 
           "#{slakting} till gruppens ledare", "#{slakting} till någon i gruppen", "#{slakting} till en #{manlig_kvinnlig} vän till någon i gruppen"]
     return is.sample
   end
@@ -355,7 +373,7 @@ class Person
         return "Galen magiker med " + @scenario.magi.slumpa(false)
       end
     end
-    return "#{@scenario.plats.land}-patriot"                     if rnd < 4
+    return "Patriot från #{@scenario.plats.land}"                     if rnd < 4
     return "I hemlighet från #{@scenario.plats.mytisk_plats}"    if rnd < 5
     return "Gjord av #{@scenario.rymdraket.material_hard}"       if rnd < 6
     return "Har #{Tabell.en(@scenario.djur.slumpa(true))} som husdjur"   if rnd < 7
@@ -377,7 +395,7 @@ class Person
       planet.attributes << "Styrs i hemlighet av #{self.name}"
       return "Styr i hemlighet planeten #{planet.name}" 
     end
-    return "Kan använda '#{@scenario.psi.slumpa}'-PSI"         if rnd < 15
+    return "Kan PSI-kraften '#{@scenario.psi.slumpa}'"         if rnd < 15
     return "Bryter på en dialekt från #{@scenario.plats.land}" if rnd < 16
     return "Har tidigare härjat i #{RandomName.stad}"          if rnd < 17
     return "Fanatisk utövare av #{@scenario.idrott.slumpa}"     if rnd < 18
@@ -390,10 +408,11 @@ class Person
     return "Kan #{@scenario.mutation.mutationsperiod} #{@scenario.mutation.slumpa}" if rnd < 22
     if rnd < 24
       slakt_type = self.slakting
-      mut = "Kan #{@scenario.mutation.mutationsperiod} #{@scenario.mutation.slumpa}"
+      period, mutation = @scenario.mutation.mutationsperiod, @scenario.mutation.slumpa
+      mut = "Kan #{period} #{mutation}"
       slakt = "#{slakt_type} till #{self.name}"
       pers = @scenario.random_person(nil, self.name, {:scenario => @scenario, :is_ond => ((rand(100)<50)?true:nil), :typ => @typ, :attributes => [mut,slakt]})
-      return "Har #{Tabell.en(slakt_type)} (#{pers.name}) som #{mut.sub(/\A./){|c| c.downcase}}"
+      return "Har #{Tabell.en(slakt_type)} (#{pers.name}) som #{period} kan #{mutation}"
     end
     return "Har #{@scenario.mutation.kroppsdel} av #{@scenario.rymdraket.material_hard}" if rnd < 25
     return "Har ruttnande #{@scenario.mutation.kroppsdel}"                       if rnd < 26

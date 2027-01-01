@@ -19,24 +19,24 @@ class Planet
   
   HAR = ['ett viktigt turistmål','ständigt regn','många jordbävningar','låg gravitation','hög gravitation','mycket hett klimat','mycket radioaktivitet',
          'fascinerande värmeväxlingssystem','köttätande propellerplantor','oceaner av attackfärg','mångmiljonpublik','naturliga raketväxter','inga rovdjur',
-         'flera solar, så att ljuset skiftar hela tiden och allt blir konstigt','många rovdjur','gigantiska maskar','geleaktig yta','många aktiva vulkaner','fantastiska vyer',
+         'flera solar, så att ljuset skiftar hela tiden och allt blir konstigt','många rovdjur','gigantiska maskar','en geleaktig yta','många aktiva vulkaner','fantastiska vyer',
          'stora kasinon','stora svampar','plötsliga starka skyfall','väldigt kort dygn','mystiska rester av en utdöd civilisation','ett planettäckande nätverk av stora kanaler',
-         'hallucinogen atmosfär','ett maskhål till Jorden','märkliga underjordiska jäsprocesser','kort omloppstid','stora förekomster av gödningsmedel',
-         'vacka solönedgångar','massor av sopor','oregelbunden bana','fluktuerande tid i olika zoner på planeten','gummiliknande mark',
-         'kvicksand','många fina vägar','gamla ointagbara fort','många månar','piratradiostation','en mörk och en ljus sida',
-         'en ljus och en mörk sida', 'föränderligt magnetfält','ett väldigt, väldigt starkt magnetfält','kryddor','mycket bördig jord',
-         'lera','massor av gegga','tryckande atmosfär','hög temperatur','många myrar eller träsk','moln av myggliknande varelser','rymdpirater','fuktig atmosfär',
+         'en hallucinogen atmosfär','ett maskhål till Jorden','märkliga underjordiska jäsprocesser','kort omloppstid','stora förekomster av gödningsmedel',
+         'vackra solnedgångar','massor av sopor','oregelbunden bana','fluktuerande tid i olika zoner på planeten','gummiliknande mark',
+         'kvicksand','många fina vägar','gamla ointagbara fort','många månar','en piratradiostation','en mörk och en ljus sida',
+         'en ljus och en mörk sida', 'ett föränderligt magnetfält','ett väldigt, väldigt starkt magnetfält','kryddor','mycket bördig jord',
+         'lera','massor av gegga','en tryckande atmosfär','hög temperatur','många myrar eller träsk','moln av myggliknande varelser','rymdpirater','en fuktig atmosfär',
          'årstider som är längre än en generation','flygande öar','många underjordiska floder']
   
-  HAR_BEFOLKAD = ['gruvbrytning','kryptiskt alfabet','en planekonomi','för många hus','inte uppfunnit begreppet husnummer','många mammor','stor underjordisk fiskeindustri',
-                  'inställsam befolkning','girig befolkning','otroligt rik befolkning','urfattig befolkning','bara slavar','viktiga bibliotek',
+  HAR_BEFOLKAD = ['gruvbrytning','ett kryptiskt alfabet','en planekonomi','för många hus','inte uppfunnit begreppet husnummer','många mammor','en stor underjordisk fiskeindustri',
+                  'en inställsam befolkning','en girig befolkning','en otroligt rik befolkning','en urfattig befolkning','bara slavar','viktiga bibliotek',
                   'en stor skogsindustri','linbanor istället för motorvägar','hårdhänta poliser',
                   'en stark militär','en stor flotta','en stor rymdstridsstyrka','en stark säkerhetstjänst','ingen yttrandefrihet',
-                  'just nu en större festival','just nu landssorg','politiskt engagerad befolkning',
-                  'massor av trafik','befolkning med många konstiga vanor',
+                  'just nu en större festival','just nu landssorg','en politiskt engagerad befolkning',
+                  'massor av trafik','en befolkning med många konstiga vanor',
                   'mycket vapentillverkning','en rik smyckesindustri',
                   'skickliga journalister',
-                  'rövare','åldrad befolkning','tyranniska banker','viktiga kryddor','myrstacksliknande byggnader']
+                  'rövare','en åldrad befolkning','tyranniska banker','viktiga kryddor','myrstacksliknande byggnader']
   
   HAR_BAST_ELLER_VARST = ['%{bast} glass', '%{bast} vin','%{bast} underhållning','%{bast} bröd','%{bast} mat','%{bast} tempererade bad','%{bast} massage','%{bast} musikproduktion',
                           '%{bast} godis','%{bast} raketbränsle','%{bast} mekaniker','%{bast} militär','%{bast} smaksinne','%{bast} ekologi','%{bast} öl','%{bast} rymdkrigsflotta',
@@ -60,13 +60,13 @@ class Planet
                      'sport viktigt','såpoperor populära','alla beroende av föryngringsdroger','språket omöjligt att förstå','pengar inte viktigt','bidrag viktigaste inkomstkällan',
                      'modet jätteviktigt','många ekologiskt medvetna']
   
-  OVRIGT = ['Energin förvinner från planeten','Planeten ligger lite fel i tiden','Planeten neutraliserar mutationer','Här rostar metall snabbt','Spådomar har en tendens att slå in här',
+  OVRIGT = ['Energin försvinner från planeten','Planeten ligger lite fel i tiden','Planeten neutraliserar mutationer','Här rostar metall snabbt','Spådomar har en tendens att slå in här',
             'Allt rostar i atmosfären','Här blir drömmar verklighet','Här bränns böcker','Nya uppfinningar är förbjudna',
             'Här saknas gravitationen på vissa platser','Här kryllar det av små sjöar','Här fungerar inte strålar','Här fungerar inte döden längre']
   
   OVRIGT_BEFOLKAD = ['Skratt är förbjudet','Sorg är förbjudet','Man bor i stora svampar','Här bränns böcker','Befolkningen har en konstig dialekt','Trummor är inne','Här måste man ständigt le','Här bygger man dåliga bostäder',
                      'Bra författare hyllas högst','Litteratur är väldigt viktigt',
-                     'Alla förväntas föra dagbok','Det pågår ett viktigt val här','Det är tillåtet att låna pengar från framtida generationer','All planering sker på minst 100 år sikt']
+                     'Alla förväntas föra dagbok','Det pågår ett viktigt val här','Det är tillåtet att låna pengar från framtida generationer','All planering sker på minst 100 års sikt']
   
   attr_accessor :name, :civilisation, :attributes, :befolkningar, :planettyp, :bem
   
@@ -123,7 +123,7 @@ class Planet
   
   def befolkning
     return 'Obefolkad' if @befolkningar.blank?
-    return @befolkningar.join(' och ')
+    return Tabell.lista(@befolkningar)
   end
   
   def get_planettyp
@@ -162,7 +162,7 @@ class Planet
     elsif rnd < 4 && befolkad
       tro = Bem.livsaskadning(@scenario)
       return 'Ont religiöst centrum där man dyrkar ' + @scenario.overnaturligt.ond_gud if tro == 'ond'
-      return 'Religiöst centrum (' + tro + ')'
+      return 'Religiöst centrum (' + tro.sub(/\A[[:alpha:]]+/){|ord| Tabell.neutrum(ord) } + ')'
     end
     if rnd < 6 && befolkad
       musik = @scenario.musik.slumpa
@@ -204,7 +204,7 @@ class Planet
     if rnd < 22 && befolkad
       if rand(100) < 50
         @bem.attributes << 'Tycker om att jaga vilda djur' if @bem.present?
-        return 'Det förekommer en hel del jakt av alla vilda djur'
+        return 'Det förekommer en hel del jakt på alla vilda djur'
       end
       djur = @scenario.djur.slumpa(false)
       @bem.attributes << 'Tycker om jakt av ' + djur if @bem.present?
@@ -223,8 +223,8 @@ class Planet
     end
     if rnd < 26 && befolkad
       fobi = @scenario.fyll_luckor(Person::FOBITYPER.sample)
-      @bem.attributes << 'Har fobi mot ' + fobi if @bem.present?
-      return 'De flesta här har fobi mot ' + fobi
+      @bem.attributes << 'Har fobi för ' + fobi if @bem.present?
+      return 'De flesta här har fobi för ' + fobi
     end
     return "Är en idrottsplats för #{@scenario.idrott.slumpa}" if rnd < 27
     if rnd < 28 && befolkad
@@ -250,9 +250,9 @@ class Planet
     return "Majoriteten är #{@scenario.krig.nagra_ar}"                              if rnd < 40 && befolkad
     return "Har en ond ledare (#{@scenario.offer.ny_ledare(:is_ond => true).name})" if rnd < 41 && befolkad
     return "Har en ledare (#{@scenario.offer.ny_ledare.name}) som samlar på #{@scenario.sak.slumpa(false)}" if rnd < 42 && befolkad
-    return "Revolt pågår. Orsak: #{@scenario.krig.krigsorsak}"                      if rnd < 43 && befolkad
+    return "En revolt pågår, eftersom #{@scenario.krig.krigsorsak_text}"                      if rnd < 43 && befolkad
     return "Har en fälla: #{@scenario.falla.text}"                                  if rnd < 44
-    return "Hotas av krig. Orsak: #{@scenario.krig.krigsorsak}"                     if rnd < 45 && befolkad
+    return "Hotas av krig, eftersom #{@scenario.krig.krigsorsak_text}"                     if rnd < 45 && befolkad
     return "Här har gjorts en upptäckt: #{@scenario.upptackt.text}"                 if rnd < 46
 
     

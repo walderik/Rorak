@@ -8,7 +8,7 @@ class Psi < Tabell
                     'tankebilder (ta fotografier av andar eller osynliga väsen)', 'manipulera tur och otur','kreativitet (skapa grejer ur intet, av ingenting)',
                     'stänga av smärta','klara sig utan mat, dryck och annat bränsle','teleportation','teleportation',
                     'påverka centrala kroppsfunktioner, som till exempel puls eller andning','skicka ut hallucinationer','spränga föremål med tanken',
-                    'spränga varelser med tanken','få folks hjärnor att koka','mesmerism, animalisk magnetism','fantastisk charm','stigmatisering']
+                    'spränga varelser med tanken','få folks hjärnor att koka','mesmerism (animalisk magnetism)','fantastisk charm','stigmatisering']
   
   # Tabell 26 - PSI-egenskap
   def slumpa
@@ -17,6 +17,6 @@ class Psi < Tabell
   
   # Flera PSI-egenskaper i samma text
   def flera(antal)
-    return Array.new(antal){ self.slumpa }.uniq.join(' och ')
+    return Tabell.lista(Array.new(antal){ self.slumpa }.uniq)
   end
 end

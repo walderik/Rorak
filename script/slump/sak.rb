@@ -9,7 +9,7 @@ class Sak < Tabell
     return "en äventyrsbok som är #{@scenario.annan_handelse.sanning? ? 'sann' : 'påhittad'}" if rnd < 2
     return 'en bok'                                                                           if rnd < 3
     return self.mobel(false)                                                                  if rnd < 9
-    return 'ett golv eller en vägg'                                                           if rnd < 10
+    return ['ett golv','en vägg'].sample                                                           if rnd < 10
     return 'kontorsutrustning'                                                                if rnd < 11
     return 'en maträtt'                                                                       if rnd < 12
     return self.verktyg(false)                                                                if rnd < 18
@@ -85,7 +85,7 @@ class Sak < Tabell
     return "en hjärna i en glaslåda (tillhörde en #{@scenario.upptackt.vetenskapsman})"       if rnd < 97
     return "en hjärna i en glasburk (tillhörde en #{@scenario.offer.ledare})"                 if rnd < 98
     # PSI-egenskaper, 2D6 st
-    return "en superhjärna i en blykapsel som kan " + Array.new(rand(6)+rand(6)+2){ @scenario.psi.slumpa }.uniq.join(' och ') if rnd < 99
+    return "en superhjärna i en blykapsel som kan " + Tabell.lista(Array.new(rand(6)+rand(6)+2){ @scenario.psi.slumpa }.uniq) if rnd < 99
     return 'en lampa med en ande'
   end
   

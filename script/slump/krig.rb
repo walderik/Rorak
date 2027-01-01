@@ -5,9 +5,9 @@ class Krig < Berattelse
   KRIGSTYPER = ['Krig','Krig','Krig','Krig','Inbördeskrig','Krig som egentligen är ett missförstånd','Hemligt krig','Krig som de deltagande inte känner till']
   
   # Hur kriget beskrivs. %{krig} är till exempel 'ett hemligt krig'
-  KRIGET = ['I %{antal} år har man slagits, och ingen minns längre vem som började. Det är %{krig}','Freden tog slut %{tid_sedan}, mitt under en konsert med %{musik}. Nu är det %{krig}',
+  KRIGET = ['Det är %{krig}, och det har pågått i %{antal} år. Ingen minns längre vem som började','Freden tog slut %{tid_sedan}, mitt under en konsert med %{musik}. Nu är det %{krig}',
             'På kartan ser det ut som en picknick. I verkligheten är det %{krig}','Kanonerna hörs ända hit, och fönstren skallrar. Det är %{krig}','Tidningarna kallar det en mindre meningsskiljaktighet. Alla andra kallar det %{krig}',
-            'Gruppen skulle bara tanka rymdraketen, men landade mitt i %{krig}']
+            'Gruppen skulle bara tanka rymdraketen, men landade mitt i %{ett_krig}']
   
   FRONTEN = ['Fronten har inte flyttat sig en meter på %{antal} dagar','Varje eftermiddag gör alla uppehåll för att träna %{idrott}','Fredsmäklarna har gått på lunch och inte kommit tillbaka','Skyttegravarna är fyllda av %{vatska}',
              'Båda flyglarna har gått vilse och anfallit %{flera_djur}','Soldaterna har börjat byta cigaretter mot %{sak}','Generalerna leder striden per brev, och posten är sen','I ingenmansland bor %{nagon}, som vägrar att flytta',
@@ -39,7 +39,8 @@ class Krig < Berattelse
   def berattelse
     self.ny_berattelse(rand(100) < CHANS_TJANAR ? @scenario.skurk.slumpa : nil)
     typ = KRIGSTYPER.sample
-    @ord[:krig] = 'ett ' + typ.sub(/\A./){|c| c.downcase}
+    @ord[:ett_krig] = 'ett ' + typ.sub(/\A./){|c| c.downcase}
+    @ord[:krig] = typ == 'Krig' ? 'krig' : @ord[:ett_krig]
     antal, kommentar = self.antal_parter
     parter = Array.new([antal, MAX_BESKRIVNA_PARTER].min){ self.part }
     tjanar = self.stycke(["Den som tjänar mest på kriget är skurken #{@skurk.name}#{self.skurkens_yrke}", '%{Skurkhon} ' + TJANAR.sample] + self.tillhallet) if @skurk
@@ -58,14 +59,14 @@ class Krig < Berattelse
   
   # Parterna som inte beskrivs, eller nil
   def fler_parter(fler)
-    return fler > 0 ? "Dessutom deltar #{fler} #{fler == 1 ? 'part' : 'parter'} till" : nil
+    return fler > 0 ? "Dessutom deltar #{fler == 1 ? 'en part' : "#{fler} parter"} till" : nil
   end
   
   # Texten om hur många sidor det finns, eller nil om det är självklart
   def sidorna(antal)
     sidor = self.antal_sidor(antal)
     return nil if antal <= 2
-    return sidor == 0 ? 'Alla slåss mot alla' : (sidor == 1 ? 'Alla är på samma sida' : "Parterna slåss på #{sidor} sidor")
+    return sidor == 0 || sidor == antal ? 'Alla slåss mot alla' : (sidor == 1 ? 'Alla är på samma sida' : "Parterna slåss på #{sidor} sidor")
   end
   
   def orsaken
@@ -226,7 +227,7 @@ class Krig < Berattelse
     return 'flappmobiler'                                                          if rnd < 57
     return 'raketstyltor'                                                          if rnd < 60
     return @scenario.sak.slumpa(false) + ' som används som vapen'                  if rnd < 63
-    return "magi (#{@scenario.magi.slumpa(true)})"                                 if rnd < 66
+    return @scenario.magi.slumpa(true)                                             if rnd < 66
     return 'bomber'                                                                if rnd < 69
     return "tränade #{@scenario.djur.slumpa(false)}"                               if rnd < 71
     return "ständigt nya uppfinningar från en #{@scenario.upptackt.vetenskapsman}" if rnd < 74
@@ -252,7 +253,7 @@ class Krig < Berattelse
     return 5, nil if rnd < 61
     return 6, nil if rnd < 66
     return 2, 'Allt är ett missförstånd'                            if rnd < 71
-    return rand(3)+3, 'Antalet parter växlar, två är med just nu'   if rnd < 75
+    return rand(3)+3, 'Antalet parter växlar hela tiden'   if rnd < 75
     return self.antal_parter[0], 'Ingen vet hur många parterna är'  if rnd < 79
     return 0, 'Ingen deltar egentligen i kriget'                    if rnd < 83
     return rand(3)+2, 'Den sista parten är på väg in i kriget'      if rnd < 88
@@ -275,10 +276,10 @@ class Krig < Berattelse
   # Tabell 3.3 - Krigsorsaker
   def krigsorsak
     rnd = rand(100)
-    return 'parterna gillar inte varandra'                                               if rnd < 5
+    return 'parterna inte gillar varandra'                                               if rnd < 5
     return "någon utomstående har #{self.elakhet}"                                       if rnd < 10
     return 'en släktfejd'                                                                if rnd < 15
-    return "ett brott: #{@scenario.brott.text}"                                          if rnd < 20
+    return "ett brott (#{@scenario.brott.text})"                                          if rnd < 20
     return "en katastrof har skett: #{@scenario.naturkatastrof.katastroftyp.chomp('.')}" if rnd < 25
     return 'hungersnöd'                                                                  if rnd < 30
     return "#{@scenario.stralar.slumpa} som sänds ut av skurken #{@scenario.skurk.slumpa.name}" if rnd < 35
@@ -302,7 +303,7 @@ class Krig < Berattelse
     rnd = rand(100)
     return 'hädat mot dem'                                              if rnd < 13
     return 'lurat dem'                                                  if rnd < 26
-    return "kidnappat en släkting till deras #{@scenario.offer.ledare}" if rnd < 38
+    return "kidnappat en släkting till deras ledare (#{@scenario.offer.ledare})" if rnd < 38
     return "kidnappat #{@scenario.offer.offer_tabell}"                  if rnd < 50
     return 'spelat dem ett spratt'                                      if rnd < 62
     return 'retat dem'                                                  if rnd < 76

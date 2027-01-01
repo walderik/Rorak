@@ -11,12 +11,12 @@ class Invasion < Berattelse
            'Skolbarnen tycker att det är det bästa som har hänt']
   
   # Varför de invaderar. Texten 'Inkräktarna ...'
-  MAL = ['vill komma åt allt %{material}','har läst fel på kartan och tror att de är i %{land}','vill att alla skall lyssna på %{musik} och ingenting annat','behöver betesmark åt sina %{flera_djur}','letar efter %{sak} som en gång tillhörde %{gud}',
+  MAL = ['vill komma åt %{allt_material}','har läst fel på kartan och tror att de är %{i_land}','vill att alla skall lyssna på %{musik} och ingenting annat','behöver betesmark åt sina %{flera_djur}','letar efter %{sak} som en gång tillhörde %{gud}',
          'säger att de var här först, för %{antal} tusen år sedan','tänker bygga en rymdmotorväg rakt igenom alltihop','har fått platsen i julklapp och vill bara flytta in','flyr själva från något som är mycket värre','har slagit vad om att det går att göra på en eftermiddag']
   
-  MAL_ENSAM = ['vill bevisa att det går att göra helt ensam','vill komma åt allt %{material}','vill ha ett rike att döpa efter sig själv','letar efter %{sak} som en gång tillhörde %{gud}','behöver betesmark åt sina %{flera_djur}']
+  MAL_ENSAM = ['vill bevisa att det går att göra helt ensam','vill komma åt %{allt_material}','vill ha ett rike att döpa efter sig själv','letar efter %{sak} som en gång tillhörde %{gud}','behöver betesmark åt sina %{flera_djur}']
   
-  KRAV_INVASION = ['Lämna över allt %{material}','Alla skall bära hatt, även %{flera_djur}','Förbjud %{musik} för alltid','Skicka er bästa kämpe till en match i %{idrott}','Ge er, eller se %{land} brinna',
+  KRAV_INVASION = ['Lämna över %{allt_material}','Alla skall bära hatt, även %{flera_djur}','Förbjud %{musik} för alltid','Skicka er bästa kämpe till en match i %{idrott}','Ge er, eller se %{land} brinna',
                    'Lämna över %{nagon}, oskadd och nytvättad','Alla skall lära sig spela %{musik}','Lämna över gruppen, bunden och inslagen i presentpapper']
   
   ANNARS_INVASION = ['släpper vi lös %{flera_djur}','använder vi %{krigsmateriel}','badar vi alla i %{vatska}','sänder vi ut %{stralar} tills ni ger er','skickas alla till %{tid}, enkel resa']

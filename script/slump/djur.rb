@@ -45,7 +45,7 @@ class Djur < Tabell
       # 'stor och grön talande gris'
       namn = sist + ' ' + namn
       namn = egenskaper.join(' och ') + ' ' + namn if egenskaper.present?
-      namn = 'mycket ' + namn if rand(100) < 25
+      namn = 'mycket ' + namn if rand(100) < 25 && namn !~ /\A(jätte|gigantisk)/
     end
     return namn
   end

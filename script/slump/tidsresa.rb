@@ -103,7 +103,7 @@ class Tidsresa < Berattelse
   # Samma dag börjar om. Det som händer varje dag kommer från tabell 0.2
   def slinga
     skurk = self.stycke([self.skurken, '%{Skurkhon} behöver all tid i världen för att hinna bygga %{sak} av %{material}'] + self.tillhallet) if @skurk
-    return [self.stycke([SLINGOR.sample, 'Varje dag händer samma sak', "Det är följande: #{@scenario.handelse_text(@scenario.bihandelse)}"]), self.stycke([DUBBLETTER.sample, MINNS.sample]), skurk,
+    return [self.stycke([SLINGOR.sample, "Samma sak händer varje dag: #{@scenario.handelse_text(@scenario.bihandelse)}"]), self.stycke([DUBBLETTER.sample, MINNS.sample]), skurk,
             self.stycke([UTVAGAR.sample, 'För varje varv glömmer gruppen lite mer, och till slut märker de ingenting alls'])]
   end
   

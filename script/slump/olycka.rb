@@ -29,7 +29,7 @@ class Olycka < Berattelse
   def slumpa
     orsak = self.olycksorsak
     return ["En #{self.olycksskala} har inträffat", "Olyckan är #{self.funktionsprincip}", "Det som påverkas är #{self.drabbat_omrade}",
-            "Orsaken är #{orsak}", "Den som drabbas är #{self.drabbad}"].map{|line| self.mening(line)}
+            "Orsaken är #{orsak}", "Olyckan drabbar #{self.drabbad}"].map{|line| self.mening(line)}
   end
   
   # Olyckan som huvuduppgift, berättad som en historia
@@ -37,7 +37,7 @@ class Olycka < Berattelse
     self.ny_berattelse
     @ord[:orsak]  = self.olycksorsak
     @ord[:olycka] = "en #{self.olycksskala}"
-    foljd = ["Experterna kallar olyckan #{self.funktionsprincip}", "Det som påverkas är #{self.drabbat_omrade}", "Den som drabbas är #{self.drabbad}", EFTERAT.sample]
+    foljd = ["Experterna kallar olyckan #{self.funktionsprincip}", "Det som påverkas är #{self.drabbat_omrade}", "Olyckan drabbar #{self.drabbad}", EFTERAT.sample]
     return self.historia([self.stycke([BORJAN.sample]), self.stycke(foljd), self.stycke([UTREDNINGEN.sample]), self.stycke([RATTA_TILL.sample, SPRIDER_SIG.sample]), self.komplikation(KRANGEL)])
   end
   
@@ -132,8 +132,8 @@ class Olycka < Berattelse
   def olycksorsak
     rnd = rand(100)
     return "att #{Tabell.en(@scenario.upptackt.persontyp)} snubblade"                                if rnd < 2
-    return "ett brott: #{@scenario.brott.text}"                                          if rnd < 5
-    return "ett straff för ett brott: #{@scenario.brott.text}"                           if rnd < 8
+    return "ett brott (#{@scenario.brott.text})"                                          if rnd < 5
+    return "ett straff för ett brott (#{@scenario.brott.text})"                           if rnd < 8
     return 'ren otur'                                                                    if rnd < 11
     return 'utrotandet av druiderna'                                                     if rnd < 13
     return 'norrskenet'                                                                  if rnd < 15

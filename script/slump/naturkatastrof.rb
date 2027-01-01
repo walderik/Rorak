@@ -13,12 +13,12 @@ class Naturkatastrof < Berattelse
   # Experten som vet råd. Texten 'Hon ...'
   EXPERTEN = ['har en plan, men den kräver %{sak} av %{material}','vill skjuta iväg en raket lastad med %{vatska}, men saknar någon som vågar styra den','har räknat ut att det upphör om man spelar %{musik} tillräckligt högt','behöver %{antal} %{flera_djur} och mycket rep',
               'vet vad som måste göras, men har glömt var anteckningarna ligger. Troligen är de kvar %{var}','har byggt en maskin som sänder ut %{stralar}, men den startar bara om %{nagon} drar i spaken','behöver hjälp av %{personen}, och de två har inte talat med varandra på %{antal} år',
-              'tror att svaret finns i %{mytisk_plats}']
+              'tror att svaret finns %{i_mytisk_plats}']
   
   FOR_SENT = ['%{Frist} är det för sent','Det når sin kulmen %{frist}','%{Frist} lyfter den sista räddningsraketen, med eller utan gruppen']
   
   KRANGEL = ['Experten har räknat fel, men vågar inte erkänna det','En sekt som dyrkar %{gud} vill att det skall hända','En mycket rik familj har köpt alla platser i räddningsraketen','%{Personen} tjänar pengar på katastrofen och saboterar allt räddningsarbete',
-             'Planen räddar alla utom dem som bor i %{land}','Det går att stoppa, men då händer samma sak i %{land} i stället','De som skall räddas vägrar att lämna sina %{vaxter}',
+             'Planen räddar alla utom dem som bor %{i_land}','Det går att stoppa, men då händer samma sak %{i_land} i stället','De som skall räddas vägrar att lämna sina %{vaxter}',
              'Ingen tror på katastrofen, trots att den syns genom fönstret','Någon säljer falska skyddsmasker av %{material}',
              'Regeringen har förbjudit ordet "katastrof", och därför går det inte att slå larm','Katastrofen är levande och går att förhandla med',
              '%{Personen} filmar alltihop och vill att det blir ännu värre','Katastrofen lyder ett barn som inte vet om det',
@@ -27,7 +27,7 @@ class Naturkatastrof < Berattelse
              'Det som håller på att förstöras är det enda som hindrar %{monster} från att komma loss']
   
   REGN = ['antimateriameteorer', 'mindre berg', 'meteorer av %{material}', 'pestspridande bakterier', '%{djur}', 'rött slem som fräter','blod',
-          'svarta hål', '%{vatska}', 'vatten och så mycket blixtar så att vattnet delas upp i syre och väte', 'odöda andar','brinnande meteorer',
+          'svarta hål', '%{vatska}', 'vatten och så mycket blixtar att vattnet delas upp i syre och väte', 'odöda andar','brinnande meteorer',
           'purpurstenar som orsakar sjukdom']
   
   SJUKDOMAR = ['pest', 'farsot','lungsjuka','böldpest','sjukdom som smittar vilt','blodsjukdom','våldsam klåda']
@@ -48,19 +48,24 @@ class Naturkatastrof < Berattelse
   #  en plats också). Sedan skall du slå på [Tab. 4.2] för orsaken till
   #  katastrofen.
   def slumpa
-    return [self.mening(self.katastroftyp), self.mening("Anledningen: #{self.elandesanledning}")]
+    return [self.mening(self.katastroftyp), self.mening(self.anledningen('Anledningen'))]
   end
   
   # Katastrofen som huvuduppgift, berättad som en historia
   def berattelse
     self.ny_berattelse
     katastrof = self.katastroftyp
-    orsak     = self.elandesanledning
     forskare  = self.ny_inblandad('Vet kanske hur katastrofen går att stoppa', :yrke => @scenario.upptackt.vetenskapsman)
     expert    = '%{Personhon} ' + EXPERTEN.sample
     expert    = self.fyll(expert) # Medan personhon fortfarande är experten
-    return self.historia([self.stycke([FOREBUD.sample, katastrof]), self.stycke(FOLJDER.sample(2)), self.stycke([ANLEDNINGEN.sample + ': ' + orsak]),
+    return self.historia([self.stycke([FOREBUD.sample, katastrof]), self.stycke(FOLJDER.sample(2)), self.stycke([self.anledningen(ANLEDNINGEN.sample)]),
                           self.stycke(["Den som kanske kan hjälpa till är #{self.namn_och_yrke(forskare)}", expert, FOR_SENT.sample]), self.komplikation(KRANGEL)])
+  end
+  
+  # Inledningen följd av orsaken, eller bara att ingen vet varför
+  def anledningen(inledning)
+    orsak = self.elandesanledning
+    return orsak == 'ingen vet varför' ? 'Ingen vet varför det händer' : "#{inledning}: #{orsak}"
   end
   
   # Tabell 4.1 - Katastroftyp
@@ -89,36 +94,36 @@ class Naturkatastrof < Berattelse
       return "Kontinentalplattorna löper amok på planeten #{planet.name}."
     end
     return "Befolkningen #{@scenario.plats.i(@scenario.plats.land)} börjar hallucinera." if rnd < 8
-    return "Alla vid #{@scenario.plats.slumpa} börjar förvandlas till folk från #{@scenario.plats.land}." if rnd < 9
-    return "Entropidöden startar vid #{@scenario.plats.slumpa}."         if rnd < 10
+    return "Alla #{@scenario.plats.vid} börjar förvandlas till folk från #{@scenario.plats.land}." if rnd < 9
+    return "Entropidöden startar #{@scenario.plats.vid}."         if rnd < 10
     return "Storm i rymdtidsväven öppnar hål mellan #{@scenario.plats.slumpa} och #{@scenario.plats.slumpa}." if rnd < 11
     regns = Tabell.fyll(REGN,
             :material => @scenario.rymdraket.material_hard, :djur => @scenario.djur.slumpa(false),
             :vatska => @scenario.rymdraket.material_floating)
     return "Regn av #{regns.sample} drabbar #{@scenario.plats.land_el_planet}."                      if rnd < 14
-    return "Verkligheten börjar suddas ut vid #{@scenario.plats.slumpa}."                            if rnd < 15
-    return "Intelligensen börjar försvinna vid #{@scenario.plats.slumpa}."                           if rnd < 16
+    return "Verkligheten börjar suddas ut #{@scenario.plats.vid}."                            if rnd < 15
+    return "Intelligensen börjar försvinna #{@scenario.plats.vid}."                           if rnd < 16
     return "Kraftiga jordbävningar drabbar #{@scenario.plats.slumpa}."                               if rnd < 17
-    return "#{%w(Guld Silver Mat Bränsle Vatten).sample} börjar förvandlas till #{@scenario.rymdraket.material_hard} vid #{@scenario.plats.slumpa}." if rnd < 18
-    return "Universum halveras, processen startar vid #{@scenario.plats.slumpa}."                    if rnd < 19
-    return "Invasion av #{@scenario.djur.slumpa(false)} vid #{@scenario.plats.slumpa}."              if rnd < 20
-    return "Gravitationen börjar #{%w(öka öka minska fluktera).sample} vid #{@scenario.plats.slumpa}." if rnd < 21
+    return "#{%w(Guld Silver Mat Bränsle Vatten).sample} börjar förvandlas till #{@scenario.rymdraket.material_hard} #{@scenario.plats.vid}." if rnd < 18
+    return "Universum halveras, och processen startar #{@scenario.plats.vid}."                    if rnd < 19
+    return "Invasion av #{@scenario.djur.slumpa(false)} #{@scenario.plats.vid}."              if rnd < 20
+    return "Gravitationen börjar #{%w(öka öka minska fluktera).sample} #{@scenario.plats.vid}." if rnd < 21
     return "Översvämning drabbar #{@scenario.plats.land_el_planet}."                                 if rnd < 22
     if rnd < 23
       pest = SJUKDOMAR.sample
-      return pest.capitalize + " bryter ut vid #{@scenario.plats.slumpa}."
+      return pest.capitalize + " bryter ut #{@scenario.plats.vid}."
     end
     return "Det är matbrist #{@scenario.plats.i(@scenario.plats.land_el_planet)}."                     if rnd < 24
     return "#{HimlaKropp.random(@scenario).sub(/\A./){|c| c.upcase}} sliter sig loss ur sin bana och seglar mot #{@scenario.plats.slumpa}." if rnd < 25
-    return "Befolkningen #{@scenario.plats.i(@scenario.plats.land_el_planet)} börjar att få PSI-kraften '#{@scenario.psi.slumpa}' som de inte kan kontrollera" if rnd < 26
+    return "Befolkningen #{@scenario.plats.i(@scenario.plats.land_el_planet)} börjar att få PSI-kraften '#{@scenario.psi.slumpa}', som de inte kan kontrollera" if rnd < 26
     return "Många och vilda vulkanutbrott drabbar #{@scenario.plats.land_el_planet}." if rnd < 27
     return "Jordskred och markförskjutningar drabbar #{@scenario.plats.slumpa}."      if rnd < 28
     return "En jätteinsektinvasion drabbar #{@scenario.plats.slumpa} med #{@scenario.djur.insekt(false)}." if rnd < 29
     return "Jättelika #{@scenario.djur.mamalian(false)} anfaller och invaderar #{@scenario.plats.slumpa}." if rnd < 30
-    return "Alla #{@scenario.plats.i(@scenario.plats.land)} drabbas av ett gasmoln som får dem att #{@scenario.mutation.slumpa}" if rnd < 31
-    return "Alla vid #{@scenario.plats.slumpa} drabbas av ett regn av #{regns.sample} som får dem att #{@scenario.mutation.mutationsperiod} kunna #{@scenario.mutation.slumpa}" if rnd < 32
-    return "Reklamen uppfinns vid #{@scenario.plats.slumpa} av en falsk företagsledare, som egentligen är skurken #{@scenario.skurk.slumpa.name}." if rnd < 33
-    return "Porrtidningen uppfinns av skurken #{@scenario.skurk.slumpa.name} vid #{@scenario.plats.slumpa}." if rnd < 34
+    return "Alla #{@scenario.plats.i(@scenario.plats.land)} drabbas av ett gasmoln som gör att de kan #{@scenario.mutation.slumpa}" if rnd < 31
+    return "Alla #{@scenario.plats.vid} drabbas av ett regn av #{regns.sample} som gör att de #{@scenario.mutation.mutationsperiod} kan #{@scenario.mutation.slumpa}" if rnd < 32
+    return "Reklamen uppfinns #{@scenario.plats.vid} av en falsk företagsledare, som egentligen är skurken #{@scenario.skurk.slumpa.name}." if rnd < 33
+    return "Porrtidningen uppfinns av skurken #{@scenario.skurk.slumpa.name} #{@scenario.plats.vid}." if rnd < 34
     return "Vetenskapsmannen #{@scenario.upptackt.ny_vetenskapsman(:is_ond => true, :skp_bonus => 25).name} tröttnar på livet och sabbar allt. #{self.universums_slut}" if rnd < 35
     return "En fruktansvärd farsot drabbar #{self.massoffer}."                        if rnd < 36
     return "Den babyloniska språkförbistringen drabbar #{self.massoffer}."            if rnd < 37
@@ -189,8 +194,8 @@ class Naturkatastrof < Berattelse
     return "alla #{@scenario.plats.i(@scenario.plats.land)}"                                 if rnd < 51
     return 'alla barn'                                                      if rnd < 55
     return "övernaturliga varelser (#{@scenario.overnaturligt.monstertyp})" if rnd < 60
-    return "en hel grupp ur befolkningen (#{@scenario.upptackt.persontyp}) vid #{@scenario.plats.slumpa}" if rnd < 65
-    return "alla vid #{@scenario.plats.slumpa}"
+    return "en hel grupp ur befolkningen (#{@scenario.upptackt.persontyp}) #{@scenario.plats.vid}" if rnd < 65
+    return "alla #{@scenario.plats.vid}"
   end
   
   # Tabell 4.2 - Eländesanledning
@@ -210,9 +215,9 @@ class Naturkatastrof < Berattelse
     return "mystiska störningsvibrationer från #{@scenario.plats.mytisk_plats}"            if rnd < 46
     return "den galna och sjuka ledaren #{@scenario.offer.ny_ledare(:is_ond => true, :onda_egenskaper => rand(3)+1).name} förklarar krig" if rnd < 49
     return 'naturen är förgiftad'                                                          if rnd < 52
-    return "någon vill dölja ett brott: #{@scenario.brott.text}"                           if rnd < 57
+    return "någon vill dölja ett brott (#{@scenario.brott.text})"                           if rnd < 57
     return "en galen och bitter #{@scenario.upptackt.vetenskapsman} vill hämnas på #{self.massoffer}" if rnd < 61
-    return "en upptäckt avslöjades för tidigt: #{@scenario.upptackt.text}"                 if rnd < 65
+    return "en upptäckt avslöjades för tidigt (#{@scenario.upptackt.text})"                 if rnd < 65
     return 'det är en kedjereaktion på en annan katastrof'                                 if rnd < 70
     return "en strålsändare skickar ut #{@scenario.stralar.slumpa}"                        if rnd < 73
     return 'ett uppladdat rymdmoln'                                                        if rnd < 75
@@ -225,6 +230,9 @@ class Naturkatastrof < Berattelse
     return "någon vill dölja en kidnappning av #{@scenario.offer.slumpa}"                  if rnd < 90
     return 'ingen vet varför'                                                              if rnd < 95
     # 38-41 1D3+1 orsaker
-    return Array.new(rand(3)+2){ self.elandesanledning(true) }.uniq.join(' och dessutom ')
+    orsaker = Array.new(rand(3)+2){ self.elandesanledning(true) }.uniq - ['ingen vet varför']
+    return 'ingen vet varför' if orsaker.empty?
+    sist = orsaker.pop
+    return orsaker.empty? ? sist : orsaker.join(', ') + ' och dessutom ' + sist
   end
 end

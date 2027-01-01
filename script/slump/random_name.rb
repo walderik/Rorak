@@ -190,8 +190,8 @@ class RandomName
   
   STADSPREFIX = %w(Nya Gamla Västra Östra Norra Södra Övre Bortre Lilla Centrala)
   
-  STADER = %w(Oslo Göteborg Stockholm York London Åmål Perstorp Malmö Köpenhamn Berlin Moskva Paris Lyon Johanesburg Umeå Jönköping Bern Falköping Manilla Nanjing Tehran Monterrey Shenzhen Tokyo
-              Kyoto Lahore Makao Dubai Tunis Dallas Lagos Sidney Ankara Baku Jaipur Dhaka Houston Singapore Jeddah Mecka Karachi Being Kyiv Skillingaryd Vladivostok Nairobi Bratislava Paris Oslo
+  STADER = %w(Oslo Göteborg Stockholm York London Åmål Perstorp Malmö Köpenhamn Berlin Moskva Paris Lyon Johannesburg Umeå Jönköping Bern Falköping Manila Nanjing Tehran Monterrey Shenzhen Tokyo
+              Kyoto Lahore Makao Dubai Tunis Dallas Lagos Sydney Ankara Baku Jaipur Dhaka Houston Singapore Jeddah Mecka Karachi Peking Kyiv Skillingaryd Vladivostok Nairobi Bratislava Paris Oslo
               Malmö Rabat Macao Madrid Barcelona Lille Bryssel Antwerpen Minsk Borlänge Amsterdam Aten Baku Belgrad Budapest Bukarest Dublin Helsingfors Lissabon Ljubljana Nicosia Prag Reykjavik
               Riga Rom Sofia Tallin Tbilisi Tirana Vaduz Valletta Warszawa Wien Uddevalla Teheran Miami Edinburgh Bergen Turin Shanghai Alger Amman Amsterdam Haag Bagdad Linköping Bangkok Beirut
               Bogotá Brasília Canberra Caracas Dakar Damaskus Djibouti Freetown Hanoi Havanna Jerusalem Kabul Kairo Katmandu Manila Nairobi Nuuk Peking Port-au-Prince Rabat Taipei Washington

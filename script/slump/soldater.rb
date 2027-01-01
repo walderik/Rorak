@@ -17,7 +17,7 @@ class Soldater < Tabell
     return "flottister från #{self.flotta}"                if rnd < 64
     if rnd < 69
       psi = Array.new(rand(3)+2){ @scenario.psi.slumpa }.uniq
-      return "PSI-soldater som kan #{psi.join(' och ')}"
+      return "PSI-soldater som kan #{Tabell.lista(psi)}"
     end
     return "magikerkrigare med #{@scenario.magi.slumpa(true)}"     if rnd < 77
     return 'battlebotjockeys'                                      if rnd < 84

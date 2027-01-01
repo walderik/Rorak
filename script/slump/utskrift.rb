@@ -44,9 +44,11 @@ class Utskrift
     return rader.map{|rad| rad.blank? ? '' : ' ' * antal + rad}
   end
   
-  # Texten med stor bokstav först, bruten till rader
+  # En uppgift med stor bokstav först, bruten till rader
   def Utskrift.stycke(text, bredd = RADBREDD)
-    return Utskrift.radbryt(text.to_s.strip.sub(/\A./){|c| c.upcase}, bredd)
+    text = Tabell.putsa(text.to_s.strip).sub(/\A./){|c| c.upcase}
+    text = text.chomp('.') unless text =~ /[.!?] / # En ensam uppgift är ingen mening och får ingen punkt
+    return Utskrift.radbryt(text, bredd)
   end
   
   # Bryt en lång text till en lista med rader som går att läsa

@@ -15,7 +15,7 @@ class Ofardighet < Tabell
       ['Spruta kokande %{vatska}','Kasta %{sak} med dödlig precision','Värme','Tåla kokande vatten'],
     %w(mangel) =>
       ['Platta till %{mobel}','Krossa','Värme'],
-    %w(hushålls nany betjänts butler påklädar) =>
+    %w(hushålls nanny betjänts butler påklädar) =>
       ['Fälla ut åtta extra armar','Höra viskningar genom flera väggar','Dyka upp ljudlöst','Ha tio uppgifter igång samtidigt','Sända ut %{stralar}'],
     %w(fiskare) =>
       ['Leva under vatten','Skjuta harpuner','Locka till sig %{fiskar} med radiovågor','Se genom grumligt vatten'],
@@ -44,7 +44,7 @@ class Ofardighet < Tabell
     %w(nöjes disco) =>
       ['Sända ut bländande ljus i alla färger','Spela %{musik} ur magen','Visa rörliga bilder','Hypnotisera %{flera_djur} med blinkande lampor','Visa rörliga bilder från %{land}'],
     %w(dans) =>
-      ['Rotera i trehundra varv i minuten','Ignorera gravitationen','Hypnotisera %{flera_djur} med sin dans','Studsa'],
+      ['Rotera trehundra varv i minuten','Ignorera gravitationen','Hypnotisera %{flera_djur} med sin dans','Studsa'],
     %w(artist publik) =>
       ['Visa rörliga bilder','Imitera rösten hos %{nagon}','Dela sig','Applådera så att väggar rämnar','Framföra %{musik} med tio röster samtidigt'],
     %w(fabriksarbetar gjuteri) =>

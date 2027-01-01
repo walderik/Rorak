@@ -32,7 +32,7 @@ class Rymdskurk < Tabell
     return "ett ställe som folk tror att det spökar på: #{@scenario.plats.slumpa}"          if rnd < 7
     return @scenario.plats.mystiskt_land                                                    if rnd < 13
     return 'ett palats i landet Nod, öster om Eden'                                         if rnd < 14
-    return "som mäktig härskare i ett magiskt land (#{@scenario.plats.mystiskt_land})"      if rnd < 16
+    return "härskarens palats i ett magiskt land (#{@scenario.plats.mystiskt_land})"      if rnd < 16
     return "svårtillgängliga bergstrakter #{@scenario.plats.i(@scenario.plats.land_el_planet)}"              if rnd < 21
     return "ett flyttbart, halvstabilt levande moln över #{@scenario.plats.land_el_planet}" if rnd < 24
     return "gömt i historien på #{@scenario.plats.niva}"                      if rnd < 30

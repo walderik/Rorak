@@ -1,5 +1,10 @@
 class Monster < Person
   
+  # Sätter förledet på själva djuret: 'svart katt' blir 'svart spök-katt'
+  def Monster.forled(forled, djur)
+    return djur.sub(/(tyrannosaurus rex|\S+)\z/){ "#{forled}-#{$1}" }
+  end
+  
   # Tabell 9.1 - Övernat. varelse
   def Monster.overnat_varelse(options = Hash.new)
     options ||= Hash.new
@@ -30,7 +35,7 @@ class Monster < Person
     return Monster.new(options.merge({:is_ond => true, :typ => 'demon', :ar_rymdskurk => true, :skp_bonus => 40}) )                        if rnd < 12
     return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => 'liten djävul', :ar_rymdskurk => false, :skp_bonus => (rand(11)+rand(11)+rand(11)+rand(11))}) ) if rnd < 13
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => "flygande köttätande #{scenario.djur.slumpa(true)}"}) )         if rnd < 14
-    return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => "rovdjurs-#{scenario.djur.slumpa(true)}"}) )                    if rnd < 15
+    return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => Monster.forled('rovdjurs', scenario.djur.slumpa(true))}) )                    if rnd < 15
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'djupvarelse (Cthulhu)',:skp_bonus => Monster.get_skp_bonus}) ) if rnd < 16
     return Monster.new(options.merge({:is_ond => true, :typ => 'häxa', :ar_rymdskurk => true, :is_man => (rand(100) < 10)}) )              if rnd < 17
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'svart katt'}) )                                                if rnd < 18
@@ -99,7 +104,7 @@ class Monster < Person
       end
       return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "#{varelse.typ_text} från ett annat universum", :skp_bonus => varelse.skp, :stubb => false}) )
     end
-    return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "spök-#{scenario.djur.slumpa(true)}"}) )                   if rnd < 71
+    return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => Monster.forled('spök', scenario.djur.slumpa(true))}) )                   if rnd < 71
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'kaosvarelse', :ar_rymdskurk => true}) )                   if rnd < 72
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => 'eldvarelse'}) )                                           if rnd < 73
     return Monster.new(options.merge({:is_ond => (rand(100) < 50), :typ => "levande klump av #{scenario.rymdraket.material_hard}"}) ) if rnd < 74
@@ -138,7 +143,7 @@ class Monster < Person
     return Monster.new(options.merge({:is_ond => (rand(100) < 60), :typ => 'havsmonster'}) )                                             if rnd < 98
     return Monster.new(options.merge({:is_ond => true, :typ => 'chimera', :skp_bonus => rand(30)}) )                                     if rnd < 99
     return Monster.new(options.merge({:is_ond => true, :typ => 'landmanet'}) )                                                           if rnd < 100
-    return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => "en flock jätte-#{scenario.djur.insekt(false)} som fått kollektiv intelligens"}) ) if rnd < 101
+    return Monster.new(options.merge({:is_ond => (rand(100) < 80), :typ => "en flock jättelika #{scenario.djur.insekt(false)} som fått kollektiv intelligens"}) ) if rnd < 101
     if rnd < 102
       options.merge({:stubb => true})
       varelse = Monster.overnat_varelse(options)

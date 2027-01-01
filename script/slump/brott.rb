@@ -114,7 +114,7 @@ class Brott < Berattelse
     return 'mord i ett låst rum', true                                                     if rnd < 52
     return "vapensmuggling (#{@scenario.krig.krigsmateriel})", true                        if rnd < 55
     return "djurstympning av #{@scenario.djur.slumpa(false)}", true                        if rnd < 57
-    return "lurendrejeri kring en upptäckt: #{@scenario.upptackt.text}", true              if rnd < 60
+    return "lurendrejeri kring en upptäckt (#{@scenario.upptackt.text})", true              if rnd < 60
     return 'slavhandel', true                                                              if rnd < 63
     return "en hänsynslös marknadsföringskampanj för #{@scenario.sak.slumpa(false)}", true if rnd < 65
     return 'en falsk religiös ledare lurar folk', true                                     if rnd < 68
@@ -134,7 +134,7 @@ class Brott < Berattelse
     return 'lönnmord', true                                                                if rnd < 98
     return 'förberedelser för en statskupp', true                                          if rnd < 99
     # 1D6+2 olika brott av samma brottsling
-    return Array.new(rand(6)+3){ self.text(true) }.uniq.join(' och '), true
+    return Tabell.lista(Array.new(rand(6)+3){ self.text(true) }.uniq), true
   end
   
   # Tabell 6.1 - Vad åker dit?
