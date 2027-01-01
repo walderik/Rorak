@@ -3,6 +3,7 @@
 class Scenario
   require 'script/slump/tabell'
   require 'script/slump/offer'
+  require 'script/slump/kidnappning'
   require 'script/slump/invasion'
   require 'script/slump/krig'
   require 'script/slump/naturkatastrof'
@@ -71,9 +72,10 @@ class Scenario
   #  -  Ofärdigheter   ofardighet.rb      För robotar och androider. BeM:ar har sina i bem.rb
   #  -  Växter         vaxt.rb            Egen tabell
   #  -  Vittnen        vittne.rb          Egen tabell, används av 1 Kidnappning, 6 Brott och 9 Övernaturligt
+  #  -  Kidnappning    kidnappning.rb    Huvuduppgiften som en historia. Offret kommer från tabell 1 i offer.rb
   
   attr_reader :planets, :npcer, :raser
-  attr_reader :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :falla, :olycka,
+  attr_reader :kidnappning, :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :falla, :olycka,
               :overnaturligt, :annan_handelse, :skurk, :rymdskurk, :rymdraket, :magi, :bioniskt, :djur,
               :sak, :musik, :soldater, :mutation, :idrott, :psi, :plats, :stralar, :vittne, :ofardighet, :vaxt
   
@@ -85,6 +87,7 @@ class Scenario
     self.nollstall
     
     @offer          = Offer.new(self)
+    @kidnappning    = Kidnappning.new(self)
     @invasion       = Invasion.new(self)
     @krig           = Krig.new(self)
     @naturkatastrof = Naturkatastrof.new(self)
@@ -180,8 +183,9 @@ class Scenario
   end
   
   # Slå fram en hel händelse som en lista med färdiga meningar
-  def handelse(typ)
-    return self.offer.kidnappning if typ == :kidnappning
+  # En huvuduppgift berättas längre än en sidohändelse
+  def handelse(typ, huvud = false)
+    return self.offer.kidnappning if typ == :kidnappning && (!huvud || Offer::OFFER_METOD == :offer_tabell)
     return self.send(typ).slumpa
   end
   

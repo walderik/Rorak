@@ -71,7 +71,7 @@ class Utskrift
   # Skriv ut ett helt scenario
   def skriv_scenario
     huvud = @scenario.scenarioide
-    texter = [@scenario.handelse(huvud).join(' ')]
+    texter = [@scenario.handelse(huvud, true).join(' ')]
     sidohandelser = @scenario.bihandelser
     texter.concat sidohandelser.map{|typ| @scenario.handelse(typ).join(' ')}
     

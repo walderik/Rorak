@@ -3,7 +3,7 @@ class Offer < Tabell
   # Vilken metod som ger offret i en kidnappning. Byt till :offer_tabell för att använda hela tabell 1
   OFFER_METOD = :offer
   
-  # Tabell 1 - Kidnappning
+  # Tabell 1 - Kidnappning som sidohändelse. Huvuduppgiften är längre och finns i kidnappning.rb
   def kidnappning
     lines = [self.kidnappningsmening]
     skurk = @scenario.skurk.slumpa
@@ -31,7 +31,7 @@ class Offer < Tabell
     return "#{offer} har blivit #{form}"
   end
   
-  # Returnerar vad som är offer och om det är en eller flera
+  # Returnerar vad som är offer, om det är en eller flera, vilken sorts offer det är och själva personen, staden eller planeten
   def offer
     rnd = rand(100)
     if rnd < 25
@@ -39,25 +39,26 @@ class Offer < Tabell
       # is_man, is_ond, har_relation, ar_magiker, ar_rymdskurk
       person =  @scenario.ny_person({:is_man => (rand(10)<3), :is_ond => (rand(10)<2), :har_relation => true, 
                                     :typ => 'Samma som personen i gruppen', :skp_bonus => -Person.get_skp})
-      return person.name, true
+      return person.name, true, :person, person
     elsif rnd < 50
       # diverse
       stad = RandomName.stad
-      return "Hela #{stad} med alla husen", true if rand(100) < 50
-      return "Alla som bor i #{stad}", false
+      return "Hela #{stad} med alla husen", true, :stad, stad if rand(100) < 50
+      return "Alla som bor i #{stad}", false, :invanare, stad
     elsif rnd < 80
       # Sak
       planet = @scenario.random_planet
       planet.civilisation ||= @scenario.plats.historie_niva
       planet.attributes << 'Befolkningen saknas'
-      return "Befolkningen på planeten #{planet.name}, som är på #{@scenario.plats.niva(planet.civilisation)},", false
+      return "Befolkningen på planeten #{planet.name}, som är på #{@scenario.plats.niva(planet.civilisation)},", false, :befolkning, planet
     else
       # Sak
       planet = @scenario.ny_planet
       planet_selections = ['Planeten','Allt av värde på planeten','Allt vatten på planeten','Alla fordon på planeten','Alla föräldrar på planeten',"Allt av #{@scenario.rymdraket.material_hard} på planeten"]
       selection = planet_selections.sample
       planet.attributes << selection + ' är borta'
-      return "#{selection} #{planet.name}", true
+      sort = {'Planeten' => :planet, 'Alla fordon på planeten' => :fordon, 'Alla föräldrar på planeten' => :foraldrar}[selection] || :varde
+      return "#{selection} #{planet.name}", true, sort, planet
     end
   end
   
