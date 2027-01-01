@@ -2,6 +2,7 @@
 
 class Scenario
   require 'script/slump/tabell'
+  require 'script/slump/berattelse'
   require 'script/slump/offer'
   require 'script/slump/kidnappning'
   require 'script/slump/invasion'
@@ -72,7 +73,8 @@ class Scenario
   #  -  Ofärdigheter   ofardighet.rb      För robotar och androider. BeM:ar har sina i bem.rb
   #  -  Växter         vaxt.rb            Egen tabell
   #  -  Vittnen        vittne.rb          Egen tabell, används av 1 Kidnappning, 6 Brott och 9 Övernaturligt
-  #  -  Kidnappning    kidnappning.rb    Huvuduppgiften som en historia. Offret kommer från tabell 1 i offer.rb
+  #  -  Kidnappning    kidnappning.rb     Kidnappningen som huvuduppgift. Offret kommer från tabell 1 i offer.rb
+  #  -  Berättelse     berattelse.rb      Gemensamt för alla händelser som berättas som huvuduppgift
   
   attr_reader :planets, :npcer, :raser
   attr_reader :kidnappning, :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :falla, :olycka,
@@ -183,10 +185,9 @@ class Scenario
   end
   
   # Slå fram en hel händelse som en lista med färdiga meningar
-  # En huvuduppgift berättas längre än en sidohändelse
+  # En huvuduppgift berättas som en historia, en sidohändelse är kortare
   def handelse(typ, huvud = false)
-    return self.offer.kidnappning if typ == :kidnappning && (!huvud || Offer::OFFER_METOD == :offer_tabell)
-    return self.send(typ).slumpa
+    return huvud ? self.send(typ).berattelse : self.send(typ).slumpa
   end
   
   # En händelse som en kort text, för de rader i andra tabeller som hänvisar till tabell 0.1 eller 0.2

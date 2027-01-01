@@ -2,25 +2,13 @@
 #
 # Historien har fem delar: upptakten, hur det gick till, kravet, ledtråden och ibland en komplikation
 #
-# I texterna går det att använda alla luckor i Tabell#detalj och dessutom de här, som handlar om just den här kidnappningen:
+# I texterna går det att använda alla luckor i Tabell#detalj och Berattelse#detalj och dessutom de här, som handlar om just den här kidnappningen:
 #   %{offer}                     Offrets namn, eller stadens eller planetens namn
 #   %{vad}                       Det som är borta, till exempel 'allt vatten'
 #   %{hon} %{henne} %{hennes}    Böjs efter offret: hon, han, den, det eller de
-#   %{skurk} %{skurks}           Skurkens namn, det andra i genitiv
-#   %{tid_sedan}                 När det hände
-class Kidnappning < Tabell
-  CHANS_KRAV = 75 # Procents chans att skurken kräver något
-  
-  CHANS_KOMPLIKATION = 65 # Procents chans att något gör det hela krångligare
-  
+class Kidnappning < Berattelse
   # De sorters offer som består av människor eller andra varelser som kan tänka själva
   LEVANDE = [:person, :invanare, :befolkning, :foraldrar]
-  
-  TID_SEDAN = ['i natt','i går kväll','i morse','för tre dagar sedan','för exakt en vecka sedan','strax efter midnatt','mitt på ljusa dagen i går','förra torsdagen']
-  
-  SYSSLOR = ['matade %{flera_djur}','tränade %{idrott}','lyssnade på %{musik}','väntade på rymdbussen','vattnade sina %{vaxter}','letade efter livets mening','putsade %{sak}',
-             'köade för att köpa glass','läste kvällstidningen','fotograferade %{insekter}','rastade %{djur}','bråkade med %{nagon}','dansade ensam i månskenet',
-             'försökte laga sin rymdraket','åt middag med %{nagon}']
   
   # Hur berättelsen börjar. En lista för varje sorts offer
   UPPTAKTER = {
@@ -86,21 +74,6 @@ class Kidnappning < Tabell
   VILL_ALLA = ['vill hämnas på gruppen för en gammal oförrätt','vill att hela universum äntligen skall veta vem %{skurkhon} är','lyder order från någon som är mycket värre',
                'påstår sig göra det för universums bästa, och kan ha rätt']
   
-  # Hur kravet kommer fram
-  KRAVET_KOMMER = ['Kravet kom via radio, mitt i ett program med %{musik}','Kravet stod skrivet på sidan av %{djur}','Kravet kom i ett telegram med mottagaravgift',
-                   'Kravet lästes upp av en %{robot}robot, som sedan självförstördes','Kravet var ristat i en platta av %{material}',
-                   'Kravet var ihopklistrat av bokstäver från en tidskrift om %{idrott}']
-  
-  # De här kraven får två riktiga stavfel
-  KRAVET_KOMMER_FELSTAVAT = ['Kravet syntes i går på natthimlen, med två stavfel','Kravet var skrivet på en skrivmaskin av %{djur}, med två stavfel']
-  
-  # Vad skurken skriver. Texten är skurkens egna ord
-  KRAV = ['Jag vill ha %{antal} ton %{material}','Utropa mig till kejsare över %{land}','Förbjud %{musik} för alltid','Gruppen skall möta mig i en tävling i %{idrott}',
-          'Ge mig tillbaka %{min_stulna_sak}','Res en staty av mig på varje torg i universum','Jag vill ha %{antal} friska %{flera_djur}','Jag vill ha gruppens rymdraket',
-          'Berätta hemligheten bakom %{magi}','Jag kräver en offentlig ursäkt från %{nagon}','Jag vill ha en tidsmaskin som är inställd på %{tid}','Ge mig alla räknestickor i hela %{land}']
-  
-  FRISTER = ['i morgon vid midnatt','om tre dagar','vid nästa fullmåne','om exakt 77 timmar','så fort timglaset har runnit ut','när nästa rymdbuss går','på söndag efter kyrkkaffet']
-  
   ANNARS_LEVANDE = ['förvandlas %{hon} till %{flera_djur_eller_ett}','skickas %{hon} till %{tid}, enkel resa','får %{hon} lyssna på %{musik} i all evighet',
                     'säljs %{hon} till en cirkus','matas %{flera_djur} med %{henne}']
   
@@ -113,12 +86,6 @@ class Kidnappning < Tabell
                'Någon har glömt ett kvitto på rep, säckar och %{sak}, med leveransadress','%{Djur} på platsen såg allt och kan peka ut riktningen, om den får mat',
                'En räknesticka med %{skurks} initialer ligger kvar. Den är inställd på avståndet till tillhållet']
   
-  VAKTER = ['%{soldater}','%{djur}','%{monster}','tolv %{robot}robotar','en fälla med %{stralar}','ett lås som bara öppnas med %{musik}','en dörr utan handtag, gjord av %{material}',
-            'hungriga %{flera_djur}','ingen alls, vilket borde göra hjältarna misstänksamma']
-  
-  # Inledningen till komplikationen
-  PROBLEM = ['Det finns ett problem','Så enkelt är det förstås inte','Det finns en hake','Det är något som inte stämmer','Hjältarna vet inte hela sanningen']
-  
   # Det som gör det hela krångligare
   KRANGEL_PERSON = ['Skurken har tagit fel person. Det var egentligen %{nagon} som skulle ha försvunnit','%{Hon} har börjat trivas och vill inte bli räddad',
                     '%{Hon} har planerat alltihop själv','Den som sitter fången är en förklädd android. Var den riktiga är vet ingen',
@@ -129,32 +96,29 @@ class Kidnappning < Tabell
   
   KRANGEL_SAKER = ['Det som gruppen hittar först är en förfalskning av %{material}','%{En_tjuv} har redan stulit alltihop från skurken','Ägarna har hunnit få ut på försäkringen och vill helst inte ha tillbaka något']
   
-  KRANGEL_ALLA = ['Polisen misstänker gruppen','Någon som gruppen litar på arbetar i hemlighet för skurken','%{Nagon} är också på jakt efter skurken och vill komma först',
-                  'Skurken har lämnat över allt till en medhjälpare, som inte har läst instruktionerna','Den enda som kan visa vägen talar bara på vers',
-                  'Alla som kommer i närheten av tillhållet fylls av %{kansla}','Kidnappningen var bara en avledande manöver. Under tiden försvann %{sak} från ett museum']
+  KRANGEL_ALLA = ['Kidnappningen var bara en avledande manöver. Under tiden försvann %{sak} från ett museum']
   
-  # Vad tjuven har gjort med det som skurken vill ha tillbaka. %{den} är det stulna och %{tjuvhon} är tjuven
-  TJUVGODS = ['%{Tjuvhon} har gömt %{den} %{var}','%{Tjuvhon} har redan sålt %{den} till %{nagon}','%{Tjuvhon} har %{den} i en låda under sängen','%{Tjuvhon} tycker att %{den} var %{tjuvhons} från början',
-              '%{Tjuvhon} använder %{den} varje dag och vill inte lämna tillbaka %{den}','%{Tjuvhon} ångrar sig, men vågar inte erkänna','%{Tjuvhon} har tappat bort %{den} %{var}',
-              '%{Tjuvhon} har bytt bort %{den} mot %{sak}']
+  # Kort, för sidohändelser
+  def slumpa
+    return @scenario.offer.kidnappning
+  end
   
   # Hela historien som en lista med stycken
-  def slumpa
+  def berattelse
     text, singular, @sort, objekt = @scenario.offer.offer
-    @skurk = @scenario.skurk.slumpa
-    @stulet = nil
+    self.ny_berattelse(@scenario.skurk.slumpa)
     @levande = LEVANDE.include?(@sort)
     self.satt_ord(text, objekt)
-    stycken = [self.upptakt(objekt), self.hur_det_gick_till, self.kravet, self.sparen, self.komplikation, self.tjuven].compact
-    # Radbrytningen först gör att utskriften börjar på ett nytt stycke
-    stycken = stycken.each_with_index.map{|stycke, i| (i == 0 ? '' : "\n") + stycke}
+    annars = @levande ? ANNARS_LEVANDE : ANNARS_SAKER
+    egna   = {:person => KRANGEL_PERSON}[@sort] || (@levande ? KRANGEL_MANGA : KRANGEL_SAKER)
+    stycken = self.historia([self.upptakt(objekt), self.hur_det_gick_till, self.kravet(annars), self.sparen, self.komplikation(egna + KRANGEL_ALLA), self.tjuven])
     return stycken + @scenario.vittne.slumpa(:kidnappning, @skurk)
   end
   
   # Orden som hör till just den här kidnappningen
   def satt_ord(text, objekt)
-    @ord = {:offer => objekt.respond_to?(:name) ? objekt.name : objekt, :vad => text[/\A(Allt.*?) på planeten/, 1].to_s,
-            :skurk => @skurk.name, :skurks => Tabell.genitiv(@skurk.name), :skurkhon => @skurk.han_hon}
+    @ord[:offer] = objekt.respond_to?(:name) ? objekt.name : objekt
+    @ord[:vad]   = text[/\A(Allt.*?) på planeten/, 1].to_s
     hon = case @sort
           when :person        then objekt.han_hon
           when :stad, :planet then 'den'
@@ -170,7 +134,7 @@ class Kidnappning < Tabell
   
   # Hur det upptäcktes
   def upptakt(objekt)
-    texter = [self.fyll(UPPTAKTER[@sort].sample)]
+    texter = [UPPTAKTER[@sort].sample]
     texter << "#{Tabell.stor(objekt.han_hon)} är #{objekt.relation}" if @sort == :person && objekt.relation.present?
     return self.stycke(texter)
   end
@@ -179,98 +143,19 @@ class Kidnappning < Tabell
   def hur_det_gick_till
     hur  = {:person => HUR_PERSON}[@sort] || (@levande ? HUR_MANGA : HUR_SAKER) + HUR_STORT
     vill = (@levande ? VILL_LEVANDE : VILL_SAKER) + VILL_ALLA
-    return self.stycke([self.fyll(hur.sample), "Bakom det hela ligger skurken #{@skurk.name}#{self.skurkens_yrke}",
-                        "#{Tabell.stor(@skurk.han_hon)} #{self.fyll(vill.sample)}"])
-  end
-  
-  # Yrket som en bisats efter namnet, med liten bokstav
-  def skurkens_yrke
-    return '' if @skurk.yrke.blank?
-    yrke = @skurk.yrke.sub(/\A[[:upper:]](?=[[:lower:]])/){|c| c.downcase}.sub('galactic', 'Galactic')
-    return ", #{yrke}"
-  end
-  
-  # Vad skurken kräver och vad som händer annars. Inte alla skurkar kräver något
-  def kravet
-    return nil if rand(100) >= CHANS_KRAV
-    annars = @levande ? ANNARS_LEVANDE : ANNARS_SAKER
-    krav = "#{self.fyll(KRAV.sample)}! Tiden går ut #{FRISTER.sample}. Annars #{self.fyll(annars.sample)}."
-    kommer = (KRAVET_KOMMER + KRAVET_KOMMER_FELSTAVAT).sample
-    krav = self.felstava(krav) if KRAVET_KOMMER_FELSTAVAT.include?(kommer)
-    return "#{self.stycke([self.fyll(kommer)]).chomp('.')}: \"#{krav}\""
-  end
-  
-  # Byter plats på två bokstäver i några av orden. Namn och korta ord får vara som de är
-  def felstava(text, antal = 2)
-    ord = text.split(' ')
-    platser = ord.each_index.select{|i| ord[i] =~ /\A[[:lower:]]{5,}[.!]?\z/ && ord[i][1] != ord[i][2]}
-    platser.sample(antal).each{|i| ord[i] = ord[i][0] + ord[i][2] + ord[i][1] + ord[i][3..-1]}
-    return ord.join(' ')
+    return self.stycke([hur.sample, self.skurken, '%{Skurkhon} ' + vill.sample])
   end
   
   # Ledtråden och vart den leder
   def sparen
-    texter = [self.fyll(LEDTRADER.sample)]
-    if @skurk.tillhall.present?
-      # Några tillhåll börjar med en preposition: 'under en sjö', 'tillsammans med ...'
-      texter << (@skurk.tillhall =~ /\A(under|bakom|tillsammans|i|på) / ? 'Skurken gömmer sig ' : 'Skurkens tillhåll är ') + @skurk.tillhall
-      vakt = self.fyll(VAKTER.sample)
-      texter << (@sort == :person ? "Där hålls #{@ord[:hon]} fången, och stället vaktas av #{vakt}" : "Där finns också nyckeln till att få #{@ord[:henne]} tillbaka, och stället vaktas av #{vakt}")
-    end
-    return self.stycke(texter)
+    tillhall, vakt = self.tillhallet
+    dar = @sort == :person ? 'Där hålls %{hon} fången' : 'Där finns också nyckeln till att få %{henne} tillbaka' if tillhall
+    return self.stycke([LEDTRADER.sample, tillhall, dar, vakt])
   end
   
-  def komplikation
-    return nil if rand(100) >= CHANS_KOMPLIKATION
-    egna = {:person => KRANGEL_PERSON}[@sort] || (@levande ? KRANGEL_MANGA : KRANGEL_SAKER)
-    return self.stycke([PROBLEM.sample, self.fyll((egna + KRANGEL_ALLA).sample)])
-  end
-  
-  # Vem som stal det som skurken vill ha tillbaka, så att spelledaren slipper hitta på det
-  def tjuven
-    return nil if @stulet.nil?
-    tjuv = self.ny_tjuv("#{Tabell.genitiv(@skurk.name)} #{@stulet}")
-    @ord[:tjuvhon]  = tjuv.han_hon
-    @ord[:tjuvhons] = tjuv.han_hon == 'hon' ? 'hennes' : 'hans'
-    return self.stycke(["Det var #{self.namn_och_yrke(tjuv)} som stal #{@ord[:skurks]} #{@stulet}", self.fyll(TJUVGODS.sample)])
-  end
-  
-  def ny_tjuv(stulet)
-    return @scenario.ny_person(:yrke => @scenario.upptackt.persontyp, :attributes => ["Har stulit #{stulet}"])
-  end
-  
-  def namn_och_yrke(person)
-    return person.yrke.blank? ? person.name : "#{person.name} (#{person.yrke.sub(/\A[[:upper:]](?=[[:lower:]])/){|c| c.downcase}})"
-  end
-  
-  # Gör ett stycke av några texter
-  def stycke(texter)
-    return texter.map{|text| self.mening(text)}.join(' ')
-  end
-  
-  # Något som skurken har blivit av med: 'min stulna värmeugn' eller 'mitt stulna ekolod'
-  def min_stulna_sak
-    sak = @scenario.sak.verktyg(false)
-    ett = sak =~ /\Aett /
-    @stulet = sak.sub(/\A(en|ett) /, '')
-    @ord[:den] = ett ? 'det' : 'den'
-    return "#{ett ? 'mitt' : 'min'} stulna #{@stulet}"
-  end
-  
-  # Luckorna som bara finns här. Stor bokstav i luckan ger stor bokstav i texten: %{Hon}
+  # Luckan som bara finns här
   def detalj(lucka)
-    return Tabell.stor(self.detalj(lucka.to_s.sub(/\A./){|c| c.downcase}.to_sym)) if lucka =~ /\A[[:upper:]]/
-    return @ord[lucka] if @ord[lucka].present?
-    case lucka
-    when :antal                then return (rand(99) + 2)
-    when :en_tjuv              then return self.namn_och_yrke(self.ny_tjuv("allt som #{@skurk.name} hade stulit"))
-    when :flera_djur_eller_ett then return @sort == :person ? super(:djur) : super(:flera_djur)
-    when :raketattribut        then return @scenario.rymdraket.attribut
-    when :syssla               then return self.fyll(SYSSLOR.sample)
-    when :tid_sedan            then return TID_SEDAN.sample
-    when :var                  then return @scenario.plats.var
-    end
-    return self.min_stulna_sak if lucka == :min_stulna_sak
+    return super(@sort == :person ? :djur : :flera_djur) if lucka == :flera_djur_eller_ett
     return super(lucka)
   end
 end

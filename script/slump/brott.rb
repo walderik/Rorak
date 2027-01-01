@@ -1,5 +1,42 @@
 # Tabell 6 - Brott
-class Brott < Tabell
+class Brott < Berattelse
+  CHANS_MISSTANKTA = 60 # Procents chans att det finns två misstänkta
+  
+  # Hur gruppen får höra talas om brottet
+  LARM = ['Telefonen ringer mitt i natten. Det är polisen %{var}, och rösten i luren darrar: "%{Brott}"','Polisen har gett upp och ber gruppen om hjälp. I rapporten står det bara: "%{Brott}"',
+          'Någon har skjutit in en lapp under gruppens dörr. Där står det: "%{Brott}"','Tidningspojkarna ropar ut nyheten i varje gathörn: "%{Brott}"',
+          'Radion avbryter ett program med %{musik} för ett extra meddelande: "%{Brott}"','%{Personen} står genomblöt utanför gruppens dörr och viskar: "%{Brott}"',
+          'Det började %{tid_sedan}. I dag vet alla vad det gäller: "%{Brott}"']
+  
+  BROTTSPLATSER = ['Mitt på golvet ligger %{sak}, och den hör inte hemma där','Allt är täckt av ett tunt lager %{material}','Alla klockor på platsen har stannat på samma klockslag',
+                   'Det luktar svagt av %{vatska}','Någon har ritat %{djur} på väggen med krita','En %{robot}robot har städat undan alla fingeravtryck, och den är stolt över det',
+                   'Grammofonen på platsen spelar %{musik} om och om igen','I askkoppen ligger en halvrökt cigarr med guldrand','Fotspåren på platsen kommer från %{djur}, men de går bara på två ben',
+                   'Fönstret är krossat inifrån']
+  
+  POLISENS_TEORIER = ['Polisen tror att det var %{flera_djur}','Polisen har gripit %{nagon}, som var på en helt annan planet när det hände','Polisen har avslutat utredningen och gått på lunch',
+                      'Polisen anser att offret får skylla sig självt','Polisen har bara en enda ledtråd, och den har de tappat bort','Polisens hund fick upp ett spår, men det ledde till en korvkiosk']
+  
+  # Texten 'Kalle Svensson (kock) ...'
+  MISSTANKTA = ['saknar alibi och svettas ymnigt','hade %{sak} gömd under rocken','försökte lämna planeten samma kväll, utklädd till %{nagon}','har hatat offret ända sedan en match i %{idrott}',
+                'erkänner allt, även sådant som aldrig har hänt','har plötsligt blivit mycket rik','säger att %{personhon} %{syssla} hela kvällen, men ingen kan bekräfta det',
+                'vägrar att svara på frågor utan %{djur} i rummet','har fläckar av %{vatska} på kläderna','är misstänkt trevlig mot alla']
+  
+  # Sanningen om de två misstänkta, så att spelledaren vet
+  SANNINGAR = ['Båda är oskyldiga, men den första såg vem som gjorde det och vågar inte säga något','Den första är oskyldig. Den andra arbetar för skurken','Den andra är oskyldig. Den första är utpressad av skurken',
+               'Båda är oskyldiga till det här, men har begått ett helt annat brott tillsammans','Båda arbetar för skurken, men vet inte om varandra']
+  
+  # Varför skurken gör det. Texten 'Hon ...'
+  MOTIV = ['behöver pengar till %{sak}','gör det för konstens skull och blir sårad om ingen förstår','vill överträffa en annan skurk','har blivit lovad en egen planet som betalning',
+           'vill hämnas på offret för något som hände i skolan','gör det för att imponera på %{nagon}','tänker lägga skulden på gruppen','är styrd av %{gud}, som viskar i %{skurkhons} öra om nätterna',
+           'behöver delar till ett vapen som skjuter %{stralar}','har tråkigt']
+  
+  # Vad som händer om ingen gör något
+  NASTA_BROTT = ['Nästa brott är redan planerat. Det sker %{frist}','%{Frist} är alla spår borta','%{Frist} lämnar skurken planeten för gott i en rymdraket som %{raketattribut}',
+                 'Det här var bara en övning. Det riktiga brottet sker %{frist}, och då drabbas hela %{land}','%{Frist} döms en oskyldig för brottet, och straffet är livstid bland %{flera_djur}']
+  
+  KRANGEL = ['Offret ljuger om vad som egentligen hände','Brottet är iscensatt för att få ut pengar på en försäkring','Polisens rådgivare, %{personen}, är köpt och saboterar utredningen',
+             'Det viktigaste beviset har blivit uppätet av %{djur}','Någon har lagt ut falska spår som pekar på gruppen','Den som anmälde brottet finns inte på riktigt']
+  
   # Tabell 6 - Brott
   def slumpa
     typ, har_skurk = self.brottstyp
@@ -7,6 +44,33 @@ class Brott < Tabell
     skurk = @scenario.skurk.slumpa if har_skurk
     lines << "Bakom brottet ligger skurken #{skurk.name}" if har_skurk
     return lines.map{|line| self.mening(line)} + @scenario.vittne.slumpa(:brott, skurk)
+  end
+  
+  # Brottet som huvuduppgift, berättat som en historia
+  def berattelse
+    typ, har_skurk = self.brottstyp
+    self.ny_berattelse(har_skurk ? @scenario.skurk.slumpa : nil)
+    @ord[:brott]     = typ
+    @ord[:skurkhons] = @skurk.han_hon == 'hon' ? 'hennes' : 'hans' if @skurk
+    offer = "Offret är #{@scenario.offer.offer_tabell}"
+    return self.historia([self.stycke([LARM.sample, offer]), self.stycke(['Brottsplatsen är %{plats}', BROTTSPLATSER.sample, POLISENS_TEORIER.sample]),
+                          self.misstankta, self.de_skyldiga, self.komplikation(KRANGEL)]) + @scenario.vittne.slumpa(:brott, @skurk)
+  end
+  
+  # Två misstänkta och sanningen om dem. Finns bara när det är en skurk bakom brottet
+  def misstankta
+    return nil if @skurk.nil? || rand(100) >= CHANS_MISSTANKTA
+    texter = MISSTANKTA.sample(2).map do |text|
+      person = self.ny_inblandad('Misstänkt för brottet')
+      "#{self.namn_och_yrke(person)} #{self.fyll(text)}"
+    end
+    return self.stycke(['Det finns två misstänkta'] + texter + [SANNINGAR.sample])
+  end
+  
+  # Vem som ligger bakom, varför och vad som händer sedan
+  def de_skyldiga
+    return self.stycke(['De skyldiga har gömt sig %{var}', 'Stället vaktas av ' + VAKTER.sample]) if @skurk.nil?
+    return self.stycke([self.skurken, '%{Skurkhon} ' + MOTIV.sample] + self.tillhallet + [NASTA_BROTT.sample])
   end
   
   # Bara själva brottet som text

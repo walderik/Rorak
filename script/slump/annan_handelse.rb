@@ -1,5 +1,23 @@
 # Tabell 10 - Annan händelse
-class AnnanHandelse < Tabell
+class AnnanHandelse < Berattelse
+  INGENTING = /\Aingenting händer/ # Den här händelsen blir ingen historia
+  
+  # Hur det börjar. Sedan kommer händelsen efter ett kolon
+  BORJAN = ['Det börjar som en helt vanlig dag. %{Nagon} %{syssla}, och solen skiner. Sedan händer det','Gruppen har precis satt sig för att äta när det börjar','Horoskopet i morgontidningen varnade för långa resor och %{flera_djur}. Det nämnde inte det här','%{Personen} stormar in genom dörren, andfådd och utan skor, och berättar vad som är på gång',
+            'Efteråt är alla överens om att det började %{tid_sedan}. Det här är vad det handlar om','Gruppen skulle egentligen ha haft semester. I stället blir det så här']
+  
+  # Den som också är inblandad. Texten 'Kalle Svensson (kock) ...'
+  INBLANDADE = ['vet mer om saken än %{personhon} vill erkänna','vill till varje pris stoppa alltihop','har väntat på det här i %{antal} år','påstår att allt är gruppens fel','erbjuder sig att hjälpa till, mot %{sak} i betalning','dyker upp överallt där det händer något, alltid med %{djur}',
+                'har satsat alla sina pengar på att det går illa','behöver hjälp att ta sig hem till %{land} innan det är för sent','har skrivit en bok om hur det kommer att sluta, och ingen har läst den']
+  
+  # Vad som krävs av gruppen
+  LOSNINGAR = ['För att reda ut det behövs %{sak} och en bra ursäkt','Lösningen finns i %{mytisk_plats}, om man får tro en gammal visa','Det ordnar sig om någon vågar tala med %{gud}','Någon måste vinna över %{nagon} i %{idrott}','Svaret står skrivet på %{antal} olika språk på en vägg av %{material} %{var}',
+               'Det löser sig av sig självt, men bara om ingen rör någonting. Det är svårare än det låter','Det krävs %{vatska}, %{vaxter} och en person som kan hålla tyst']
+  
+  ANNARS = ['%{Frist} går det inte längre att ändra på','%{Frist} blir det mycket värre','%{Frist} måste gruppen ha bestämt sig','%{Frist} får hela %{land} reda på det']
+  
+  KRANGEL = ['Alla inblandade minns det som hände på olika sätt, och alla har rätt','%{Personen} har hyrt skådespelare för att lura gruppen','Det här har hänt förut, och förra gången slutade det illa','Någon i gruppen har lovat bort sig samma kväll','Det finns ett kvitto på alltihop, utställt på gruppens namn']
+  
   FEELINGS       = %w(kärlek hat sorg förälskelse maktbegär dominans ilska glädje beskyddarinstinkt upphetsning rädsla skräck trötthet empati vrede oro likgiltighet)
   
   # Tabell 10.4 - Tidshopp
@@ -18,6 +36,17 @@ class AnnanHandelse < Tabell
   # Tabell 10 - Annan händelse
   def slumpa
     return [self.text, "Situationen är #{self.situation}", "Platsen är #{@scenario.plats.slumpa}"].map{|line| self.mening(line)}
+  end
+  
+  # Händelsen som huvuduppgift, berättad som en historia
+  def berattelse
+    self.ny_berattelse
+    handelse = self.text
+    return [self.mening(handelse)] if handelse =~ INGENTING
+    inblandad = self.ny_inblandad
+    inblandad = self.fyll("#{self.namn_och_yrke(inblandad)} #{INBLANDADE.sample}")
+    return self.historia([self.stycke([BORJAN.sample + ": #{handelse}"]), self.stycke(["Platsen är #{@scenario.plats.slumpa}", "Situationen är #{self.situation}", inblandad]),
+                          self.stycke([LOSNINGAR.sample, ANNARS.sample]), self.komplikation(KRANGEL)])
   end
   
   # Tabell 10 - Annan händelse. Bara själva händelsen

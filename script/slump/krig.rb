@@ -1,16 +1,80 @@
 # Tabell 3 - Krig. Krig är ofta förekommande
-class Krig < Tabell
+class Krig < Berattelse
   MAX_BESKRIVNA_PARTER = 4 # Fler parter än så räknas bara upp
   
   KRIGSTYPER = ['Krig','Krig','Krig','Krig','Inbördeskrig','Krig som egentligen är ett missförstånd','Hemligt krig','Krig som de deltagande inte känner till']
+  
+  # Hur kriget beskrivs. %{krig} är till exempel 'ett hemligt krig'
+  KRIGET = ['I %{antal} år har man slagits, och ingen minns längre vem som började. Det är %{krig}','Freden tog slut %{tid_sedan}, mitt under en konsert med %{musik}. Nu är det %{krig}',
+            'På kartan ser det ut som en picknick. I verkligheten är det %{krig}','Kanonerna hörs ända hit, och fönstren skallrar. Det är %{krig}','Tidningarna kallar det en mindre meningsskiljaktighet. Alla andra kallar det %{krig}',
+            'Gruppen skulle bara tanka rymdraketen, men landade mitt i %{krig}']
+  
+  FRONTEN = ['Fronten har inte flyttat sig en meter på %{antal} dagar','Varje eftermiddag gör alla uppehåll för att träna %{idrott}','Fredsmäklarna har gått på lunch och inte kommit tillbaka','Skyttegravarna är fyllda av %{vatska}',
+             'Båda flyglarna har gått vilse och anfallit %{flera_djur}','Soldaterna har börjat byta cigaretter mot %{sak}','Generalerna leder striden per brev, och posten är sen','I ingenmansland bor %{nagon}, som vägrar att flytta',
+             'På nätterna hörs %{musik} från fiendens läger, och den är riktigt bra']
+  
+  # Vad gruppen skall göra. Texten 'Gruppen får i uppdrag att ...'
+  UPPDRAG = ['smuggla ut %{personen} genom fronten','få alla att skriva på ett fredsavtal','stjäla ritningarna till ett vapen som skjuter %{stralar}','leverera %{sak} till andra sidan, utan att fråga varför','ta reda på vem som tjänar på kriget',
+             'ordna en fotbollsmatch mellan skyttegravarna','hitta ett försvunnet kompani med %{soldater}','spränga ett hemligt förråd med %{krigsmateriel}','övertala %{personen} att byta sida','rädda %{antal} %{flera_djur} som har fastnat mellan linjerna']
+  
+  UPPDRAGSGIVARE = ['En general utan armé','%{Personen}','Ett barn med en vit flagga','En diplomat som inte vill säga sitt namn','Någon i den egna ledningen','Den lokala kvinnoföreningen','En %{robot}robot med sändebudsstatus']
+  
+  # Den som tjänar på kriget. Texten 'Hon ...'
+  TJANAR = ['säljer %{krigsmateriel} till alla parter','köper upp slagfältet bit för bit, för det finns %{material} under det','spelar in allt och säljer biljetter till filmen','har slagit vad om hur länge det kan hålla på',
+            'tänker ta över när alla andra är för trötta för att protestera','skickar falska order till alla generaler']
+  
+  ANFALLET = ['Det stora anfallet börjar %{frist}','%{Frist} används det hemliga vapnet för första gången, och det är %{krigsmateriel}','%{Frist} tar maten slut på alla sidor','%{Frist} löper vapenvilan ut']
+  
+  KRANGEL = ['Den som gav uppdraget arbetar för båda sidor','Fredsavtalet är redan påskrivet, men någon har gömt det','Om kriget tar slut vaknar %{gud}, som har sövts av kanonerna','Gruppens rymdraket är målad i fiendens färger',
+             'En av parterna finns inte på riktigt','Soldaterna vill inte ha fred, för då måste de gå hem']
+  
+  CHANS_TJANAR = 60 # Procents chans att det finns en skurk som tjänar på kriget
+  
+  # Kriget som huvuduppgift, berättat som en historia
+  def berattelse
+    self.ny_berattelse(rand(100) < CHANS_TJANAR ? @scenario.skurk.slumpa : nil)
+    typ = KRIGSTYPER.sample
+    @ord[:krig] = 'ett ' + typ.sub(/\A./){|c| c.downcase}
+    antal, kommentar = self.antal_parter
+    parter = Array.new([antal, MAX_BESKRIVNA_PARTER].min){ self.part }
+    tjanar = self.stycke(["Den som tjänar mest på kriget är skurken #{@skurk.name}#{self.skurkens_yrke}", '%{Skurkhon} ' + TJANAR.sample] + self.tillhallet) if @skurk
+    return self.historia([self.stycke([KRIGET.sample, 'Slagfältet är %{plats}', kommentar]), self.parterna(parter, antal), self.stycke([self.orsaken, FRONTEN.sample]),
+                          self.stycke([UPPDRAGSGIVARE.sample + ' ber gruppen att ' + UPPDRAG.sample, ANFALLET.sample]), tjanar, self.komplikation(KRANGEL)])
+  end
+  
+  # Vilka som slåss, med vad och på vilken sida
+  def parterna(parter, antal)
+    return nil if parter.empty?
+    return self.stycke(["Den enda parten är #{parter.first}"]) if antal == 1
+    return self.stycke(["På den ena sidan står #{parter.first}", "På den andra sidan står #{parter.last}"]) if antal == 2
+    texter = parter.each_with_index.map{|part, i| "Den #{%w(första andra tredje fjärde)[i]} parten är #{part}"}
+    return self.stycke(texter + [self.fler_parter(antal - parter.length), self.sidorna(antal)])
+  end
+  
+  # Parterna som inte beskrivs, eller nil
+  def fler_parter(fler)
+    return fler > 0 ? "Dessutom deltar #{fler} #{fler == 1 ? 'part' : 'parter'} till" : nil
+  end
+  
+  # Texten om hur många sidor det finns, eller nil om det är självklart
+  def sidorna(antal)
+    sidor = self.antal_sidor(antal)
+    return nil if antal <= 2
+    return sidor == 0 ? 'Alla slåss mot alla' : (sidor == 1 ? 'Alla är på samma sida' : "Parterna slåss på #{sidor} sidor")
+  end
+  
+  def orsaken
+    orsak = self.krigsorsak
+    return orsak =~ /\A(parterna|någon|en katastrof|några av de stridande)/ ? "Orsaken är att #{orsak}" : "Orsaken är #{orsak}"
+  end
   
   # Ett helt krig som en lista med färdiga meningar
   def slumpa
     typ = KRIGSTYPER.sample
     antal, kommentar = self.antal_parter
     parter = Array.new([antal, MAX_BESKRIVNA_PARTER].min){ self.part }
-    sidor  = self.antal_sidor(antal)
-    orsak  = self.krigsorsak
+    sidorna = self.sidorna(antal)
+    orsaken = self.orsaken
     plats  = @scenario.plats.slumpa
     
     lines = ["#{typ} pågår", "Platsen är #{plats}"]
@@ -18,16 +82,16 @@ class Krig < Tabell
     parter.each_with_index do |part, i|
       lines << (parter.length == 1 ? "Den enda parten är #{part}" : "Part #{i+1} är #{part}")
     end
-    fler = antal - parter.length
-    lines << "Dessutom deltar #{fler} #{fler == 1 ? 'part' : 'parter'} till" if fler > 0
-    lines << (sidor == 0 ? 'Alla slåss mot alla' : (sidor == 1 ? 'Alla är på samma sida' : "Parterna slåss på #{sidor} sidor")) if antal > 2
-    lines << (orsak =~ /\A(parterna|någon|en katastrof|några av de stridande)/ ? "Orsaken är att #{orsak}" : "Orsaken är #{orsak}")
-    return lines.map{|line| self.mening(line)}
+    lines.concat [self.fler_parter(antal - parter.length), sidorna, orsaken]
+    return lines.compact.map{|line| self.mening(line)}
   end
   
   # Tabell 3.2 - Parter
   def part
-    return "#{self.ras}. De är #{self.parttyp} och strider med #{self.krigsmateriel}"
+    ras = self.ras
+    # En ensam skurk, ett monster eller en planet har trupper som slåss
+    de = ras =~ /\A(rymdskurken|ett|en|den|planeten|månen|solen) / && ras !~ /\A(en armé|en gammal|en forskargrupp|den PSI-kunniga rasen)/ ? 'Trupperna' : 'De'
+    return "#{ras}. #{de} är #{self.parttyp} och strider med #{self.krigsmateriel}"
   end
   
   # Tabell 3.2.1

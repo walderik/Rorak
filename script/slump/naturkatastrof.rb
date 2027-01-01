@@ -1,5 +1,25 @@
 # Tabell 4 - Naturkatastrof
-class Naturkatastrof < Tabell
+class Naturkatastrof < Berattelse
+  # Tecknen som kom innan katastrofen
+  FOREBUD = ['Väderleksrapporten lovade sol','Hela natten flydde %{flera_djur} åt samma håll','Seismografen ritade först ett porträtt av %{nagon} och gick sedan sönder','Väderkvinnan på radion började gråta mitt i sändningen',
+             'Det var en ovanligt vacker morgon, och %{nagon} %{syssla}','Alla barometrar pekade på ett streck som inte har funnits där förut','%{Tid_sedan} blev det alldeles tyst, till och med %{insekter} höll andan',
+             '%{Personen} varnade för det här i flera år och blev utskrattad varje gång']
+  
+  FOLJDER = ['I affärerna finns det inte ens %{sak} kvar','Vägarna är fulla av flyktingar med %{flera_djur} på släp','Alla rymdbussar är fullbokade, och biljetterna säljs för %{antal} gånger priset','Regeringen uppmanar alla att bära hatt och hålla sig lugna',
+             'Hundratals har tagit skydd i en bunker, där någon envisas med att spela %{musik}','Försäkringsbolagen har stängt och tagit telefonen med sig','Plundrare drar fram genom gatorna, utklädda till %{flera_djur}','Skolorna håller öppet, för läxorna är ju redan utdelade']
+  
+  ANLEDNINGEN = ['Experterna skyller på %{flera_djur}, men den verkliga anledningen är en annan','Det finns en anledning, men den är hemligstämplad','Bara några få känner till anledningen','Anledningen stod i ett brev som ingen orkade läsa färdigt']
+  
+  # Experten som vet råd. Texten 'Hon ...'
+  EXPERTEN = ['har en plan, men den kräver %{sak} av %{material}','vill skjuta iväg en raket lastad med %{vatska}, men saknar någon som vågar styra den','har räknat ut att det upphör om man spelar %{musik} tillräckligt högt','behöver %{antal} %{flera_djur} och mycket rep',
+              'vet vad som måste göras, men har glömt var anteckningarna ligger. Troligen är de kvar %{var}','har byggt en maskin som sänder ut %{stralar}, men den startar bara om %{nagon} drar i spaken','behöver hjälp av %{personen}, och de två har inte talat med varandra på %{antal} år',
+              'tror att svaret finns i %{mytisk_plats}']
+  
+  FOR_SENT = ['%{Frist} är det för sent','Det når sin kulmen %{frist}','%{Frist} lyfter den sista räddningsraketen, med eller utan gruppen']
+  
+  KRANGEL = ['Experten har räknat fel, men vågar inte erkänna det','En sekt som dyrkar %{gud} vill att det skall hända','En mycket rik familj har köpt alla platser i räddningsraketen','%{Personen} tjänar pengar på katastrofen och saboterar allt räddningsarbete',
+             'Planen räddar alla utom dem som bor i %{land}','Det går att stoppa, men då händer samma sak i %{land} i stället','De som skall räddas vägrar att lämna sina %{vaxter}']
+  
   REGN = ['antimateriameteorer', 'mindre berg', 'meteorer av %{material}', 'pestspridande bakterier', '%{djur}', 'rött slem som fräter','blod',
           'svarta hål', '%{vatska}', 'vatten och så mycket blixtar så att vattnet delas upp i syre och väte', 'odöda andar','brinnande meteorer',
           'purpurstenar som orsakar sjukdom']
@@ -23,6 +43,18 @@ class Naturkatastrof < Tabell
   #  katastrofen.
   def slumpa
     return [self.mening(self.katastroftyp), self.mening("Anledningen: #{self.elandesanledning}")]
+  end
+  
+  # Katastrofen som huvuduppgift, berättad som en historia
+  def berattelse
+    self.ny_berattelse
+    katastrof = self.katastroftyp
+    orsak     = self.elandesanledning
+    forskare  = self.ny_inblandad('Vet kanske hur katastrofen går att stoppa', :yrke => @scenario.upptackt.vetenskapsman)
+    expert    = '%{Personhon} ' + EXPERTEN.sample
+    expert    = self.fyll(expert) # Medan personhon fortfarande är experten
+    return self.historia([self.stycke([FOREBUD.sample, katastrof]), self.stycke(FOLJDER.sample(2)), self.stycke([ANLEDNINGEN.sample + ': ' + orsak]),
+                          self.stycke(["Den som kanske kan hjälpa till är #{self.namn_och_yrke(forskare)}", expert, FOR_SENT.sample]), self.komplikation(KRANGEL)])
   end
   
   # Tabell 4.1 - Katastroftyp

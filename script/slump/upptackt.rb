@@ -1,11 +1,42 @@
 # Tabell 5 - Upptäckter, med forskarna och personerna som gör dem
-class Upptackt < Tabell
+class Upptackt < Berattelse
+  # Hur gruppen får höra talas om upptäckten
+  NYHETEN = ['Det står på första sidan i alla tidningar: "%{Upptackten}"','Längst ner på sidan %{antal} i kvällstidningen, under annonserna för %{sak}, finns en liten notis: "%{Upptackten}"','Ett telegram kommer till gruppen av misstag: "%{Upptackten}"',
+             'Ryktet går i alla hamnkrogar mellan %{land} och %{land}: "%{Upptackten}"','%{Personen} har talat i sömnen, och nu vet hela hotellet: "%{Upptackten}"','Radion avbryter ett program med %{musik} för ett extra meddelande: "%{Upptackten}"']
+  
+  BETYDELSE = ['Om det är sant måste alla läroböcker skrivas om','Det är värt mer än allt %{material} i hela universum','Det kan göra slut på alla krig, eller starta %{antal} nya','Det bevisar att %{gud} har ljugit','Ingen förstår vad det betyder, men alla är överens om att det är viktigt',
+               'Det kan göra alla i %{land} arbetslösa','Någon hade redan gjort samma upptäckt för %{antal} år sedan, och den personen försvann']
+  
+  # Vad skurken vill. Texten 'Hon ...'
+  VILL_HA = ['vill ta åt sig äran','vill ha upptäckten för sig själv och bygga ett vapen som skjuter %{stralar}','vill att upptäckten glöms bort, för den avslöjar en gammal hemlighet','tänker sälja upptäckten till högstbjudande %{var}','har redan försökt muta alla inblandade med %{sak}',
+             'vill offra upptäckaren till %{gud}','påstår sig ha gjort upptäckten först, och har förfalskade papper på det']
+  
+  # Vad gruppen skall göra. Texten '... ber gruppen att ...'
+  UPPDRAG = ['skydda upptäckaren, som får hotbrev varje morgon','ta reda på om det verkligen är sant','hämta bevisen innan någon annan gör det','se till att ingen någonsin får veta mer','följa med på en expedition till platsen, som vakter och bärare',
+             'leverera %{sak} till platsen, utan att någon märker det','hitta anteckningarna, som blåste bort i en storm']
+  
+  UPPDRAGSGIVARE = ['%{Personen}','Ett hemligt sällskap med löjliga hattar','Ett museum','En akademi som inte vill uppge sitt namn','En orolig släkting till upptäckaren','En %{robot}robot med förseglade order']
+  
+  BRATTOM = ['%{Frist} skall allt visas upp för pressen','%{Frist} når skurkens hantlangare platsen','Spåren försvinner %{frist}','%{Frist} röstar regeringen om att förbjuda alltihop']
+  
+  KRANGEL = ['Upptäckaren har inte berättat det viktigaste','Alltihop är en bluff, och upptäckaren är själv lurad','Den som egentligen gjorde upptäckten är %{personen}, och ingen har frågat %{personhenne}','Alla som kommer för nära upptäckten börjar tala om %{flera_djur} i sömnen',
+             'Upptäckten har gjorts av misstag, och det var något helt annat som borde ha hittats','Någon som ännu inte är född försöker stoppa det genom att resa bakåt i tiden']
+  
   # Vanliga yrken som annars bara finns i längre varianter i tabell 5.2, till exempel 'ensam skogshuggare'
   ENKLA_YRKEN = %w(skomakare fiskare kontorist assistent ekonom skogshuggare matros flygvärdinna guvernant försäljare möbelsnickare sångare stråltekniker)
   
   # Tabell 5 - Upptäckter
   def slumpa
     return [self.mening(self.text), self.mening("Platsen är #{@scenario.plats.slumpa}"), self.mening("Omgivningens reaktion är #{self.reaktion}")]
+  end
+  
+  # Upptäckten som huvuduppgift, berättad som en historia
+  def berattelse
+    self.ny_berattelse(@scenario.skurk.slumpa)
+    @ord[:upptackten] = self.text
+    return self.historia([self.stycke([NYHETEN.sample, 'Platsen är %{plats}']), self.stycke(["Omgivningens reaktion är #{self.reaktion}", BETYDELSE.sample]),
+                          self.stycke([UPPDRAGSGIVARE.sample + ' ber gruppen att ' + UPPDRAG.sample, BRATTOM.sample]),
+                          self.stycke(["Den som också är intresserad är skurken #{@skurk.name}#{self.skurkens_yrke}", '%{Skurkhon} ' + VILL_HA.sample] + self.tillhallet), self.komplikation(KRANGEL)])
   end
   
   # Tabell 5 - Upptäckter. Bara själva upptäckten

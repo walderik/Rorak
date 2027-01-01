@@ -1,10 +1,54 @@
 # Tabell 2 - Invasion
-class Invasion < Tabell
+class Invasion < Berattelse
+  # Hur det börjar. %{styrka} är de som invaderar
+  ANKOMST = ['Radion avbryter ett program med %{musik} för ett extra meddelande: "%{Styrka} invaderar! Stanna inomhus!"','På radarn såg det ut som %{flera_djur}. Nu vet alla bättre. %{Styrka} invaderar',
+             'Först trodde alla att det var reklam för %{sak}. Sedan föll de första bomberna. %{Styrka} invaderar','%{Nagon} såg dem först, men ingen lyssnade. Nu är det för sent. %{Styrka} invaderar',
+             'Himlen blev mörk mitt på dagen, och det var inte moln. %{Styrka} invaderar','Det kom ett vykort i förväg: "Vi ses snart". Det var inte undertecknat, men nu står det klart. %{Styrka} invaderar',
+             'Kyrkklockorna ringer, fast det inte är söndag. %{Styrka} invaderar']
+  
+  LAGET = ['Försvaret består av %{nagon} och %{djur}','Halva befolkningen har flytt, och den andra halvan säljer biljetter','Armén har av misstag beställt %{sak} i stället för ammunition','Generalerna har gömt sig i en källare och skyller på varandra',
+           'Alla vägskyltar har redan bytts ut mot nya, på ett språk som ingen förstår','På torget spelas %{musik} dygnet runt, och alla måste stå i givakt','Borgmästaren har kapitulerat, bytt sida och kapitulerat igen','Affärerna har bara %{vatska} och %{sak} kvar att sälja',
+           'Skolbarnen tycker att det är det bästa som har hänt']
+  
+  # Varför de invaderar. Texten 'Inkräktarna ...'
+  MAL = ['vill komma åt allt %{material}','har läst fel på kartan och tror att de är i %{land}','vill att alla skall lyssna på %{musik} och ingenting annat','behöver betesmark åt sina %{flera_djur}','letar efter %{sak} som en gång tillhörde %{gud}',
+         'säger att de var här först, för %{antal} tusen år sedan','tänker bygga en rymdmotorväg rakt igenom alltihop','har fått platsen i julklapp och vill bara flytta in','flyr själva från något som är mycket värre','har slagit vad om att det går att göra på en eftermiddag']
+  
+  MAL_ENSAM = ['vill bevisa att det går att göra helt ensam','vill komma åt allt %{material}','vill ha ett rike att döpa efter sig själv','letar efter %{sak} som en gång tillhörde %{gud}','behöver betesmark åt sina %{flera_djur}']
+  
+  KRAV_INVASION = ['Lämna över allt %{material}','Alla skall bära hatt, även %{flera_djur}','Förbjud %{musik} för alltid','Skicka er bästa kämpe till en match i %{idrott}','Ge er, eller se %{land} brinna',
+                   'Lämna över %{nagon}, oskadd och nytvättad','Alla skall lära sig spela %{musik}','Lämna över gruppen, bunden och inslagen i presentpapper']
+  
+  ANNARS_INVASION = ['släpper vi lös %{flera_djur}','använder vi %{krigsmateriel}','badar vi alla i %{vatska}','sänder vi ut %{stralar} tills ni ger er','skickas alla till %{tid}, enkel resa']
+  
+  # Den svaga punkten. Texten 'Inkräktarna ...' går att använda oavsett om de är många eller ensamma
+  SVAGHETER = ['tål inte %{vatska}','sover alltid mellan tre och fyra, hur viktigt det än är','springer sin väg vid ljudet av %{musik}','måste lyda den som bär %{sak}','kan inte se något som är täckt av %{material}','gör vad som helst för %{flera_djur}',
+               'tappar all lust om någon bjuder på kaffe','är rädda för %{insekter}','kan inte säga nej till en match i %{idrott}']
+  
+  MOTSTANDET = ['Motståndsrörelsen gömmer sig %{var} och leds av %{personen}','Den enda som har slagit tillbaka dem förut är %{personen}, och %{personhon} har gått i pension','%{Personen} har smugit sig in bland dem, men har inte hört av sig på tre dagar',
+                '%{Personen} har byggt ett hemligt vapen som skjuter %{stralar}, men det är bara provat på %{djur}']
+  
+  KRANGEL = ['Motståndsrörelsen har en förrädare i ledningen: %{personen}','En del av befolkningen trivs bättre med inkräktarna än med den gamla regeringen','Det är gruppens rymdraket som har visat dem vägen','Det här är bara förtruppen',
+             'Inkräktarna är egentligen här för att varna för något ännu värre','En annan armé, %{soldater}, är på väg för att hjälpa till och kommer att göra allting sämre']
+  
   # Tabell 2 - Invasion
   def slumpa
     lines = ["#{self.invasionsstyrka} invaderar", "Platsen är #{@scenario.plats.slumpa}"]
     lines << "De kommer i #{@scenario.rymdraket.slumpa}" if rand(100) < 50
     return lines.map{|line| self.mening(line)}
+  end
+  
+  # Invasionen som huvuduppgift, berättad som en historia
+  def berattelse
+    self.ny_berattelse
+    styrka = self.invasionsstyrka
+    ensam  = styrka =~ /\A(Galactic Overlord|den ensamma skurken)/
+    @ord[:styrka] = styrka
+    raket = "De kommer i #{@scenario.rymdraket.slumpa}" if rand(100) < 50 && !ensam && styrka !~ /raket|rymdskepp|tefat/
+    mal   = ensam ? 'Inkräktaren ' + MAL_ENSAM.sample : 'Inkräktarna ' + MAL.sample
+    svaghet = ensam ? 'Inkräktaren ' + SVAGHETER.sample.sub('är rädda', 'är rädd') : 'Inkräktarna ' + SVAGHETER.sample
+    return self.historia([self.stycke([ANKOMST.sample, 'Målet är %{plats}', raket]), self.stycke([LAGET.sample, mal]), self.kravet(ANNARS_INVASION, KRAV_INVASION),
+                          self.stycke(['Alla har en svag punkt', svaghet, MOTSTANDET.sample, ensam ? '%{Frist} är det för sent' : 'Huvudstyrkan kommer %{frist}']), self.komplikation(KRANGEL)])
   end
   
   # Tabell 2 - Invasion. Bara de som invaderar

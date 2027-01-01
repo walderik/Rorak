@@ -30,7 +30,7 @@ class Tabell
   
   # Sätter 'en' eller 'ett' framför en text. Namn och texter som redan har en artikel lämnas som de är
   def Tabell.en(text)
-    return text if text =~ /\A(en |ett |[[:upper:]])/
+    return text if text =~ /\A(en |ett |[[:upper:]])/ && text !~ /\APSI-/
     return (Tabell.ett?(text) ? 'ett ' : 'en ') + text
   end
   

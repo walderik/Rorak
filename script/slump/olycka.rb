@@ -1,10 +1,38 @@
 # Tabell 8 - Olycka
-class Olycka < Tabell
+class Olycka < Berattelse
+  # Hur det börjar. %{olycka} är till exempel 'en stor olycka (hela Paris drabbas)'
+  BORJAN = ['Det var en alldeles vanlig dag, och %{nagon} %{syssla}. Då hände det: %{olycka}','Först hördes ett litet klick. Sedan var det tyst i tre sekunder. Det var %{olycka}','Någon sade: "Vad gör den här knappen?" Resultatet blev %{olycka}',
+            '%{Tid_sedan} inträffade %{olycka}, och telefonerna har inte slutat ringa sedan dess','I dagboken hos räddningstjänsten står det bara "hoppsan". Det gäller %{olycka}','Alla säkerhetsföreskrifter följdes till punkt och pricka. Ändå blev det %{olycka}']
+  
+  # Konstigheterna efteråt
+  EFTERAT = ['Sedan dess luktar allt i trakten av %{vatska}','Sedan dess går alla klockor åt fel håll','De som var närmast talar numera bara om %{flera_djur}','Det regnar fortfarande små bitar av %{material}','Ett svagt ljud av %{musik} hörs från olycksplatsen, men ingen vet varifrån',
+             'Alla som var där har fått oförklarligt bra handstil','%{Flera_djur} samlas på platsen och bara tittar','Räddningstjänsten kom snabbt, men till fel planet']
+  
+  UTREDNINGEN = ['Enligt den officiella utredningen var det %{flera_djur}. Den verkliga orsaken är %{orsak}','Ingen vill erkänna det, men orsaken är %{orsak}','Alla skyller på varandra. Orsaken är %{orsak}','Utredningen på %{antal} sidor kommer fram till att orsaken är %{orsak}']
+  
+  # Hur det går att ställa till rätta
+  RATTA_TILL = ['Allt går att vrida tillbaka om någon hittar %{sak} som kastades iväg i smällen','%{Personen} vet hur man lagar det, men är rädd för att få skulden','Någon måste gå in i det drabbade området, och där finns %{monster}','Det krävs %{antal} liter %{vatska} på exakt rätt ställe',
+                'Det måste göras om, fast baklänges, och alla som var med måste vara med igen','Det finns en handbok, men den är skriven av %{nagon} och ligger inlåst %{var}','En tidsresa på fem minuter skulle räcka, men den enda tidsmaskinen är inställd på %{tid}']
+  
+  SPRIDER_SIG = ['%{Frist} inträffar samma sak igen, fast tio gånger värre','%{Frist} går det inte längre att ställa till rätta','Det sprider sig, och når %{land} %{frist}','%{Frist} kommer inspektörerna, och då måste allt se ut som vanligt']
+  
+  KRANGEL = ['Det var ingen olycka','%{Personen} har tagit på sig skulden, men var inte ens där','%{Personen} vet att det var med flit och kräver pengar för att tiga','De drabbade är mycket nöjda och vill inte ha hjälp','Gruppen finns med på ett fotografi från olycksplatsen, fast de aldrig har varit där',
+             'Det som gick sönder höll något instängt, och det är fritt nu']
+  
   # Tabell 8 - Olyckor
   def slumpa
     orsak = self.olycksorsak
     return ["En #{self.olycksskala} har inträffat", "Olyckan är #{self.funktionsprincip}", "Det som påverkas är #{self.drabbat_omrade}",
             "Orsaken är #{orsak}", "Den som drabbas är #{self.drabbad}"].map{|line| self.mening(line)}
+  end
+  
+  # Olyckan som huvuduppgift, berättad som en historia
+  def berattelse
+    self.ny_berattelse
+    @ord[:orsak]  = self.olycksorsak
+    @ord[:olycka] = "en #{self.olycksskala}"
+    foljd = ["Experterna kallar olyckan #{self.funktionsprincip}", "Det som påverkas är #{self.drabbat_omrade}", "Den som drabbas är #{self.drabbad}", EFTERAT.sample]
+    return self.historia([self.stycke([BORJAN.sample]), self.stycke(foljd), self.stycke([UTREDNINGEN.sample]), self.stycke([RATTA_TILL.sample, SPRIDER_SIG.sample]), self.komplikation(KRANGEL)])
   end
   
   # Tabell 8.1 - Funktionsprincip. Texten 'Olyckan är ...'

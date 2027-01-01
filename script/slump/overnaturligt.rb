@@ -1,5 +1,35 @@
 # Tabell 9 - Övernaturligt. Varelserna i tabell 9.1 finns i Monster
-class Overnaturligt < Tabell
+class Overnaturligt < Berattelse
+  # Tecknen som kom innan det hände
+  TECKEN = ['Det började med att alla klockor gick baklänges i exakt tretton minuter','Mjölken surnade i hela %{land} %{tid_sedan}, och ingen förstod varför','Hela natten gick %{flera_djur} runt i en stor ring',
+            'Spåkvinnan på marknaden gav alla pengarna tillbaka och lämnade staden','Radion spelade %{musik} trots att sladden var utdragen','Ett barn ritade det hela redan förra veckan, och alla tyckte att det var en fin teckning',
+            '%{Tid_sedan} slocknade alla stjärnor i några sekunder, som när någon blinkar','Alla i trakten hade samma dröm, och den handlade om %{djur}','I kyrkan grät statyerna %{vatska}']
+  
+  HANDER = ['Sedan hände det som inte får hända','Nu vet alla vad tecknen betydde','Experterna säger att det är omöjligt, men det händer ändå','Ingen vill säga det högt, men så här är det']
+  
+  STAMNING = ['Dimman ligger tät där, och den luktar %{vatska}','Hundarna vägrar att gå dit','Alla skuggor på platsen pekar åt fel håll','Kompasser pekar rakt ner i marken','Där är det alltid midnatt, vad klockan än visar',
+              'Om man viskar där svarar någon','Blommorna där har vuxit ut till %{vaxter} på en enda natt','Där faller dammet uppåt']
+  
+  # Den som upptäcker det. Texten 'Hon ...'
+  UPPTACKAREN = ['har inte slutat skratta sedan dess','har skrivit ner allt i en dagbok, men baklänges','vill ha betalt för att berätta','tror fortfarande att det är reklam för %{sak}','har fått helt vitt hår',
+                 'har låst in sig tillsammans med %{flera_djur}','vet mer än %{personhon} vågar säga','talar numera bara ett språk som dog ut för %{antal} hundra år sedan','har fått ett märke i handen som lyser i mörker']
+  
+  ORSAKER = ['%{Nagon} har läst högt ur en förbjuden bok för att få sova','%{Gud} har blivit väckt för tidigt','En besvärjelse med %{magi} har gått fel','%{Personen} har lånat %{sak} ur en grav och glömt att lämna tillbaka',
+             'Stjärnorna står rätt för första gången på %{antal} hundra år','Det är ett gammalt löfte till %{gud} som ingen har hållit','%{Personen} byggde ett varuhus ovanpå en port till %{mytisk_plats}',
+             'Ett barn önskade sig det i födelsedagspresent, och någon lyssnade']
+  
+  # Hur det går att stoppa
+  BOTEMEDEL = ['Det går att stoppa med %{sak} av %{material}, men den måste smidas vid midnatt','Det krävs en ritual med %{vatska}, %{vaxter} och %{musik}, i rätt ordning','Någon måste be %{gud} om ursäkt, och mena det',
+               'Det enda som hjälper är ett föremål som finns i %{mytisk_plats}','Det upphör om någon besegrar %{monster} i %{idrott}','Någon måste gå in i en dröm och låsa dörren från insidan',
+               'Det som har gått sönder kan bara lagas av %{personen}, som inte tror på övernaturliga saker']
+  
+  # Vad som händer annars
+  ANNARS = ['öppnas porten till %{mytisk_plats} på vid gavel','vaknar %{gud} på dåligt humör','blir alla i %{land} till skuggor','sprider det sig till alla som har hört talas om det','glömmer hela världen att det någonsin har varit annorlunda',
+            'får natten aldrig något slut']
+  
+  KRANGEL = ['En sekt som dyrkar %{gud} vill att det skall fortsätta','Den som försöker stoppa det börjar själv att förvandlas','%{Personen} säljer biljetter till platsen och vill inte att det tar slut','Det är något i gruppens egen packning som drar det till sig',
+             'Det som alla är rädda för är bara en budbärare. Det som den varnar för är värre','Allt det här har hänt förut, och då var det gruppen som orsakade det']
+  
   ONDA_TITLAR = ['Den Dolda Mästaren','Mörkrets härskare','Galenskapens försvarare','Demonhärskaren','Smärtans bemästrare','Pestspridaren','Dödsriddaren',
                  'Ondskans vänstra hand','Demonernas portal','Den mörka maktens ledsagare','Krigets banerförare','Smärtbevararen']
   
@@ -7,6 +37,16 @@ class Overnaturligt < Tabell
   def slumpa
     return [self.text, "Platsen är #{@scenario.plats.slumpa}", "Den som upptäcker det är #{@scenario.roll(@scenario.upptackt.persontyp)}"].map{|line| self.mening(line)} +
            @scenario.vittne.slumpa(:overnaturligt)
+  end
+  
+  # Det övernaturliga som huvuduppgift, berättat som en historia
+  def berattelse
+    self.ny_berattelse
+    handelse   = self.text
+    upptackare = self.ny_inblandad('Upptäckte något övernaturligt')
+    upptackt   = self.stycke(['Platsen är %{plats}', STAMNING.sample, "Den första som förstod vad som hände var #{self.namn_och_yrke(upptackare)}", '%{Personhon} ' + UPPTACKAREN.sample])
+    return self.historia([self.stycke([TECKEN.sample, "#{HANDER.sample}: #{handelse}"]), upptackt, self.stycke([ORSAKER.sample, BOTEMEDEL.sample, '%{Frist} är det för sent. Då ' + ANNARS.sample]),
+                          self.komplikation(KRANGEL)]) + @scenario.vittne.slumpa(:overnaturligt)
   end
   
   # Tabell 9 - Övernaturligt. Bara själva händelsen
