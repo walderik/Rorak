@@ -10,6 +10,7 @@ class Scenario
   require 'script/slump/naturkatastrof'
   require 'script/slump/upptackt'
   require 'script/slump/brott'
+  require 'script/slump/sidobrott'
   require 'script/slump/falla'
   require 'script/slump/olycka'
   require 'script/slump/overnaturligt'
@@ -74,10 +75,12 @@ class Scenario
   #  -  Växter         vaxt.rb            Egen tabell
   #  -  Vittnen        vittne.rb          Egen tabell, används av 1 Kidnappning, 6 Brott och 9 Övernaturligt
   #  -  Kidnappning    kidnappning.rb     Kidnappningen som huvuduppgift. Offret kommer från tabell 1 i offer.rb
+  #  -  Sidobrott      sidobrott.rb       Det som två misstänkta i 6 Brott har gjort tillsammans. Blir en sidohändelse
   #  -  Berättelse     berattelse.rb      Gemensamt för alla händelser som berättas som huvuduppgift
   
   attr_reader :planets, :npcer, :raser
-  attr_reader :kidnappning, :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :falla, :olycka,
+  attr_reader :planerade_bihandelser # Sidohändelser som huvuduppgiften pekar på, och som därför måste vara med
+  attr_reader :kidnappning, :offer, :invasion, :krig, :naturkatastrof, :upptackt, :brott, :sidobrott, :falla, :olycka,
               :overnaturligt, :annan_handelse, :skurk, :rymdskurk, :rymdraket, :magi, :bioniskt, :djur,
               :sak, :musik, :soldater, :mutation, :idrott, :psi, :plats, :stralar, :vittne, :ofardighet, :vaxt
   
@@ -95,6 +98,7 @@ class Scenario
     @naturkatastrof = Naturkatastrof.new(self)
     @upptackt       = Upptackt.new(self)
     @brott          = Brott.new(self)
+    @sidobrott      = Sidobrott.new(self)
     @falla          = Falla.new(self)
     @olycka         = Olycka.new(self)
     @overnaturligt  = Overnaturligt.new(self)
@@ -124,6 +128,7 @@ class Scenario
     @npcer = Hash.new
     @raser = Hash.new
     @unika_raser = Array.new
+    @planerade_bihandelser = Array.new
   end
   
   # Hämta ett scenarioförslag
@@ -164,12 +169,13 @@ class Scenario
   end
   
   # Sidohändelserna i ett scenario, 0-2 olika. Fler än så blir för mycket att hålla reda på
+  # De som huvuduppgiften har planerat kommer först och är alltid med
   def bihandelser
     rnd = rand(100)
     antal   = 0 if rnd < 25
     antal ||= 1 if rnd < 75
     antal ||= 2
-    typer = Array.new
+    typer = @planerade_bihandelser.dup
     while typer.length < antal
       typ = self.bihandelse
       typer << typ unless typer.include?(typ)
@@ -180,7 +186,7 @@ class Scenario
   # Namnet på en händelse, för rubriker
   def handelsenamn(handelse)
     return {:kidnappning => 'Kidnappning', :invasion => 'Invasion', :krig => 'Krig', :naturkatastrof => 'Naturkatastrof',
-            :upptackt => 'Upptäckt', :brott => 'Brott', :falla => 'Fälla', :olycka => 'Olycka',
+            :upptackt => 'Upptäckt', :brott => 'Brott', :sidobrott => 'De misstänktas brott', :falla => 'Fälla', :olycka => 'Olycka',
             :overnaturligt => 'Övernaturligt', :annan_handelse => 'Annan händelse'}[handelse]
   end
   

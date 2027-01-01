@@ -21,9 +21,9 @@ class Brott < Berattelse
                 'erkänner allt, även sådant som aldrig har hänt','har plötsligt blivit mycket rik','säger att %{personhon} %{syssla} hela kvällen, men ingen kan bekräfta det',
                 'vägrar att svara på frågor utan %{djur} i rummet','har fläckar av %{vatska} på kläderna','är misstänkt trevlig mot alla']
   
-  # Sanningen om de två misstänkta, så att spelledaren vet
+  # Sanningen om de två misstänkta, så att spelledaren vet. %{sidobrott} blir en egen sidohändelse
   SANNINGAR = ['Båda är oskyldiga, men den första såg vem som gjorde det och vågar inte säga något','Den första är oskyldig. Den andra arbetar för skurken','Den andra är oskyldig. Den första är utpressad av skurken',
-               'Båda är oskyldiga till det här, men har begått ett helt annat brott tillsammans','Båda arbetar för skurken, men vet inte om varandra']
+               'Båda är oskyldiga till det här, men har begått ett helt annat brott tillsammans: %{sidobrott}. Det finns med som en sidohändelse under Dessutom','Båda arbetar för skurken, men vet inte om varandra']
   
   # Varför skurken gör det. Texten 'Hon ...'
   MOTIV = ['behöver pengar till %{sak}','gör det för konstens skull och blir sårad om ingen förstår','vill överträffa en annan skurk','har blivit lovad en egen planet som betalning',
@@ -60,11 +60,18 @@ class Brott < Berattelse
   # Två misstänkta och sanningen om dem. Finns bara när det är en skurk bakom brottet
   def misstankta
     return nil if @skurk.nil? || rand(100) >= CHANS_MISSTANKTA
+    @misstankta = []
     texter = MISSTANKTA.sample(2).map do |text|
-      person = self.ny_inblandad('Misstänkt för brottet')
-      "#{self.namn_och_yrke(person)} #{self.fyll(text)}"
+      @misstankta << self.ny_inblandad('Misstänkt för brottet')
+      "#{self.namn_och_yrke(@misstankta.last)} #{self.fyll(text)}"
     end
     return self.stycke(['Det finns två misstänkta'] + texter + [SANNINGAR.sample])
+  end
+  
+  # Luckan som bara finns här
+  def detalj(lucka)
+    return @scenario.sidobrott.planera(@misstankta, @skurk, @ord[:brott]) if lucka == :sidobrott
+    return super(lucka)
   end
   
   # Vem som ligger bakom, varför och vad som händer sedan
